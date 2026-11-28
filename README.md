@@ -47,6 +47,12 @@ desenho técnico em corte (SVG inline, rótulos traduzidos), descrição complet
 revestimento, dureza de referência, zona de trabalho, o que avaliamos), etapas do processo, o que enviar para
 orçar e o botão "Pedir avaliação", que fecha o card, leva ao formulário e já escolhe a peça.
 Fecha com Esc, clique fora ou no X; no celular abre como folha de baixo para cima.
+Modelo 3D: cada card mostra a peça em 3D (three.js r128 em `media/vendor/three.min.js`, licença MIT em
+`media/vendor/three.LICENSE.txt`, carregado só ao abrir o primeiro card). A peça tem um corte para ver as camadas,
+gira com o dedo/mouse, separa e junta as peças sozinha (ou pelo botão) e mostra o uso: rolo e tambor girando,
+pedras caindo na tolva, o tope recebendo golpes, material deslizando na placa. Números sobre o modelo e a lista
+"Componentes" explicam cada parte (chaves `sheet.m.pN.cK.*`); tocar num número destaca a parte.
+Sem WebGL, aparece o desenho SVG antigo.
 Os textos ficam nas chaves `sheet.*` (ES/PT/EN). As durezas são valores de referência do setor, com aviso no card.
 Títulos com `data-reveal` ganham a animação de bloco.
 

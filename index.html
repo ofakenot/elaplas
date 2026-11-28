@@ -1079,6 +1079,59 @@ html.has-sheet { overflow: hidden; }
   .td-dimt { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .part-sheet[open], .part-sheet.is-closing, .part-sheet[open]::backdrop { animation: none; } }
+
+/* ---- 3D part viewer ---- */
+@media (min-width: 761px) { .ps__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+@media (min-width: 761px) { .ps__fig.p3d { position: static; } }
+.p3d__stage {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; touch-action: pan-y; cursor: grab;
+  background: radial-gradient(120% 90% at 50% 35%, #ffffff 0%, #f3f4f7 60%, #e9ecf1 100%);
+}
+.p3d__stage:active { cursor: grabbing; }
+.p3d__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p3d__fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; }
+.p3d.is-ready .p3d__fallback, .p3d.is-loading .p3d__fallback { visibility: hidden; }
+.p3d__spots { position: absolute; inset: 0; pointer-events: none; }
+.p3d__spot {
+  position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(22, 50, 85, 0.92); color: #fff; font-size: 13px; font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(16, 24, 40, 0.3);
+  pointer-events: auto; cursor: pointer; opacity: 0; transition: opacity 0.25s, background-color 0.2s; will-change: transform;
+}
+.p3d__spot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid rgba(22, 50, 85, 0.5); animation: p3d-pulse 2.4s ease-out infinite; }
+.p3d.is-ready .p3d__spot { opacity: 1; }
+.p3d__spot.is-on { background: var(--orange); }
+.p3d__spot.is-on::after { border-color: rgba(242, 107, 29, 0.6); }
+.p3d.is-ready .p3d__spot.is-dim { opacity: 0.3; }
+@keyframes p3d-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+.p3d__loader { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; border: 3px solid rgba(242, 107, 29, 0.2); border-top-color: var(--orange); opacity: 0; animation: p3d-spin 0.8s linear infinite; }
+.p3d.is-loading .p3d__loader { opacity: 1; }
+@keyframes p3d-spin { to { transform: rotate(360deg); } }
+.p3d__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.p3d__hint { font-size: 12px; color: var(--ink-2); }
+.p3d.is-fallback .p3d__hint, .p3d.is-fallback .p3d__toggle { display: none; }
+.p3d__toggle {
+  flex: none; min-height: 36px; padding: 0 16px; border-radius: 980px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
+  background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 16px -8px rgba(16, 24, 40, 0.3);
+}
+.p3d__toggle:hover { color: var(--orange-text); }
+.p3d__on, .p3d__toggle[aria-pressed="true"] .p3d__off { display: none; }
+.p3d__toggle[aria-pressed="true"] .p3d__on { display: inline; }
+.p3d figcaption { text-align: left; }
+.p3d .ps__h { margin-top: 20px; }
+.p3d__legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.p3d__item {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%; padding: 10px 12px;
+  border: 0; border-radius: 14px; background: transparent; font: inherit; text-align: left; color: var(--ink); cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+.p3d__item:hover, .p3d__item.is-on { background: rgba(242, 107, 29, 0.09); }
+.p3d__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #163255; color: #fff; font-size: 13px; font-weight: 700; }
+.p3d__item.is-on .p3d__n { background: var(--orange); }
+.p3d__txt strong { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.p3d__txt span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .p3d__spot::after, .p3d__loader { animation: none; } }
 </style>
 </head>
 <body>
@@ -1354,9 +1407,19 @@ html.has-sheet { overflow: hidden; }
           <h3 class="ps__title" id="ps-title-p1" data-i18n="svc.p1.title">Rodillos industriales</h3>
         </header>
         <div class="ps__grid">
-          <figure class="ps__fig">
-            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p1-fig-t"><title id="sheet-p1-fig-t" data-i18n="sheet.p1.fig"></title><rect class="td-metal" x="40" y="158" width="440" height="24" rx="3"/><rect class="td-pu" x="130" y="64" width="300" height="30"/><rect class="td-pu" x="130" y="246" width="300" height="30"/><rect class="td-hatch" x="130" y="94" width="300" height="20"/><rect class="td-hatch" x="130" y="226" width="300" height="20"/><rect class="td-metal" x="130" y="114" width="26" height="112"/><path class="td-line" d="M130,114 L156,226 M156,114 L130,226"/><rect class="td-metal" x="404" y="114" width="26" height="112"/><path class="td-line" d="M404,114 L430,226 M430,114 L404,226"/><path class="td-bond" d="M130,94 L430,94 M130,246 L430,246"/><path class="td-axis" d="M24,170 L496,170"/><path class="td-lead" d="M300,72 L300,35"/><circle class="td-dot" cx="300" cy="72" r="3"/><text class="td-lbl" x="300" y="40" text-anchor="middle" data-i18n="sheet.d.pu">Capa de poliuretano</text><path class="td-lead" d="M190,94 L150,35"/><circle class="td-dot" cx="190" cy="94" r="3"/><text class="td-lbl" x="144" y="40" text-anchor="end" data-i18n="sheet.d.bond">Zona de adhesión</text><path class="td-lead" d="M400,236 L430,319"/><circle class="td-dot" cx="400" cy="236" r="3"/><text class="td-lbl" x="436" y="324" text-anchor="start" data-i18n="sheet.d.core">Núcleo metálico</text><path class="td-lead" d="M143,150 L100,123"/><circle class="td-dot" cx="143" cy="150" r="3"/><text class="td-lbl" x="94" y="128" text-anchor="end" data-i18n="sheet.d.bearing">Rodamiento</text><path class="td-lead" d="M66,182 L90,223"/><circle class="td-dot" cx="66" cy="182" r="3"/><text class="td-lbl" x="96" y="228" text-anchor="start" data-i18n="sheet.d.shaft">Eje</text><path class="td-dim" d="M505,64 L505,276" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="520" y="170.0" text-anchor="middle" transform="rotate(-90 520 170.0)" data-i18n="sheet.d.od">Ø exterior</text><path class="td-dim" d="M130,298 L430,298" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="280.0" y="318" text-anchor="middle" data-i18n="sheet.d.length">Largo</text></svg>
-            <figcaption data-i18n="sheet.p1.fig">Corte longitudinal de un rodillo revestido.</figcaption>
+          <figure class="ps__fig p3d" data-model="p1">
+            <div class="p3d__stage">
+              <div class="p3d__fallback"><svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p1-fig-t"><title id="sheet-p1-fig-t" data-i18n="sheet.p1.fig"></title><rect class="td-metal" x="40" y="158" width="440" height="24" rx="3"/><rect class="td-pu" x="130" y="64" width="300" height="30"/><rect class="td-pu" x="130" y="246" width="300" height="30"/><rect class="td-hatch" x="130" y="94" width="300" height="20"/><rect class="td-hatch" x="130" y="226" width="300" height="20"/><rect class="td-metal" x="130" y="114" width="26" height="112"/><path class="td-line" d="M130,114 L156,226 M156,114 L130,226"/><rect class="td-metal" x="404" y="114" width="26" height="112"/><path class="td-line" d="M404,114 L430,226 M430,114 L404,226"/><path class="td-bond" d="M130,94 L430,94 M130,246 L430,246"/><path class="td-axis" d="M24,170 L496,170"/><path class="td-lead" d="M300,72 L300,35"/><circle class="td-dot" cx="300" cy="72" r="3"/><text class="td-lbl" x="300" y="40" text-anchor="middle" data-i18n="sheet.d.pu">Capa de poliuretano</text><path class="td-lead" d="M190,94 L150,35"/><circle class="td-dot" cx="190" cy="94" r="3"/><text class="td-lbl" x="144" y="40" text-anchor="end" data-i18n="sheet.d.bond">Zona de adhesión</text><path class="td-lead" d="M400,236 L430,319"/><circle class="td-dot" cx="400" cy="236" r="3"/><text class="td-lbl" x="436" y="324" text-anchor="start" data-i18n="sheet.d.core">Núcleo metálico</text><path class="td-lead" d="M143,150 L100,123"/><circle class="td-dot" cx="143" cy="150" r="3"/><text class="td-lbl" x="94" y="128" text-anchor="end" data-i18n="sheet.d.bearing">Rodamiento</text><path class="td-lead" d="M66,182 L90,223"/><circle class="td-dot" cx="66" cy="182" r="3"/><text class="td-lbl" x="96" y="228" text-anchor="start" data-i18n="sheet.d.shaft">Eje</text><path class="td-dim" d="M505,64 L505,276" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="520" y="170.0" text-anchor="middle" transform="rotate(-90 520 170.0)" data-i18n="sheet.d.od">Ø exterior</text><path class="td-dim" d="M130,298 L430,298" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="280.0" y="318" text-anchor="middle" data-i18n="sheet.d.length">Largo</text></svg></div>
+              <div class="p3d__spots"><span class="p3d__spot" data-c="0">1</span><span class="p3d__spot" data-c="1">2</span><span class="p3d__spot" data-c="2">3</span><span class="p3d__spot" data-c="3">4</span></div>
+              <span class="p3d__loader" aria-hidden="true"></span>
+            </div>
+            <div class="p3d__bar">
+              <span class="p3d__hint" data-i18n="sheet.ui.hint">Arrastrá para girar · tocá un número</span>
+              <button type="button" class="p3d__toggle" aria-pressed="false"><span class="p3d__off" data-i18n="sheet.ui.explode">Separar piezas</span><span class="p3d__on" data-i18n="sheet.ui.assemble">Unir piezas</span></button>
+            </div>
+            <figcaption data-i18n="sheet.p1.fig">Rodillo revestido en 3D, con un cuarto abierto para ver las capas.</figcaption>
+            <h4 class="ps__h" data-i18n="sheet.ui.parts">Componentes</h4>
+            <ol class="p3d__legend"><li><button type="button" class="p3d__item" data-c="0"><span class="p3d__n" aria-hidden="true">1</span><span class="p3d__txt"><strong data-i18n="sheet.m.p1.c1.t">Capa de poliuretano</strong><span data-i18n="sheet.m.p1.c1.d">La superficie que trabaja. Se moldea sobre el núcleo con el espesor y la dureza que pide la aplicación: agarre, presión o resistencia a la abrasión.</span></span></button></li><li><button type="button" class="p3d__item" data-c="1"><span class="p3d__n" aria-hidden="true">2</span><span class="p3d__txt"><strong data-i18n="sheet.m.p1.c2.t">Zona de adhesión</strong><span data-i18n="sheet.m.p1.c2.d">Antes de aplicar el poliuretano se limpia y prepara el metal. De esta unión depende que la capa no se despegue con la carga.</span></span></button></li><li><button type="button" class="p3d__item" data-c="2"><span class="p3d__n" aria-hidden="true">3</span><span class="p3d__txt"><strong data-i18n="sheet.m.p1.c3.t">Núcleo metálico</strong><span data-i18n="sheet.m.p1.c3.d">El tubo de acero que da la estructura. Se reutiliza: cuando la capa se gasta, se retira y se vuelve a revestir.</span></span></button></li><li><button type="button" class="p3d__item" data-c="3"><span class="p3d__n" aria-hidden="true">4</span><span class="p3d__txt"><strong data-i18n="sheet.m.p1.c4.t">Rodamientos y eje</strong><span data-i18n="sheet.m.p1.c4.d">Sostienen el rodillo y lo hacen girar. Controlamos sus medidas para que el rodillo vuelva a montarse sin ajustes.</span></span></button></li></ol>
           </figure>
           <div class="ps__body">
             <p class="ps__lead" data-i18n="svc.p1.more1">Trabajamos rodillos de cintas transportadoras, líneas de producción, imprentas y equipos agrícolas. El recubrimiento puede cubrir todo el cuerpo o solo la zona que trabaja.</p>
@@ -1378,9 +1441,19 @@ html.has-sheet { overflow: hidden; }
           <h3 class="ps__title" id="ps-title-p2" data-i18n="svc.p2.title">Ruedas de carga</h3>
         </header>
         <div class="ps__grid">
-          <figure class="ps__fig">
-            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p2-fig-t"><title id="sheet-p2-fig-t" data-i18n="sheet.p2.fig"></title><circle class="td-pu" cx="170" cy="170" r="130"/><circle class="td-metal" cx="170" cy="170" r="100"/><circle class="td-bondc" cx="170" cy="170" r="100"/><circle class="td-hole" cx="227.2" cy="203.0" r="17"/><circle class="td-hole" cx="170.0" cy="236.0" r="17"/><circle class="td-hole" cx="112.8" cy="203.0" r="17"/><circle class="td-hole" cx="112.8" cy="137.0" r="17"/><circle class="td-hole" cx="170.0" cy="104.0" r="17"/><circle class="td-hole" cx="227.2" cy="137.0" r="17"/><circle class="td-metal2" cx="170" cy="170" r="36"/><circle class="td-ring" cx="170" cy="170" r="26"/><circle class="td-hole" cx="170" cy="170" r="16"/><path class="td-axis" d="M20,170 L320,170 M170,20 L170,320"/><rect class="td-pu" x="400" y="40" width="70" height="30"/><rect class="td-pu" x="400" y="270" width="70" height="30"/><rect class="td-hatch" x="406" y="70" width="58" height="200"/><rect class="td-hatch" x="392" y="134" width="86" height="72"/><rect class="td-metal" x="404" y="144" width="62" height="52"/><path class="td-line" d="M404,144 L466,196 M466,144 L404,196"/><path class="td-bond" d="M400,70 L470,70 M400,270 L470,270"/><path class="td-axis" d="M380,170 L490,170"/><path class="td-lead" d="M262,80 L330,29"/><circle class="td-dot" cx="262" cy="80" r="3"/><text class="td-lbl" x="336" y="34" text-anchor="start" data-i18n="sheet.d.tread">Banda de poliuretano</text><path class="td-lead" d="M230,240 L330,313"/><circle class="td-dot" cx="230" cy="240" r="3"/><text class="td-lbl" x="336" y="318" text-anchor="start" data-i18n="sheet.d.core">Núcleo metálico</text><path class="td-lead" d="M150,196 L36,313"/><circle class="td-dot" cx="150" cy="196" r="3"/><text class="td-lbl" x="42" y="318" text-anchor="start" data-i18n="sheet.d.hub">Cubo</text><path class="td-lead" d="M160,148 L36,25"/><circle class="td-dot" cx="160" cy="148" r="3"/><text class="td-lbl" x="42" y="30" text-anchor="start" data-i18n="sheet.d.bearing">Rodamiento</text><path class="td-dim" d="M496,40 L496,300" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="511" y="170.0" text-anchor="middle" transform="rotate(-90 511 170.0)" data-i18n="sheet.d.od">Ø exterior</text><path class="td-dim" d="M400,326 L470,326" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="435.0" y="346" text-anchor="middle" data-i18n="sheet.d.width">Ancho</text></svg>
-            <figcaption data-i18n="sheet.p2.fig">Vista frontal y corte de una rueda de carga.</figcaption>
+          <figure class="ps__fig p3d" data-model="p2">
+            <div class="p3d__stage">
+              <div class="p3d__fallback"><svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p2-fig-t"><title id="sheet-p2-fig-t" data-i18n="sheet.p2.fig"></title><circle class="td-pu" cx="170" cy="170" r="130"/><circle class="td-metal" cx="170" cy="170" r="100"/><circle class="td-bondc" cx="170" cy="170" r="100"/><circle class="td-hole" cx="227.2" cy="203.0" r="17"/><circle class="td-hole" cx="170.0" cy="236.0" r="17"/><circle class="td-hole" cx="112.8" cy="203.0" r="17"/><circle class="td-hole" cx="112.8" cy="137.0" r="17"/><circle class="td-hole" cx="170.0" cy="104.0" r="17"/><circle class="td-hole" cx="227.2" cy="137.0" r="17"/><circle class="td-metal2" cx="170" cy="170" r="36"/><circle class="td-ring" cx="170" cy="170" r="26"/><circle class="td-hole" cx="170" cy="170" r="16"/><path class="td-axis" d="M20,170 L320,170 M170,20 L170,320"/><rect class="td-pu" x="400" y="40" width="70" height="30"/><rect class="td-pu" x="400" y="270" width="70" height="30"/><rect class="td-hatch" x="406" y="70" width="58" height="200"/><rect class="td-hatch" x="392" y="134" width="86" height="72"/><rect class="td-metal" x="404" y="144" width="62" height="52"/><path class="td-line" d="M404,144 L466,196 M466,144 L404,196"/><path class="td-bond" d="M400,70 L470,70 M400,270 L470,270"/><path class="td-axis" d="M380,170 L490,170"/><path class="td-lead" d="M262,80 L330,29"/><circle class="td-dot" cx="262" cy="80" r="3"/><text class="td-lbl" x="336" y="34" text-anchor="start" data-i18n="sheet.d.tread">Banda de poliuretano</text><path class="td-lead" d="M230,240 L330,313"/><circle class="td-dot" cx="230" cy="240" r="3"/><text class="td-lbl" x="336" y="318" text-anchor="start" data-i18n="sheet.d.core">Núcleo metálico</text><path class="td-lead" d="M150,196 L36,313"/><circle class="td-dot" cx="150" cy="196" r="3"/><text class="td-lbl" x="42" y="318" text-anchor="start" data-i18n="sheet.d.hub">Cubo</text><path class="td-lead" d="M160,148 L36,25"/><circle class="td-dot" cx="160" cy="148" r="3"/><text class="td-lbl" x="42" y="30" text-anchor="start" data-i18n="sheet.d.bearing">Rodamiento</text><path class="td-dim" d="M496,40 L496,300" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="511" y="170.0" text-anchor="middle" transform="rotate(-90 511 170.0)" data-i18n="sheet.d.od">Ø exterior</text><path class="td-dim" d="M400,326 L470,326" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="435.0" y="346" text-anchor="middle" data-i18n="sheet.d.width">Ancho</text></svg></div>
+              <div class="p3d__spots"><span class="p3d__spot" data-c="0">1</span><span class="p3d__spot" data-c="1">2</span><span class="p3d__spot" data-c="2">3</span><span class="p3d__spot" data-c="3">4</span></div>
+              <span class="p3d__loader" aria-hidden="true"></span>
+            </div>
+            <div class="p3d__bar">
+              <span class="p3d__hint" data-i18n="sheet.ui.hint">Arrastrá para girar · tocá un número</span>
+              <button type="button" class="p3d__toggle" aria-pressed="false"><span class="p3d__off" data-i18n="sheet.ui.explode">Separar piezas</span><span class="p3d__on" data-i18n="sheet.ui.assemble">Unir piezas</span></button>
+            </div>
+            <figcaption data-i18n="sheet.p2.fig">Rueda de carga en 3D: la banda abierta muestra el núcleo y la unión.</figcaption>
+            <h4 class="ps__h" data-i18n="sheet.ui.parts">Componentes</h4>
+            <ol class="p3d__legend"><li><button type="button" class="p3d__item" data-c="0"><span class="p3d__n" aria-hidden="true">1</span><span class="p3d__txt"><strong data-i18n="sheet.m.p2.c1.t">Banda de poliuretano</strong><span data-i18n="sheet.m.p2.c1.d">La parte que toca el piso. Soporta el peso, los giros y los arranques; su dureza se elige según la carga y el tipo de piso.</span></span></button></li><li><button type="button" class="p3d__item" data-c="1"><span class="p3d__n" aria-hidden="true">2</span><span class="p3d__txt"><strong data-i18n="sheet.m.p2.c2.t">Zona de adhesión</strong><span data-i18n="sheet.m.p2.c2.d">La banda se moldea directamente sobre el núcleo preparado, para que no se suelte con el calor y la carga.</span></span></button></li><li><button type="button" class="p3d__item" data-c="2"><span class="p3d__n" aria-hidden="true">3</span><span class="p3d__txt"><strong data-i18n="sheet.m.p2.c3.t">Núcleo con alivianados</strong><span data-i18n="sheet.m.p2.c3.d">Disco de acero o fundición. Se conserva y se vuelve a revestir cuando la banda se gasta.</span></span></button></li><li><button type="button" class="p3d__item" data-c="3"><span class="p3d__n" aria-hidden="true">4</span><span class="p3d__txt"><strong data-i18n="sheet.m.p2.c4.t">Cubo y rodamiento</strong><span data-i18n="sheet.m.p2.c4.d">Donde la rueda se monta al equipo. Se mantiene la medida original para que vuelva a su lugar.</span></span></button></li></ol>
           </figure>
           <div class="ps__body">
             <p class="ps__lead" data-i18n="svc.p2.more1">Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes, incluidas las ruedas y rodillos de montacargas. La banda de poliuretano es la superficie que toca el piso.</p>
@@ -1402,9 +1475,19 @@ html.has-sheet { overflow: hidden; }
           <h3 class="ps__title" id="ps-title-p3" data-i18n="svc.p3.title">Poleas y tambores</h3>
         </header>
         <div class="ps__grid">
-          <figure class="ps__fig">
-            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p3-fig-t"><title id="sheet-p3-fig-t" data-i18n="sheet.p3.fig"></title><rect class="td-metal" x="30" y="158" width="500" height="24" rx="3"/><path class="td-axis" d="M16,170 L544,170"/><path class="td-pu" d="M120,96 L120,66 L136.5,66 L136.5,76 L146.7,76 L146.7,66 L163.2,66 L163.2,76 L173.3,76 L173.3,66 L189.9,66 L189.9,76 L200.0,76 L200.0,66 L216.5,66 L216.5,76 L226.7,76 L226.7,66 L243.2,66 L243.2,76 L253.3,76 L253.3,66 L269.9,66 L269.9,76 L280.0,76 L280.0,66 L296.5,66 L296.5,76 L306.7,76 L306.7,66 L323.2,66 L323.2,76 L333.3,76 L333.3,66 L349.9,66 L349.9,76 L360.0,76 L360.0,66 L376.5,66 L376.5,76 L386.7,76 L386.7,66 L403.2,66 L403.2,76 L413.3,76 L413.3,66 L440,66 L440,96 Z"/><path class="td-pu" d="M120,244 L120,274 L136.5,274 L136.5,264 L146.7,264 L146.7,274 L163.2,274 L163.2,264 L173.3,264 L173.3,274 L189.9,274 L189.9,264 L200.0,264 L200.0,274 L216.5,274 L216.5,264 L226.7,264 L226.7,274 L243.2,274 L243.2,264 L253.3,264 L253.3,274 L269.9,274 L269.9,264 L280.0,264 L280.0,274 L296.5,274 L296.5,264 L306.7,264 L306.7,274 L323.2,274 L323.2,264 L333.3,264 L333.3,274 L349.9,274 L349.9,264 L360.0,264 L360.0,274 L376.5,274 L376.5,264 L386.7,264 L386.7,274 L403.2,274 L403.2,264 L413.3,264 L413.3,274 L440,274 L440,244 Z"/><rect class="td-hatch" x="120" y="96" width="320" height="16"/><rect class="td-hatch" x="120" y="228" width="320" height="16"/><path class="td-hatchp" d="M120,112 L160,158 L160,182 L120,228 Z"/><path class="td-hatchp" d="M440,112 L400,158 L400,182 L440,228 Z"/><path class="td-bond" d="M120,96 L440,96 M120,244 L440,244"/><path class="td-belt" d="M40,58 L520,58"/><path class="td-lead" d="M90,58 L110,35"/><circle class="td-dot" cx="90" cy="58" r="3"/><text class="td-lbl" x="116" y="40" text-anchor="start" data-i18n="sheet.d.belt">Cinta</text><path class="td-lead" d="M262,72 L280,25"/><circle class="td-dot" cx="262" cy="72" r="3"/><text class="td-lbl" x="280" y="30" text-anchor="middle" data-i18n="sheet.d.grooves">Ranuras de drenaje</text><path class="td-lead" d="M300,236 L330,321"/><circle class="td-dot" cx="300" cy="236" r="3"/><text class="td-lbl" x="336" y="326" text-anchor="start" data-i18n="sheet.d.drum">Tambor metálico</text><path class="td-lead" d="M500,176 L520,209"/><circle class="td-dot" cx="500" cy="176" r="3"/><text class="td-lbl" x="514" y="214" text-anchor="end" data-i18n="sheet.d.shaft">Eje</text><path class="td-lead" d="M150,270 L40,313"/><circle class="td-dot" cx="150" cy="270" r="3"/><text class="td-lbl" x="46" y="318" text-anchor="start" data-i18n="sheet.d.pu">Capa de poliuretano</text></svg>
-            <figcaption data-i18n="sheet.p3.fig">Corte de un tambor con revestimiento ranurado.</figcaption>
+          <figure class="ps__fig p3d" data-model="p3">
+            <div class="p3d__stage">
+              <div class="p3d__fallback"><svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p3-fig-t"><title id="sheet-p3-fig-t" data-i18n="sheet.p3.fig"></title><rect class="td-metal" x="30" y="158" width="500" height="24" rx="3"/><path class="td-axis" d="M16,170 L544,170"/><path class="td-pu" d="M120,96 L120,66 L136.5,66 L136.5,76 L146.7,76 L146.7,66 L163.2,66 L163.2,76 L173.3,76 L173.3,66 L189.9,66 L189.9,76 L200.0,76 L200.0,66 L216.5,66 L216.5,76 L226.7,76 L226.7,66 L243.2,66 L243.2,76 L253.3,76 L253.3,66 L269.9,66 L269.9,76 L280.0,76 L280.0,66 L296.5,66 L296.5,76 L306.7,76 L306.7,66 L323.2,66 L323.2,76 L333.3,76 L333.3,66 L349.9,66 L349.9,76 L360.0,76 L360.0,66 L376.5,66 L376.5,76 L386.7,76 L386.7,66 L403.2,66 L403.2,76 L413.3,76 L413.3,66 L440,66 L440,96 Z"/><path class="td-pu" d="M120,244 L120,274 L136.5,274 L136.5,264 L146.7,264 L146.7,274 L163.2,274 L163.2,264 L173.3,264 L173.3,274 L189.9,274 L189.9,264 L200.0,264 L200.0,274 L216.5,274 L216.5,264 L226.7,264 L226.7,274 L243.2,274 L243.2,264 L253.3,264 L253.3,274 L269.9,274 L269.9,264 L280.0,264 L280.0,274 L296.5,274 L296.5,264 L306.7,264 L306.7,274 L323.2,274 L323.2,264 L333.3,264 L333.3,274 L349.9,274 L349.9,264 L360.0,264 L360.0,274 L376.5,274 L376.5,264 L386.7,264 L386.7,274 L403.2,274 L403.2,264 L413.3,264 L413.3,274 L440,274 L440,244 Z"/><rect class="td-hatch" x="120" y="96" width="320" height="16"/><rect class="td-hatch" x="120" y="228" width="320" height="16"/><path class="td-hatchp" d="M120,112 L160,158 L160,182 L120,228 Z"/><path class="td-hatchp" d="M440,112 L400,158 L400,182 L440,228 Z"/><path class="td-bond" d="M120,96 L440,96 M120,244 L440,244"/><path class="td-belt" d="M40,58 L520,58"/><path class="td-lead" d="M90,58 L110,35"/><circle class="td-dot" cx="90" cy="58" r="3"/><text class="td-lbl" x="116" y="40" text-anchor="start" data-i18n="sheet.d.belt">Cinta</text><path class="td-lead" d="M262,72 L280,25"/><circle class="td-dot" cx="262" cy="72" r="3"/><text class="td-lbl" x="280" y="30" text-anchor="middle" data-i18n="sheet.d.grooves">Ranuras de drenaje</text><path class="td-lead" d="M300,236 L330,321"/><circle class="td-dot" cx="300" cy="236" r="3"/><text class="td-lbl" x="336" y="326" text-anchor="start" data-i18n="sheet.d.drum">Tambor metálico</text><path class="td-lead" d="M500,176 L520,209"/><circle class="td-dot" cx="500" cy="176" r="3"/><text class="td-lbl" x="514" y="214" text-anchor="end" data-i18n="sheet.d.shaft">Eje</text><path class="td-lead" d="M150,270 L40,313"/><circle class="td-dot" cx="150" cy="270" r="3"/><text class="td-lbl" x="46" y="318" text-anchor="start" data-i18n="sheet.d.pu">Capa de poliuretano</text></svg></div>
+              <div class="p3d__spots"><span class="p3d__spot" data-c="0">1</span><span class="p3d__spot" data-c="1">2</span><span class="p3d__spot" data-c="2">3</span><span class="p3d__spot" data-c="3">4</span></div>
+              <span class="p3d__loader" aria-hidden="true"></span>
+            </div>
+            <div class="p3d__bar">
+              <span class="p3d__hint" data-i18n="sheet.ui.hint">Arrastrá para girar · tocá un número</span>
+              <button type="button" class="p3d__toggle" aria-pressed="false"><span class="p3d__off" data-i18n="sheet.ui.explode">Separar piezas</span><span class="p3d__on" data-i18n="sheet.ui.assemble">Unir piezas</span></button>
+            </div>
+            <figcaption data-i18n="sheet.p3.fig">Tambor en 3D con revestimiento ranurado y un sector abierto.</figcaption>
+            <h4 class="ps__h" data-i18n="sheet.ui.parts">Componentes</h4>
+            <ol class="p3d__legend"><li><button type="button" class="p3d__item" data-c="0"><span class="p3d__n" aria-hidden="true">1</span><span class="p3d__txt"><strong data-i18n="sheet.m.p3.c1.t">Revestimiento ranurado</strong><span data-i18n="sheet.m.p3.c1.d">Aumenta el agarre entre el tambor y la cinta y evita que patine. Las ranuras ayudan a evacuar agua y barro.</span></span></button></li><li><button type="button" class="p3d__item" data-c="1"><span class="p3d__n" aria-hidden="true">2</span><span class="p3d__txt"><strong data-i18n="sheet.m.p3.c2.t">Tambor de acero</strong><span data-i18n="sheet.m.p3.c2.d">El cuerpo cilíndrico que recibe la tensión de la cinta. Revisamos su estado antes de revestirlo.</span></span></button></li><li><button type="button" class="p3d__item" data-c="2"><span class="p3d__n" aria-hidden="true">3</span><span class="p3d__txt"><strong data-i18n="sheet.m.p3.c3.t">Discos laterales</strong><span data-i18n="sheet.m.p3.c3.d">Cierran el tambor y lo unen al eje; por ellos pasa toda la fuerza de la transmisión.</span></span></button></li><li><button type="button" class="p3d__item" data-c="3"><span class="p3d__n" aria-hidden="true">4</span><span class="p3d__txt"><strong data-i18n="sheet.m.p3.c4.t">Eje</strong><span data-i18n="sheet.m.p3.c4.d">Transmite el movimiento del motor o sostiene el tambor en la cola y el retorno.</span></span></button></li></ol>
           </figure>
           <div class="ps__body">
             <p class="ps__lead" data-i18n="svc.p3.more1">Revestimos poleas motrices, de cola y de retorno, y tambores de cintas transportadoras en logística, minería y agroindustria.</p>
@@ -1426,9 +1509,19 @@ html.has-sheet { overflow: hidden; }
           <h3 class="ps__title" id="ps-title-p4" data-i18n="svc.p4.title">Tolvas y canaletas</h3>
         </header>
         <div class="ps__grid">
-          <figure class="ps__fig">
-            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p4-fig-t"><title id="sheet-p4-fig-t" data-i18n="sheet.p4.fig"></title><path class="td-steel" d="M40,62 L80,62 M480,62 L520,62"/><path class="td-steelw" d="M70,70 L490,70 L350,276 L210,276 Z"/><path class="td-pu" d="M86,78 L474,78 L344,266 L216,266 Z M118,94 L442,94 L332,252 L228,252 Z" fill-rule="evenodd"/><path class="td-pu td-pu--thick" d="M380,94 L442,94 L332,252 L312,252 Z"/><circle class="td-rock" cx="250" cy="18" r="7"/><circle class="td-rock" cx="270" cy="36" r="5"/><circle class="td-rock" cx="240" cy="48" r="6"/><circle class="td-rock" cx="262" cy="60" r="8"/><circle class="td-rock" cx="300" cy="112" r="7"/><circle class="td-rock" cx="330" cy="140" r="6"/><path class="td-flow" d="M256,20 C 300,70 350,110 400,150" marker-end="url(#td-arrow-o)"/><path class="td-lead" d="M248,40 L160,25"/><circle class="td-dot" cx="248" cy="40" r="3"/><text class="td-lbl" x="154" y="30" text-anchor="end" data-i18n="sheet.d.flow">Material</text><path class="td-lead" d="M404,150 L430,217"/><circle class="td-dot" cx="404" cy="150" r="3"/><text class="td-lbl" x="436" y="222" text-anchor="start" data-i18n="sheet.d.impact">Zona de impacto</text><path class="td-lead" d="M150,140 L20,227"/><circle class="td-dot" cx="150" cy="140" r="3"/><text class="td-lbl" x="26" y="232" text-anchor="start" data-i18n="sheet.d.liner">Revestimiento de PU</text><path class="td-lead" d="M196,250 L30,305"/><circle class="td-dot" cx="196" cy="250" r="3"/><text class="td-lbl" x="36" y="310" text-anchor="start" data-i18n="sheet.d.wall">Chapa de acero</text><path class="td-dim" d="M98,86 L126,104" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="18" y="122" data-i18n="sheet.d.thick">Espesor</text></svg>
-            <figcaption data-i18n="sheet.p4.fig">Corte de una tolva con revestimiento interior.</figcaption>
+          <figure class="ps__fig p3d" data-model="p4">
+            <div class="p3d__stage">
+              <div class="p3d__fallback"><svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p4-fig-t"><title id="sheet-p4-fig-t" data-i18n="sheet.p4.fig"></title><path class="td-steel" d="M40,62 L80,62 M480,62 L520,62"/><path class="td-steelw" d="M70,70 L490,70 L350,276 L210,276 Z"/><path class="td-pu" d="M86,78 L474,78 L344,266 L216,266 Z M118,94 L442,94 L332,252 L228,252 Z" fill-rule="evenodd"/><path class="td-pu td-pu--thick" d="M380,94 L442,94 L332,252 L312,252 Z"/><circle class="td-rock" cx="250" cy="18" r="7"/><circle class="td-rock" cx="270" cy="36" r="5"/><circle class="td-rock" cx="240" cy="48" r="6"/><circle class="td-rock" cx="262" cy="60" r="8"/><circle class="td-rock" cx="300" cy="112" r="7"/><circle class="td-rock" cx="330" cy="140" r="6"/><path class="td-flow" d="M256,20 C 300,70 350,110 400,150" marker-end="url(#td-arrow-o)"/><path class="td-lead" d="M248,40 L160,25"/><circle class="td-dot" cx="248" cy="40" r="3"/><text class="td-lbl" x="154" y="30" text-anchor="end" data-i18n="sheet.d.flow">Material</text><path class="td-lead" d="M404,150 L430,217"/><circle class="td-dot" cx="404" cy="150" r="3"/><text class="td-lbl" x="436" y="222" text-anchor="start" data-i18n="sheet.d.impact">Zona de impacto</text><path class="td-lead" d="M150,140 L20,227"/><circle class="td-dot" cx="150" cy="140" r="3"/><text class="td-lbl" x="26" y="232" text-anchor="start" data-i18n="sheet.d.liner">Revestimiento de PU</text><path class="td-lead" d="M196,250 L30,305"/><circle class="td-dot" cx="196" cy="250" r="3"/><text class="td-lbl" x="36" y="310" text-anchor="start" data-i18n="sheet.d.wall">Chapa de acero</text><path class="td-dim" d="M98,86 L126,104" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="18" y="122" data-i18n="sheet.d.thick">Espesor</text></svg></div>
+              <div class="p3d__spots"><span class="p3d__spot" data-c="0">1</span><span class="p3d__spot" data-c="1">2</span><span class="p3d__spot" data-c="2">3</span><span class="p3d__spot" data-c="3">4</span></div>
+              <span class="p3d__loader" aria-hidden="true"></span>
+            </div>
+            <div class="p3d__bar">
+              <span class="p3d__hint" data-i18n="sheet.ui.hint">Arrastrá para girar · tocá un número</span>
+              <button type="button" class="p3d__toggle" aria-pressed="false"><span class="p3d__off" data-i18n="sheet.ui.explode">Separar piezas</span><span class="p3d__on" data-i18n="sheet.ui.assemble">Unir piezas</span></button>
+            </div>
+            <figcaption data-i18n="sheet.p4.fig">Tolva en 3D sin la pared delantera, con material cayendo sobre el revestimiento.</figcaption>
+            <h4 class="ps__h" data-i18n="sheet.ui.parts">Componentes</h4>
+            <ol class="p3d__legend"><li><button type="button" class="p3d__item" data-c="0"><span class="p3d__n" aria-hidden="true">1</span><span class="p3d__txt"><strong data-i18n="sheet.m.p4.c1.t">Revestimiento de poliuretano</strong><span data-i18n="sheet.m.p4.c1.d">Capa interior que recibe la caída y el roce del material. Protege la chapa y reduce el ruido.</span></span></button></li><li><button type="button" class="p3d__item" data-c="1"><span class="p3d__n" aria-hidden="true">2</span><span class="p3d__txt"><strong data-i18n="sheet.m.p4.c2.t">Zona de impacto</strong><span data-i18n="sheet.m.p4.c2.d">Donde el material golpea con más fuerza. Ahí la capa se hace más gruesa o con una formulación más elástica.</span></span></button></li><li><button type="button" class="p3d__item" data-c="2"><span class="p3d__n" aria-hidden="true">3</span><span class="p3d__txt"><strong data-i18n="sheet.m.p4.c3.t">Chapa de acero</strong><span data-i18n="sheet.m.p4.c3.d">La estructura de la tolva. Con el revestimiento deja de gastarse y no hay que reemplazarla.</span></span></button></li><li><button type="button" class="p3d__item" data-c="3"><span class="p3d__n" aria-hidden="true">4</span><span class="p3d__txt"><strong data-i18n="sheet.m.p4.c4.t">Brida de montaje</strong><span data-i18n="sheet.m.p4.c4.d">El borde con perforaciones para fijar la tolva al equipo; se mantiene igual.</span></span></button></li></ol>
           </figure>
           <div class="ps__body">
             <p class="ps__lead" data-i18n="svc.p4.more1">Revestimos tolvas, canaletas, alimentadores y componentes de cribas en minería, canteras, áridos y plantas de procesamiento.</p>
@@ -1450,9 +1543,19 @@ html.has-sheet { overflow: hidden; }
           <h3 class="ps__title" id="ps-title-p5" data-i18n="svc.p5.title">Raspadores, topes y amortiguadores</h3>
         </header>
         <div class="ps__grid">
-          <figure class="ps__fig">
-            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p5-fig-t"><title id="sheet-p5-fig-t" data-i18n="sheet.p5.fig"></title><rect class="td-hatch" x="70" y="232" width="420" height="26"/><rect class="td-hole2" x="104" y="232" width="22" height="26"/><rect class="td-hole2" x="434" y="232" width="22" height="26"/><path class="td-metal" d="M100,262 L130,262 L124,232 L106,232 Z" transform="translate(0,-30)" opacity="0"/><path class="td-pu" d="M170,232 L170,128 L200,98 L360,98 L390,128 L390,232 Z"/><path class="td-deform" d="M160,232 L160,150 L196,124 L364,124 L400,150 L400,232"/><path class="td-bond" d="M170,232 L390,232"/><path class="td-load" d="M280,20 L280,84" marker-end="url(#td-arrow-o)"/><path class="td-bolt" d="M98,222 L132,222 L126,232 L104,232 Z M108,232 L122,232 L122,272 L108,272 Z"/><path class="td-bolt" d="M428,222 L462,222 L456,232 L434,232 Z M438,232 L452,232 L452,272 L438,272 Z"/><path class="td-lead" d="M280,40 L300,31"/><circle class="td-dot" cx="280" cy="40" r="3"/><text class="td-lbl" x="306" y="36" text-anchor="start" data-i18n="sheet.d.load">Carga o golpe</text><path class="td-lead" d="M370,150 L410,91"/><circle class="td-dot" cx="370" cy="150" r="3"/><text class="td-lbl" x="416" y="96" text-anchor="start" data-i18n="sheet.d.block">Bloque de PU</text><path class="td-lead" d="M300,258 L320,301"/><circle class="td-dot" cx="300" cy="258" r="3"/><text class="td-lbl" x="326" y="306" text-anchor="start" data-i18n="sheet.d.base">Base metálica</text><path class="td-lead" d="M115,262 L40,301"/><circle class="td-dot" cx="115" cy="262" r="3"/><text class="td-lbl" x="46" y="306" text-anchor="start" data-i18n="sheet.d.bolt">Fijación</text><path class="td-dim" d="M150,98 L150,232" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="143" y="165.0" text-anchor="middle" transform="rotate(-90 143 165.0)" data-i18n="sheet.d.thick">Espesor</text></svg>
-            <figcaption data-i18n="sheet.p5.fig">Corte de un tope de poliuretano sobre base metálica.</figcaption>
+          <figure class="ps__fig p3d" data-model="p5">
+            <div class="p3d__stage">
+              <div class="p3d__fallback"><svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p5-fig-t"><title id="sheet-p5-fig-t" data-i18n="sheet.p5.fig"></title><rect class="td-hatch" x="70" y="232" width="420" height="26"/><rect class="td-hole2" x="104" y="232" width="22" height="26"/><rect class="td-hole2" x="434" y="232" width="22" height="26"/><path class="td-metal" d="M100,262 L130,262 L124,232 L106,232 Z" transform="translate(0,-30)" opacity="0"/><path class="td-pu" d="M170,232 L170,128 L200,98 L360,98 L390,128 L390,232 Z"/><path class="td-deform" d="M160,232 L160,150 L196,124 L364,124 L400,150 L400,232"/><path class="td-bond" d="M170,232 L390,232"/><path class="td-load" d="M280,20 L280,84" marker-end="url(#td-arrow-o)"/><path class="td-bolt" d="M98,222 L132,222 L126,232 L104,232 Z M108,232 L122,232 L122,272 L108,272 Z"/><path class="td-bolt" d="M428,222 L462,222 L456,232 L434,232 Z M438,232 L452,232 L452,272 L438,272 Z"/><path class="td-lead" d="M280,40 L300,31"/><circle class="td-dot" cx="280" cy="40" r="3"/><text class="td-lbl" x="306" y="36" text-anchor="start" data-i18n="sheet.d.load">Carga o golpe</text><path class="td-lead" d="M370,150 L410,91"/><circle class="td-dot" cx="370" cy="150" r="3"/><text class="td-lbl" x="416" y="96" text-anchor="start" data-i18n="sheet.d.block">Bloque de PU</text><path class="td-lead" d="M300,258 L320,301"/><circle class="td-dot" cx="300" cy="258" r="3"/><text class="td-lbl" x="326" y="306" text-anchor="start" data-i18n="sheet.d.base">Base metálica</text><path class="td-lead" d="M115,262 L40,301"/><circle class="td-dot" cx="115" cy="262" r="3"/><text class="td-lbl" x="46" y="306" text-anchor="start" data-i18n="sheet.d.bolt">Fijación</text><path class="td-dim" d="M150,98 L150,232" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="143" y="165.0" text-anchor="middle" transform="rotate(-90 143 165.0)" data-i18n="sheet.d.thick">Espesor</text></svg></div>
+              <div class="p3d__spots"><span class="p3d__spot" data-c="0">1</span><span class="p3d__spot" data-c="1">2</span><span class="p3d__spot" data-c="2">3</span><span class="p3d__spot" data-c="3">4</span></div>
+              <span class="p3d__loader" aria-hidden="true"></span>
+            </div>
+            <div class="p3d__bar">
+              <span class="p3d__hint" data-i18n="sheet.ui.hint">Arrastrá para girar · tocá un número</span>
+              <button type="button" class="p3d__toggle" aria-pressed="false"><span class="p3d__off" data-i18n="sheet.ui.explode">Separar piezas</span><span class="p3d__on" data-i18n="sheet.ui.assemble">Unir piezas</span></button>
+            </div>
+            <figcaption data-i18n="sheet.p5.fig">Tope en 3D recibiendo golpes: el poliuretano se deforma y recupera su forma.</figcaption>
+            <h4 class="ps__h" data-i18n="sheet.ui.parts">Componentes</h4>
+            <ol class="p3d__legend"><li><button type="button" class="p3d__item" data-c="0"><span class="p3d__n" aria-hidden="true">1</span><span class="p3d__txt"><strong data-i18n="sheet.m.p5.c1.t">Bloque de poliuretano</strong><span data-i18n="sheet.m.p5.c1.d">Absorbe el golpe deformándose y vuelve a su forma. La forma y la dureza definen cuánta energía absorbe.</span></span></button></li><li><button type="button" class="p3d__item" data-c="1"><span class="p3d__n" aria-hidden="true">2</span><span class="p3d__txt"><strong data-i18n="sheet.m.p5.c2.t">Base metálica</strong><span data-i18n="sheet.m.p5.c2.d">Placa de acero donde se moldea o se fija el bloque, con perforaciones para montarlo.</span></span></button></li><li><button type="button" class="p3d__item" data-c="2"><span class="p3d__n" aria-hidden="true">3</span><span class="p3d__txt"><strong data-i18n="sheet.m.p5.c3.t">Fijaciones</strong><span data-i18n="sheet.m.p5.c3.d">Tornillos avellanados que quedan al ras de la base para no interferir con el golpe.</span></span></button></li><li><button type="button" class="p3d__item" data-c="3"><span class="p3d__n" aria-hidden="true">4</span><span class="p3d__txt"><strong data-i18n="sheet.m.p5.c4.t">Pieza que golpea</strong><span data-i18n="sheet.m.p5.c4.d">El carro, la compuerta o el mecanismo que llega a fin de carrera. Medimos su recorrido y su fuerza.</span></span></button></li></ol>
           </figure>
           <div class="ps__body">
             <p class="ps__lead" data-i18n="svc.p5.more1">Fabricamos raspadores de cinta, topes de fin de carrera y amortiguadores de golpe a partir de barras de poliuretano o moldeados sobre una base de metal.</p>
@@ -1474,9 +1577,19 @@ html.has-sheet { overflow: hidden; }
           <h3 class="ps__title" id="ps-title-p6" data-i18n="svc.p6.title">Placas de desgaste y piezas especiales</h3>
         </header>
         <div class="ps__grid">
-          <figure class="ps__fig">
-            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p6-fig-t"><title id="sheet-p6-fig-t" data-i18n="sheet.p6.fig"></title><rect class="td-hatch" x="50" y="190" width="460" height="34"/><rect class="td-pu" x="50" y="124" width="460" height="66"/><path class="td-bond" d="M50,190 L510,190"/><path class="td-hole" d="M118,124 L162,124 L149,150 L149,224 L131,224 L131,150 Z"/><path class="td-bolt" d="M122,132 L158,132 L147,152 L147,246 L133,246 L133,152 Z"/><path class="td-line" d="M135,132 L145,132"/><path class="td-hole" d="M398,124 L442,124 L429,150 L429,224 L411,224 L411,150 Z"/><path class="td-bolt" d="M402,132 L438,132 L427,152 L427,246 L413,246 L413,152 Z"/><path class="td-line" d="M415,132 L425,132"/><path class="td-flow" d="M90,92 L470,92" marker-end="url(#td-arrow-o)"/><circle class="td-rock" cx="110" cy="106" r="6"/><circle class="td-rock" cx="190" cy="110" r="5"/><circle class="td-rock" cx="260" cy="104" r="7"/><circle class="td-rock" cx="340" cy="109" r="5"/><circle class="td-rock" cx="400" cy="106" r="6"/><path class="td-lead" d="M280,124 L280,55"/><circle class="td-dot" cx="280" cy="124" r="3"/><text class="td-lbl" x="280" y="60" text-anchor="middle" data-i18n="sheet.d.wear">Superficie de desgaste</text><path class="td-lead" d="M140,246 L40,285"/><circle class="td-dot" cx="140" cy="246" r="3"/><text class="td-lbl" x="46" y="290" text-anchor="start" data-i18n="sheet.d.screw">Tornillo avellanado</text><path class="td-lead" d="M330,214 L300,287"/><circle class="td-dot" cx="330" cy="214" r="3"/><text class="td-lbl" x="306" y="292" text-anchor="start" data-i18n="sheet.d.base">Base metálica</text><path class="td-dim" d="M530,124 L530,190" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="523" y="157.0" text-anchor="middle" transform="rotate(-90 523 157.0)" data-i18n="sheet.d.thick">Espesor</text></svg>
-            <figcaption data-i18n="sheet.p6.fig">Corte de una placa de desgaste atornillada.</figcaption>
+          <figure class="ps__fig p3d" data-model="p6">
+            <div class="p3d__stage">
+              <div class="p3d__fallback"><svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p6-fig-t"><title id="sheet-p6-fig-t" data-i18n="sheet.p6.fig"></title><rect class="td-hatch" x="50" y="190" width="460" height="34"/><rect class="td-pu" x="50" y="124" width="460" height="66"/><path class="td-bond" d="M50,190 L510,190"/><path class="td-hole" d="M118,124 L162,124 L149,150 L149,224 L131,224 L131,150 Z"/><path class="td-bolt" d="M122,132 L158,132 L147,152 L147,246 L133,246 L133,152 Z"/><path class="td-line" d="M135,132 L145,132"/><path class="td-hole" d="M398,124 L442,124 L429,150 L429,224 L411,224 L411,150 Z"/><path class="td-bolt" d="M402,132 L438,132 L427,152 L427,246 L413,246 L413,152 Z"/><path class="td-line" d="M415,132 L425,132"/><path class="td-flow" d="M90,92 L470,92" marker-end="url(#td-arrow-o)"/><circle class="td-rock" cx="110" cy="106" r="6"/><circle class="td-rock" cx="190" cy="110" r="5"/><circle class="td-rock" cx="260" cy="104" r="7"/><circle class="td-rock" cx="340" cy="109" r="5"/><circle class="td-rock" cx="400" cy="106" r="6"/><path class="td-lead" d="M280,124 L280,55"/><circle class="td-dot" cx="280" cy="124" r="3"/><text class="td-lbl" x="280" y="60" text-anchor="middle" data-i18n="sheet.d.wear">Superficie de desgaste</text><path class="td-lead" d="M140,246 L40,285"/><circle class="td-dot" cx="140" cy="246" r="3"/><text class="td-lbl" x="46" y="290" text-anchor="start" data-i18n="sheet.d.screw">Tornillo avellanado</text><path class="td-lead" d="M330,214 L300,287"/><circle class="td-dot" cx="330" cy="214" r="3"/><text class="td-lbl" x="306" y="292" text-anchor="start" data-i18n="sheet.d.base">Base metálica</text><path class="td-dim" d="M530,124 L530,190" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="523" y="157.0" text-anchor="middle" transform="rotate(-90 523 157.0)" data-i18n="sheet.d.thick">Espesor</text></svg></div>
+              <div class="p3d__spots"><span class="p3d__spot" data-c="0">1</span><span class="p3d__spot" data-c="1">2</span><span class="p3d__spot" data-c="2">3</span><span class="p3d__spot" data-c="3">4</span></div>
+              <span class="p3d__loader" aria-hidden="true"></span>
+            </div>
+            <div class="p3d__bar">
+              <span class="p3d__hint" data-i18n="sheet.ui.hint">Arrastrá para girar · tocá un número</span>
+              <button type="button" class="p3d__toggle" aria-pressed="false"><span class="p3d__off" data-i18n="sheet.ui.explode">Separar piezas</span><span class="p3d__on" data-i18n="sheet.ui.assemble">Unir piezas</span></button>
+            </div>
+            <figcaption data-i18n="sheet.p6.fig">Placa de desgaste en 3D con material deslizando sobre el poliuretano.</figcaption>
+            <h4 class="ps__h" data-i18n="sheet.ui.parts">Componentes</h4>
+            <ol class="p3d__legend"><li><button type="button" class="p3d__item" data-c="0"><span class="p3d__n" aria-hidden="true">1</span><span class="p3d__txt"><strong data-i18n="sheet.m.p6.c1.t">Placa de poliuretano</strong><span data-i18n="sheet.m.p6.c1.d">Superficie de sacrificio que recibe el roce y los golpes en lugar del metal de la máquina.</span></span></button></li><li><button type="button" class="p3d__item" data-c="1"><span class="p3d__n" aria-hidden="true">2</span><span class="p3d__txt"><strong data-i18n="sheet.m.p6.c2.t">Tornillos avellanados</strong><span data-i18n="sheet.m.p6.c2.d">Fijan la placa sin sobresalir: la cabeza queda dentro del poliuretano, lejos del material que pasa.</span></span></button></li><li><button type="button" class="p3d__item" data-c="2"><span class="p3d__n" aria-hidden="true">3</span><span class="p3d__txt"><strong data-i18n="sheet.m.p6.c3.t">Base de acero</strong><span data-i18n="sheet.m.p6.c3.d">La chapa de la máquina que se protege. Cuando la placa se gasta, solo se cambia la placa.</span></span></button></li><li><button type="button" class="p3d__item" data-c="3"><span class="p3d__n" aria-hidden="true">4</span><span class="p3d__txt"><strong data-i18n="sheet.m.p6.c4.t">Material en movimiento</strong><span data-i18n="sheet.m.p6.c4.d">Piedras, granos, cajas o piezas que se deslizan; su tamaño y velocidad definen el espesor.</span></span></button></li></ol>
           </figure>
           <div class="ps__body">
             <p class="ps__lead" data-i18n="svc.p6.more1">Las placas de desgaste protegen superficies de metal en maquinaria de obra, talleres y plantas de fabricación. Las piezas especiales se hacen a medida, una por una.</p>
@@ -1560,6 +1673,58 @@ html.has-sheet { overflow: hidden; }
       'sheet.quote': 'Para cotizar, envianos',
       'sheet.note': 'Valores de referencia de la industria. La formulación, la dureza y el espesor se definen en la evaluación de cada pieza.',
       'sheet.cta': 'Pedir evaluación de esta pieza',
+      'sheet.ui.hint': 'Arrastrá para girar · tocá un número',
+      'sheet.ui.explode': 'Separar piezas',
+      'sheet.ui.assemble': 'Unir piezas',
+      'sheet.ui.parts': 'Componentes',
+      'sheet.m.p1.c1.t': 'Capa de poliuretano',
+      'sheet.m.p1.c1.d': 'La superficie que trabaja. Se moldea sobre el núcleo con el espesor y la dureza que pide la aplicación: agarre, presión o resistencia a la abrasión.',
+      'sheet.m.p1.c2.t': 'Zona de adhesión',
+      'sheet.m.p1.c2.d': 'Antes de aplicar el poliuretano se limpia y prepara el metal. De esta unión depende que la capa no se despegue con la carga.',
+      'sheet.m.p1.c3.t': 'Núcleo metálico',
+      'sheet.m.p1.c3.d': 'El tubo de acero que da la estructura. Se reutiliza: cuando la capa se gasta, se retira y se vuelve a revestir.',
+      'sheet.m.p1.c4.t': 'Rodamientos y eje',
+      'sheet.m.p1.c4.d': 'Sostienen el rodillo y lo hacen girar. Controlamos sus medidas para que el rodillo vuelva a montarse sin ajustes.',
+      'sheet.m.p2.c1.t': 'Banda de poliuretano',
+      'sheet.m.p2.c1.d': 'La parte que toca el piso. Soporta el peso, los giros y los arranques; su dureza se elige según la carga y el tipo de piso.',
+      'sheet.m.p2.c2.t': 'Zona de adhesión',
+      'sheet.m.p2.c2.d': 'La banda se moldea directamente sobre el núcleo preparado, para que no se suelte con el calor y la carga.',
+      'sheet.m.p2.c3.t': 'Núcleo con alivianados',
+      'sheet.m.p2.c3.d': 'Disco de acero o fundición. Se conserva y se vuelve a revestir cuando la banda se gasta.',
+      'sheet.m.p2.c4.t': 'Cubo y rodamiento',
+      'sheet.m.p2.c4.d': 'Donde la rueda se monta al equipo. Se mantiene la medida original para que vuelva a su lugar.',
+      'sheet.m.p3.c1.t': 'Revestimiento ranurado',
+      'sheet.m.p3.c1.d': 'Aumenta el agarre entre el tambor y la cinta y evita que patine. Las ranuras ayudan a evacuar agua y barro.',
+      'sheet.m.p3.c2.t': 'Tambor de acero',
+      'sheet.m.p3.c2.d': 'El cuerpo cilíndrico que recibe la tensión de la cinta. Revisamos su estado antes de revestirlo.',
+      'sheet.m.p3.c3.t': 'Discos laterales',
+      'sheet.m.p3.c3.d': 'Cierran el tambor y lo unen al eje; por ellos pasa toda la fuerza de la transmisión.',
+      'sheet.m.p3.c4.t': 'Eje',
+      'sheet.m.p3.c4.d': 'Transmite el movimiento del motor o sostiene el tambor en la cola y el retorno.',
+      'sheet.m.p4.c1.t': 'Revestimiento de poliuretano',
+      'sheet.m.p4.c1.d': 'Capa interior que recibe la caída y el roce del material. Protege la chapa y reduce el ruido.',
+      'sheet.m.p4.c2.t': 'Zona de impacto',
+      'sheet.m.p4.c2.d': 'Donde el material golpea con más fuerza. Ahí la capa se hace más gruesa o con una formulación más elástica.',
+      'sheet.m.p4.c3.t': 'Chapa de acero',
+      'sheet.m.p4.c3.d': 'La estructura de la tolva. Con el revestimiento deja de gastarse y no hay que reemplazarla.',
+      'sheet.m.p4.c4.t': 'Brida de montaje',
+      'sheet.m.p4.c4.d': 'El borde con perforaciones para fijar la tolva al equipo; se mantiene igual.',
+      'sheet.m.p5.c1.t': 'Bloque de poliuretano',
+      'sheet.m.p5.c1.d': 'Absorbe el golpe deformándose y vuelve a su forma. La forma y la dureza definen cuánta energía absorbe.',
+      'sheet.m.p5.c2.t': 'Base metálica',
+      'sheet.m.p5.c2.d': 'Placa de acero donde se moldea o se fija el bloque, con perforaciones para montarlo.',
+      'sheet.m.p5.c3.t': 'Fijaciones',
+      'sheet.m.p5.c3.d': 'Tornillos avellanados que quedan al ras de la base para no interferir con el golpe.',
+      'sheet.m.p5.c4.t': 'Pieza que golpea',
+      'sheet.m.p5.c4.d': 'El carro, la compuerta o el mecanismo que llega a fin de carrera. Medimos su recorrido y su fuerza.',
+      'sheet.m.p6.c1.t': 'Placa de poliuretano',
+      'sheet.m.p6.c1.d': 'Superficie de sacrificio que recibe el roce y los golpes en lugar del metal de la máquina.',
+      'sheet.m.p6.c2.t': 'Tornillos avellanados',
+      'sheet.m.p6.c2.d': 'Fijan la placa sin sobresalir: la cabeza queda dentro del poliuretano, lejos del material que pasa.',
+      'sheet.m.p6.c3.t': 'Base de acero',
+      'sheet.m.p6.c3.d': 'La chapa de la máquina que se protege. Cuando la placa se gasta, solo se cambia la placa.',
+      'sheet.m.p6.c4.t': 'Material en movimiento',
+      'sheet.m.p6.c4.d': 'Piedras, granos, cajas o piezas que se deslizan; su tamaño y velocidad definen el espesor.',
       'sheet.d.shaft': 'Eje',
       'sheet.d.bearing': 'Rodamiento',
       'sheet.d.core': 'Núcleo metálico',
@@ -1592,7 +1757,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p1.q1': 'Diámetro exterior, largo de la camisa y medidas del eje.',
       'sheet.p1.q2': 'Función del rodillo: transporte, arrastre, presión o guía.',
       'sheet.p1.q3': 'Fotos de varios ángulos y el desgaste que querés resolver.',
-      'sheet.p1.fig': 'Corte longitudinal de un rodillo revestido.',
+      'sheet.p1.fig': 'Rodillo revestido en 3D, con un cuarto abierto para ver las capas.',
       'sheet.p2.base': 'Núcleo de acero o fundición con cubo y rodamiento.',
       'sheet.p2.layer': 'Banda de rodadura de poliuretano moldeada sobre el núcleo y terminada a medida.',
       'sheet.p2.hard': '85 a 95 Shore A; las ruedas de montacargas suelen trabajar en el rango alto.',
@@ -1601,7 +1766,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p2.q1': 'Diámetro exterior, ancho de la banda y diámetro del núcleo.',
       'sheet.p2.q2': 'Equipo en el que trabaja y carga aproximada.',
       'sheet.p2.q3': 'Fotos de la rueda y del desgaste de la banda.',
-      'sheet.p2.fig': 'Vista frontal y corte de una rueda de carga.',
+      'sheet.p2.fig': 'Rueda de carga en 3D: la banda abierta muestra el núcleo y la unión.',
       'sheet.p3.base': 'Tambor de acero de polea motriz, de cola o de retorno.',
       'sheet.p3.layer': 'Revestimiento de poliuretano liso o ranurado sobre la cara del tambor.',
       'sheet.p3.hard': '60 a 80 Shore A, según la tensión de la cinta y el material transportado.',
@@ -1610,7 +1775,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p3.q1': 'Diámetro, ancho de cara y medidas del eje.',
       'sheet.p3.q2': 'Posición en la cinta (motriz, cola o retorno) y ancho de la cinta.',
       'sheet.p3.q3': 'Si hay agua, barro o material pegajoso en la línea.',
-      'sheet.p3.fig': 'Corte de un tambor con revestimiento ranurado.',
+      'sheet.p3.fig': 'Tambor en 3D con revestimiento ranurado y un sector abierto.',
       'sheet.p4.base': 'Chapa de acero de la tolva, canaleta o alimentador.',
       'sheet.p4.layer': 'Revestimiento interior de poliuretano, con más espesor en las zonas de impacto.',
       'sheet.p4.hard': '70 a 90 Shore A: más blanda para absorber impacto, más dura para el deslizamiento abrasivo.',
@@ -1619,7 +1784,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p4.q1': 'Medidas de la tolva o canaleta y de cada pared a revestir.',
       'sheet.p4.q2': 'Qué material pasa y de qué tamaño.',
       'sheet.p4.q3': 'Fotos de las zonas más gastadas.',
-      'sheet.p4.fig': 'Corte de una tolva con revestimiento interior.',
+      'sheet.p4.fig': 'Tolva en 3D sin la pared delantera, con material cayendo sobre el revestimiento.',
       'sheet.p5.base': 'Base o placa metálica con perforaciones de fijación, o pieza maciza desde barra.',
       'sheet.p5.layer': 'Bloque o lámina de poliuretano moldeado sobre la base o trabajado desde barra.',
       'sheet.p5.hard': 'Raspadores 70 a 90 Shore A; topes y amortiguadores 80 a 95 Shore A.',
@@ -1628,7 +1793,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p5.q1': 'Plano, muestra o la pieza gastada.',
       'sheet.p5.q2': 'Medidas de montaje y posición de las perforaciones.',
       'sheet.p5.q3': 'Qué golpe recibe o qué limpia, y cada cuánto.',
-      'sheet.p5.fig': 'Corte de un tope de poliuretano sobre base metálica.',
+      'sheet.p5.fig': 'Tope en 3D recibiendo golpes: el poliuretano se deforma y recupera su forma.',
       'sheet.p6.base': 'Placa de acero o estructura de la máquina; en guías y bujes, pieza maciza desde barra.',
       'sheet.p6.layer': 'Placa de poliuretano adherida o atornillada con tornillos avellanados.',
       'sheet.p6.hard': '85 a 95 Shore A; guías y bujes pueden requerir durezas Shore D.',
@@ -1637,7 +1802,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p6.q1': 'Plano o medidas de largo, ancho y espesor.',
       'sheet.p6.q2': 'Cómo se fija la pieza y dónde va montada.',
       'sheet.p6.q3': 'Fotos del desgaste actual.',
-      'sheet.p6.fig': 'Corte de una placa de desgaste atornillada.',
+      'sheet.p6.fig': 'Placa de desgaste en 3D con material deslizando sobre el poliuretano.',
       'nav.services': 'Servicios',
       'nav.contact': 'Contacto',
       'nav.language': 'Idioma',
@@ -1813,6 +1978,58 @@ html.has-sheet { overflow: hidden; }
       'sheet.quote': 'Para orçar, envie',
       'sheet.note': 'Valores de referência do setor. A formulação, a dureza e a espessura são definidas na avaliação de cada peça.',
       'sheet.cta': 'Pedir avaliação desta peça',
+      'sheet.ui.hint': 'Arraste para girar · toque um número',
+      'sheet.ui.explode': 'Separar peças',
+      'sheet.ui.assemble': 'Juntar peças',
+      'sheet.ui.parts': 'Componentes',
+      'sheet.m.p1.c1.t': 'Camada de poliuretano',
+      'sheet.m.p1.c1.d': 'A superfície que trabalha. É moldada sobre o núcleo com a espessura e a dureza que a aplicação pede: aderência, pressão ou resistência à abrasão.',
+      'sheet.m.p1.c2.t': 'Zona de aderência',
+      'sheet.m.p1.c2.d': 'Antes de aplicar o poliuretano, o metal é limpo e preparado. Dessa união depende que a camada não se solte com a carga.',
+      'sheet.m.p1.c3.t': 'Núcleo metálico',
+      'sheet.m.p1.c3.d': 'O tubo de aço que dá a estrutura. É reaproveitado: quando a camada se gasta, ela é retirada e o rolo é revestido de novo.',
+      'sheet.m.p1.c4.t': 'Rolamentos e eixo',
+      'sheet.m.p1.c4.d': 'Sustentam o rolo e o fazem girar. Controlamos as medidas para que o rolo volte a ser montado sem ajustes.',
+      'sheet.m.p2.c1.t': 'Banda de poliuretano',
+      'sheet.m.p2.c1.d': 'A parte que toca o piso. Suporta o peso, os giros e as arrancadas; a dureza é escolhida conforme a carga e o tipo de piso.',
+      'sheet.m.p2.c2.t': 'Zona de aderência',
+      'sheet.m.p2.c2.d': 'A banda é moldada diretamente sobre o núcleo preparado, para não se soltar com o calor e a carga.',
+      'sheet.m.p2.c3.t': 'Núcleo com alívios',
+      'sheet.m.p2.c3.d': 'Disco de aço ou ferro fundido. É mantido e revestido de novo quando a banda se gasta.',
+      'sheet.m.p2.c4.t': 'Cubo e rolamento',
+      'sheet.m.p2.c4.d': 'Onde a roda é montada no equipamento. A medida original é mantida para que volte ao seu lugar.',
+      'sheet.m.p3.c1.t': 'Revestimento ranhurado',
+      'sheet.m.p3.c1.d': 'Aumenta a aderência entre o tambor e a correia e evita o patinamento. As ranhuras ajudam a escoar água e barro.',
+      'sheet.m.p3.c2.t': 'Tambor de aço',
+      'sheet.m.p3.c2.d': 'O corpo cilíndrico que recebe a tensão da correia. Verificamos o estado antes de revestir.',
+      'sheet.m.p3.c3.t': 'Discos laterais',
+      'sheet.m.p3.c3.d': 'Fecham o tambor e o unem ao eixo; por eles passa toda a força da transmissão.',
+      'sheet.m.p3.c4.t': 'Eixo',
+      'sheet.m.p3.c4.d': 'Transmite o movimento do motor ou sustenta o tambor na cauda e no retorno.',
+      'sheet.m.p4.c1.t': 'Revestimento de poliuretano',
+      'sheet.m.p4.c1.d': 'Camada interna que recebe a queda e o atrito do material. Protege a chapa e reduz o ruído.',
+      'sheet.m.p4.c2.t': 'Zona de impacto',
+      'sheet.m.p4.c2.d': 'Onde o material bate com mais força. Ali a camada é mais grossa ou de formulação mais elástica.',
+      'sheet.m.p4.c3.t': 'Chapa de aço',
+      'sheet.m.p4.c3.d': 'A estrutura da tremonha. Com o revestimento ela deixa de se desgastar e não precisa ser trocada.',
+      'sheet.m.p4.c4.t': 'Flange de montagem',
+      'sheet.m.p4.c4.d': 'A borda com furos para fixar a tremonha ao equipamento; continua igual.',
+      'sheet.m.p5.c1.t': 'Bloco de poliuretano',
+      'sheet.m.p5.c1.d': 'Absorve o impacto se deformando e volta à forma. A forma e a dureza definem quanta energia absorve.',
+      'sheet.m.p5.c2.t': 'Base metálica',
+      'sheet.m.p5.c2.d': 'Placa de aço onde o bloco é moldado ou fixado, com furos para a montagem.',
+      'sheet.m.p5.c3.t': 'Fixações',
+      'sheet.m.p5.c3.d': 'Parafusos escareados que ficam rentes à base para não interferir no impacto.',
+      'sheet.m.p5.c4.t': 'Peça que bate',
+      'sheet.m.p5.c4.d': 'O carro, a comporta ou o mecanismo que chega ao fim de curso. Medimos o curso e a força.',
+      'sheet.m.p6.c1.t': 'Placa de poliuretano',
+      'sheet.m.p6.c1.d': 'Superfície de sacrifício que recebe o atrito e os impactos no lugar do metal da máquina.',
+      'sheet.m.p6.c2.t': 'Parafusos escareados',
+      'sheet.m.p6.c2.d': 'Fixam a placa sem sobressair: a cabeça fica dentro do poliuretano, longe do material que passa.',
+      'sheet.m.p6.c3.t': 'Base de aço',
+      'sheet.m.p6.c3.d': 'A chapa da máquina que é protegida. Quando a placa se gasta, só a placa é trocada.',
+      'sheet.m.p6.c4.t': 'Material em movimento',
+      'sheet.m.p6.c4.d': 'Pedras, grãos, caixas ou peças que deslizam; o tamanho e a velocidade definem a espessura.',
       'sheet.d.shaft': 'Eixo',
       'sheet.d.bearing': 'Rolamento',
       'sheet.d.core': 'Núcleo metálico',
@@ -1845,7 +2062,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p1.q1': 'Diâmetro externo, comprimento da camisa e medidas do eixo.',
       'sheet.p1.q2': 'Função do rolo: transporte, arraste, pressão ou guia.',
       'sheet.p1.q3': 'Fotos de vários ângulos e o desgaste que você quer resolver.',
-      'sheet.p1.fig': 'Corte longitudinal de um rolo revestido.',
+      'sheet.p1.fig': 'Rolo revestido em 3D, com um quarto aberto para ver as camadas.',
       'sheet.p2.base': 'Núcleo de aço ou ferro fundido com cubo e rolamento.',
       'sheet.p2.layer': 'Banda de rodagem de poliuretano moldada sobre o núcleo e acabada sob medida.',
       'sheet.p2.hard': '85 a 95 Shore A; as rodas de empilhadeira costumam trabalhar na faixa alta.',
@@ -1854,7 +2071,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p2.q1': 'Diâmetro externo, largura da banda e diâmetro do núcleo.',
       'sheet.p2.q2': 'Equipamento em que trabalha e carga aproximada.',
       'sheet.p2.q3': 'Fotos da roda e do desgaste da banda.',
-      'sheet.p2.fig': 'Vista frontal e corte de uma roda de carga.',
+      'sheet.p2.fig': 'Roda de carga em 3D: a banda aberta mostra o núcleo e a união.',
       'sheet.p3.base': 'Tambor de aço de polia motriz, de cauda ou de retorno.',
       'sheet.p3.layer': 'Revestimento de poliuretano liso ou ranhurado sobre a face do tambor.',
       'sheet.p3.hard': '60 a 80 Shore A, conforme a tensão da correia e o material transportado.',
@@ -1863,7 +2080,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p3.q1': 'Diâmetro, largura de face e medidas do eixo.',
       'sheet.p3.q2': 'Posição na correia (motriz, cauda ou retorno) e largura da correia.',
       'sheet.p3.q3': 'Se há água, barro ou material pegajoso na linha.',
-      'sheet.p3.fig': 'Corte de um tambor com revestimento ranhurado.',
+      'sheet.p3.fig': 'Tambor em 3D com revestimento ranhurado e um setor aberto.',
       'sheet.p4.base': 'Chapa de aço da tremonha, calha ou alimentador.',
       'sheet.p4.layer': 'Revestimento interno de poliuretano, com mais espessura nas zonas de impacto.',
       'sheet.p4.hard': '70 a 90 Shore A: mais macia para absorver impacto, mais dura para o deslizamento abrasivo.',
@@ -1872,7 +2089,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p4.q1': 'Medidas da tremonha ou calha e de cada parede a revestir.',
       'sheet.p4.q2': 'Qual material passa e de que tamanho.',
       'sheet.p4.q3': 'Fotos das zonas mais gastas.',
-      'sheet.p4.fig': 'Corte de uma tremonha com revestimento interno.',
+      'sheet.p4.fig': 'Tremonha em 3D sem a parede da frente, com material caindo sobre o revestimento.',
       'sheet.p5.base': 'Base ou placa metálica com furos de fixação, ou peça maciça a partir de barra.',
       'sheet.p5.layer': 'Bloco ou lâmina de poliuretano moldado sobre a base ou trabalhado a partir de barra.',
       'sheet.p5.hard': 'Raspadores 70 a 90 Shore A; batentes e amortecedores 80 a 95 Shore A.',
@@ -1881,7 +2098,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p5.q1': 'Desenho, amostra ou a peça gasta.',
       'sheet.p5.q2': 'Medidas de montagem e posição dos furos.',
       'sheet.p5.q3': 'Que impacto recebe ou o que limpa, e com que frequência.',
-      'sheet.p5.fig': 'Corte de um batente de poliuretano sobre base metálica.',
+      'sheet.p5.fig': 'Batente em 3D recebendo impactos: o poliuretano se deforma e recupera a forma.',
       'sheet.p6.base': 'Placa de aço ou estrutura da máquina; em guias e buchas, peça maciça a partir de barra.',
       'sheet.p6.layer': 'Placa de poliuretano aderida ou parafusada com parafusos escareados.',
       'sheet.p6.hard': '85 a 95 Shore A; guias e buchas podem exigir durezas Shore D.',
@@ -1890,7 +2107,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p6.q1': 'Desenho ou medidas de comprimento, largura e espessura.',
       'sheet.p6.q2': 'Como a peça é fixada e onde é montada.',
       'sheet.p6.q3': 'Fotos do desgaste atual.',
-      'sheet.p6.fig': 'Corte de uma placa de desgaste parafusada.',
+      'sheet.p6.fig': 'Placa de desgaste em 3D com material deslizando sobre o poliuretano.',
       'nav.services': 'Serviços',
       'nav.contact': 'Contato',
       'nav.language': 'Idioma',
@@ -2066,6 +2283,58 @@ html.has-sheet { overflow: hidden; }
       'sheet.quote': 'To quote, send us',
       'sheet.note': 'Industry reference values. Formulation, hardness and thickness are set when each part is assessed.',
       'sheet.cta': 'Request an assessment for this part',
+      'sheet.ui.hint': 'Drag to rotate · tap a number',
+      'sheet.ui.explode': 'Take apart',
+      'sheet.ui.assemble': 'Put together',
+      'sheet.ui.parts': 'Components',
+      'sheet.m.p1.c1.t': 'Polyurethane layer',
+      'sheet.m.p1.c1.d': 'The working surface. It is cast onto the core with the thickness and hardness the job needs: grip, pressure or abrasion resistance.',
+      'sheet.m.p1.c2.t': 'Bond line',
+      'sheet.m.p1.c2.d': 'The metal is cleaned and prepared before the polyurethane goes on. This bond is what keeps the layer from peeling under load.',
+      'sheet.m.p1.c3.t': 'Metal core',
+      'sheet.m.p1.c3.d': 'The steel tube that gives the structure. It is reused: when the layer wears out, it is stripped and coated again.',
+      'sheet.m.p1.c4.t': 'Bearings and shaft',
+      'sheet.m.p1.c4.d': 'They carry the roller and let it turn. We check their dimensions so the roller goes back in without adjustments.',
+      'sheet.m.p2.c1.t': 'Polyurethane tread',
+      'sheet.m.p2.c1.d': 'The part that touches the floor. It carries the weight, turns and starts; its hardness is chosen for the load and the floor.',
+      'sheet.m.p2.c2.t': 'Bond line',
+      'sheet.m.p2.c2.d': 'The tread is cast straight onto the prepared core so heat and load do not work it loose.',
+      'sheet.m.p2.c3.t': 'Lightened core',
+      'sheet.m.p2.c3.d': 'Steel or cast-iron disc. It is kept and coated again when the tread wears out.',
+      'sheet.m.p2.c4.t': 'Hub and bearing',
+      'sheet.m.p2.c4.d': 'Where the wheel mounts on the equipment. The original size is kept so it fits straight back.',
+      'sheet.m.p3.c1.t': 'Grooved lagging',
+      'sheet.m.p3.c1.d': 'It increases grip between drum and belt and stops slipping. The grooves help shed water and mud.',
+      'sheet.m.p3.c2.t': 'Steel drum',
+      'sheet.m.p3.c2.d': 'The cylindrical body that takes the belt tension. We check its condition before lagging it.',
+      'sheet.m.p3.c3.t': 'End discs',
+      'sheet.m.p3.c3.d': 'They close the drum and join it to the shaft; all the drive force goes through them.',
+      'sheet.m.p3.c4.t': 'Shaft',
+      'sheet.m.p3.c4.d': 'It carries the motor drive or supports the drum at the tail and return.',
+      'sheet.m.p4.c1.t': 'Polyurethane lining',
+      'sheet.m.p4.c1.d': 'Inner layer that takes the falling and rubbing material. It protects the steel and cuts noise.',
+      'sheet.m.p4.c2.t': 'Impact zone',
+      'sheet.m.p4.c2.d': 'Where the material hits hardest. There the layer is thicker or uses a more elastic formulation.',
+      'sheet.m.p4.c3.t': 'Steel shell',
+      'sheet.m.p4.c3.d': 'The hopper structure. With the lining it stops wearing and does not need replacing.',
+      'sheet.m.p4.c4.t': 'Mounting flange',
+      'sheet.m.p4.c4.d': 'The drilled rim that bolts the hopper to the equipment; it stays as it is.',
+      'sheet.m.p5.c1.t': 'Polyurethane block',
+      'sheet.m.p5.c1.d': 'It soaks up the hit by deflecting and then springs back. Shape and hardness set how much energy it absorbs.',
+      'sheet.m.p5.c2.t': 'Metal base',
+      'sheet.m.p5.c2.d': 'Steel plate the block is cast onto or fixed to, drilled for mounting.',
+      'sheet.m.p5.c3.t': 'Fixings',
+      'sheet.m.p5.c3.d': 'Countersunk screws that sit flush with the base so they stay out of the impact.',
+      'sheet.m.p5.c4.t': 'Moving part',
+      'sheet.m.p5.c4.d': 'The carriage, gate or mechanism reaching its end stop. We measure its travel and force.',
+      'sheet.m.p6.c1.t': 'Polyurethane plate',
+      'sheet.m.p6.c1.d': 'Sacrificial surface that takes the rubbing and hits instead of the machine’s metal.',
+      'sheet.m.p6.c2.t': 'Countersunk screws',
+      'sheet.m.p6.c2.d': 'They hold the plate without sticking out: the head sits inside the polyurethane, away from the material.',
+      'sheet.m.p6.c3.t': 'Steel base',
+      'sheet.m.p6.c3.d': 'The machine plate being protected. When the plate wears, only the plate is replaced.',
+      'sheet.m.p6.c4.t': 'Moving material',
+      'sheet.m.p6.c4.d': 'Stones, grain, boxes or parts sliding across; their size and speed set the thickness.',
       'sheet.d.shaft': 'Shaft',
       'sheet.d.bearing': 'Bearing',
       'sheet.d.core': 'Metal core',
@@ -2098,7 +2367,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p1.q1': 'Outer diameter, sleeve length and shaft dimensions.',
       'sheet.p1.q2': 'Roller function: conveying, driving, pressure or guiding.',
       'sheet.p1.q3': 'Photos from several angles and the wear you want to fix.',
-      'sheet.p1.fig': 'Longitudinal section of a coated roller.',
+      'sheet.p1.fig': '3D coated roller with a quarter cut away to show the layers.',
       'sheet.p2.base': 'Steel or cast-iron core with hub and bearing.',
       'sheet.p2.layer': 'Polyurethane tread cast onto the core and finished to size.',
       'sheet.p2.hard': '85 to 95 Shore A; forklift wheels usually run at the high end.',
@@ -2107,7 +2376,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p2.q1': 'Outer diameter, tread width and core diameter.',
       'sheet.p2.q2': 'The equipment it runs on and approximate load.',
       'sheet.p2.q3': 'Photos of the wheel and the tread wear.',
-      'sheet.p2.fig': 'Front view and section of a load wheel.',
+      'sheet.p2.fig': '3D load wheel: the opened tread shows the core and the bond.',
       'sheet.p3.base': 'Steel drum of a drive, tail or return pulley.',
       'sheet.p3.layer': 'Smooth or grooved polyurethane lagging on the drum face.',
       'sheet.p3.hard': '60 to 80 Shore A, depending on belt tension and the material conveyed.',
@@ -2116,7 +2385,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p3.q1': 'Diameter, face width and shaft dimensions.',
       'sheet.p3.q2': 'Position on the conveyor (drive, tail or return) and belt width.',
       'sheet.p3.q3': 'Whether there is water, mud or sticky material on the line.',
-      'sheet.p3.fig': 'Section of a drum with grooved lagging.',
+      'sheet.p3.fig': '3D drum with grooved lagging and one sector cut away.',
       'sheet.p4.base': 'Steel plate of the hopper, chute or feeder.',
       'sheet.p4.layer': 'Inner polyurethane lining, thicker where the material hits.',
       'sheet.p4.hard': '70 to 90 Shore A: softer to absorb impact, harder for abrasive sliding.',
@@ -2125,7 +2394,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p4.q1': 'Dimensions of the hopper or chute and each wall to line.',
       'sheet.p4.q2': 'What material goes through and its size.',
       'sheet.p4.q3': 'Photos of the most worn areas.',
-      'sheet.p4.fig': 'Section of a hopper with inner lining.',
+      'sheet.p4.fig': '3D hopper without its front wall, with material falling onto the lining.',
       'sheet.p5.base': 'Metal base or plate with fixing holes, or a solid part machined from bar.',
       'sheet.p5.layer': 'Polyurethane block or blade cast onto the base or machined from bar.',
       'sheet.p5.hard': 'Scrapers 70 to 90 Shore A; stops and buffers 80 to 95 Shore A.',
@@ -2134,7 +2403,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p5.q1': 'A drawing, a sample or the worn part.',
       'sheet.p5.q2': 'Mounting dimensions and hole positions.',
       'sheet.p5.q3': 'What impact it takes or what it cleans, and how often.',
-      'sheet.p5.fig': 'Section of a polyurethane stop on a metal base.',
+      'sheet.p5.fig': '3D stop taking hits: the polyurethane deflects and springs back.',
       'sheet.p6.base': 'Steel plate or machine frame; for guides and bushings, a solid part from bar.',
       'sheet.p6.layer': 'Polyurethane plate bonded or fixed with countersunk screws.',
       'sheet.p6.hard': '85 to 95 Shore A; guides and bushings may need Shore D hardness.',
@@ -2143,7 +2412,7 @@ html.has-sheet { overflow: hidden; }
       'sheet.p6.q1': 'A drawing or length, width and thickness.',
       'sheet.p6.q2': 'How the part is fixed and where it is mounted.',
       'sheet.p6.q3': 'Photos of the current wear.',
-      'sheet.p6.fig': 'Section of a bolted wear plate.',
+      'sheet.p6.fig': '3D wear plate with material sliding over the polyurethane.',
       'nav.services': 'Services',
       'nav.contact': 'Contact',
       'nav.language': 'Language',
@@ -3826,6 +4095,592 @@ html.has-sheet { overflow: hidden; }
 })();
 
 /* =========================================================
+   SERVICIOS · 3D part viewer inside the technical sheet
+   Procedural models (three.js r128, self-hosted, loaded on
+   first open). Each part: cutaway, exploded view, numbered
+   hotspots tied to the legend, and a small "in use" loop.
+   Falls back to the SVG drawing without WebGL.
+   ========================================================= */
+(function () {
+  'use strict';
+  var THREE_URL = 'media/vendor/three.min.js';
+  var loading = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function loadThree() {
+    if (window.THREE) return Promise.resolve(window.THREE);
+    if (loading) return loading;
+    loading = new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = THREE_URL;
+      sc.async = true;
+      sc.onload = function () { window.THREE ? resolve(window.THREE) : reject(new Error('three missing')); };
+      sc.onerror = function () { loading = null; reject(new Error('three failed to load')); };
+      document.head.appendChild(sc);
+    });
+    return loading;
+  }
+  function webglOK() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+    } catch (e) { return false; }
+  }
+
+  var T, R = null;          // THREE namespace, shared renderer state
+  var active = null;        // { root, model, ... }
+
+  /* ---------- shared renderer, scene, lights, environment ---------- */
+  function initRenderer() {
+    if (R) return R;
+    var renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    var scene = new T.Scene();
+    var camera = new T.PerspectiveCamera(30, 4 / 3, 0.1, 100);
+    camera.position.set(0, 1.9, 8.6);
+    camera.lookAt(0, 0.1, 0);
+
+    // soft studio environment for the metal reflections
+    var pmrem = new T.PMREMGenerator(renderer);
+    var env = new T.Scene();
+    var skyGeo = new T.SphereGeometry(20, 32, 16);
+    var cols = [], pos = skyGeo.attributes.position;
+    for (var i = 0; i < pos.count; i++) {
+      var y = pos.getY(i) / 20, c = new T.Color();
+      c.setRGB(0.55 + 0.45 * Math.max(0, y), 0.57 + 0.43 * Math.max(0, y), 0.62 + 0.38 * Math.max(0, y));
+      cols.push(c.r, c.g, c.b);
+    }
+    skyGeo.setAttribute('color', new T.Float32BufferAttribute(cols, 3));
+    env.add(new T.Mesh(skyGeo, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+    var panel = new T.Mesh(new T.PlaneGeometry(12, 4), new T.MeshBasicMaterial({ color: 0xffffff }));
+    panel.position.set(0, 9, 4); panel.lookAt(0, 0, 0); env.add(panel);
+    var panel2 = panel.clone(); panel2.position.set(-10, 3, -2); panel2.lookAt(0, 0, 0); env.add(panel2);
+    scene.environment = pmrem.fromScene(env, 0.04).texture;
+
+    scene.add(new T.HemisphereLight(0xffffff, 0x9aa3b0, 0.55));
+    var key = new T.DirectionalLight(0xffffff, 1.1); key.position.set(4, 7, 6); scene.add(key);
+    var rim = new T.DirectionalLight(0xffe2cc, 0.45); rim.position.set(-6, 2, -4); scene.add(rim);
+
+    // contact shadow
+    var sc = document.createElement('canvas'); sc.width = sc.height = 128;
+    var g = sc.getContext('2d'), grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+    grd.addColorStop(0, 'rgba(16,24,40,0.32)'); grd.addColorStop(1, 'rgba(16,24,40,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+    var shadow = new T.Mesh(new T.PlaneGeometry(6.5, 3.2), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2;
+    scene.add(shadow);
+
+    R = { renderer: renderer, scene: scene, camera: camera, shadow: shadow, raf: 0 };
+    return R;
+  }
+
+  /* ---------- materials ---------- */
+  function lin(h) { return new T.Color(h).convertSRGBToLinear(); }
+  function mats() {
+    return {
+      pu: function () { return new T.MeshPhysicalMaterial({ color: lin(0xf26b1d), roughness: 0.42, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.35, side: T.DoubleSide }); },
+      puDeep: function () { return new T.MeshPhysicalMaterial({ color: lin(0xd2510c), roughness: 0.5, clearcoat: 0.4, side: T.DoubleSide }); },
+      steel: function () { return new T.MeshStandardMaterial({ color: lin(0xc5cbd3), roughness: 0.32, metalness: 0.85, side: T.DoubleSide }); },
+      steelDark: function () { return new T.MeshStandardMaterial({ color: lin(0x8b939e), roughness: 0.4, metalness: 0.8, side: T.DoubleSide }); },
+      bond: function () { return new T.MeshStandardMaterial({ color: lin(0x2b3442), roughness: 0.7, metalness: 0.1, side: T.DoubleSide }); },
+      hole: function () { return new T.MeshStandardMaterial({ color: lin(0x1f2630), roughness: 0.9, side: T.DoubleSide }); },
+      rock: function () { return new T.MeshStandardMaterial({ color: lin(0xa48e76), roughness: 0.95, flatShading: true }); }
+    };
+  }
+
+  /* ---------- geometry helpers ---------- */
+  // closed lathe profile [[r, y], ...] revolved around Y, with solid caps on the cut planes
+  function lathe(profile, phiStart, phiLen, mat, seg) {
+    var g = new T.Group();
+    var pts = profile.map(function (p) { return new T.Vector2(p[0], p[1]); });
+    g.add(new T.Mesh(new T.LatheGeometry(pts, seg || 72, phiStart, phiLen), mat));
+    if (phiLen < Math.PI * 2 - 1e-3) {
+      var shape = new T.Shape(pts);
+      [phiStart, phiStart + phiLen].forEach(function (phi) {
+        var cap = new T.Mesh(new T.ShapeGeometry(shape), mat);
+        cap.rotation.y = phi - Math.PI / 2;
+        g.add(cap);
+      });
+    }
+    return g;
+  }
+  function tube(rIn, rOut, len, phiStart, phiLen, mat, seg) {
+    var h = len / 2;
+    return lathe([[rIn, -h], [rOut, -h], [rOut, h], [rIn, h]], phiStart, phiLen, mat, seg);
+  }
+  function quad(a, b, c, d, mat) {
+    var geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.Float32BufferAttribute([].concat(a, b, c, a, c, d), 3));
+    geo.computeVertexNormals();
+    return new T.Mesh(geo, mat);
+  }
+  function rocks(n, m, seed) {
+    var out = [], s = seed || 1;
+    function rnd() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+    for (var i = 0; i < n; i++) {
+      var r = 0.07 + rnd() * 0.08;
+      var mesh = new T.Mesh(new T.IcosahedronGeometry(r, 0), m);
+      mesh.userData = { phase: rnd(), x: rnd(), z: rnd(), spin: new T.Vector3(rnd(), rnd(), rnd()), r: r };
+      out.push(mesh);
+    }
+    return out;
+  }
+  var GAP0 = Math.PI / 4, GAPL = Math.PI * 1.5;   // cutaway: a quarter facing the camera is removed
+
+  /* ---------- the six models ----------
+     each returns { group, comps: [{ obj, explode: Vector3, anchor: Vector3 }], tick(time, dt, explodeAmount) } */
+  var MODELS = {
+    p1: function (M) {           // industrial roller, axis along X
+      var root = new T.Group(), inner = new T.Group();
+      inner.rotation.z = Math.PI / 2; root.add(inner);
+      var pu = tube(0.64, 0.92, 3.0, GAP0, GAPL, M.pu());
+      var bond = tube(0.62, 0.64, 3.0, GAP0, GAPL, M.bond());
+      var core = tube(0.48, 0.62, 3.0, GAP0, GAPL, M.steel());
+      var bear = new T.Group();
+      [-1.36, 1.36].forEach(function (y) {
+        var b = tube(0.14, 0.48, 0.26, 0, Math.PI * 2, M.steelDark()); b.position.y = y; bear.add(b);
+        var ring = new T.Mesh(new T.TorusGeometry(0.31, 0.06, 12, 40), M.steel()); ring.rotation.x = Math.PI / 2; ring.position.y = y; bear.add(ring);
+      });
+      var shaft = new T.Mesh(new T.CylinderGeometry(0.14, 0.14, 4.6, 40), M.steel());
+      bear.add(shaft);
+      [pu, bond, core, bear].forEach(function (o) { inner.add(o); });
+      root.rotation.y = -0.38;
+      return {
+        group: root, frame: 4.4,
+        comps: [
+          { obj: pu, explode: new T.Vector3(0, 2.1, 0), anchor: new T.Vector3(0.92 * Math.sin(1.3), 0.3, 0.92 * Math.cos(1.3)) },
+          { obj: bond, explode: new T.Vector3(0, 1.05, 0), anchor: new T.Vector3(0.63 * Math.sin(GAP0), -0.6, 0.63 * Math.cos(GAP0)) },
+          { obj: core, explode: new T.Vector3(0, 0, 0), anchor: new T.Vector3(0.55 * Math.sin(-GAP0), 0.5, 0.55 * Math.cos(-GAP0)) },
+          { obj: bear, explode: new T.Vector3(0, -0.9, 0), anchor: new T.Vector3(0, -2.05, 0.14) }
+        ],
+        tick: function () {}
+      };
+    },
+    p2: function (M) {           // load wheel, axis toward the viewer (3/4)
+      var root = new T.Group(), inner = new T.Group();
+      inner.rotation.x = Math.PI / 2; root.add(inner);
+      root.rotation.y = -0.55;
+      var tread = tube(1.0, 1.36, 0.66, GAP0 + Math.PI, GAPL, M.pu());
+      var bond = tube(0.98, 1.0, 0.66, GAP0 + Math.PI, GAPL, M.bond());
+      var core = new T.Group();
+      core.add(tube(0.8, 0.98, 0.52, 0, Math.PI * 2, M.steel()));
+      var web = new T.Shape(); web.absarc(0, 0, 0.82, 0, Math.PI * 2, false);
+      for (var k = 0; k < 6; k++) {
+        var a = k * Math.PI / 3 + Math.PI / 6, h = new T.Path();
+        h.absarc(Math.cos(a) * 0.56, Math.sin(a) * 0.56, 0.14, 0, Math.PI * 2, true); web.holes.push(h);
+      }
+      var hub = new T.Path(); hub.absarc(0, 0, 0.34, 0, Math.PI * 2, true); web.holes.push(hub);
+      var webMesh = new T.Mesh(new T.ExtrudeGeometry(web, { depth: 0.16, bevelEnabled: false, curveSegments: 40 }), M.steel());
+      webMesh.rotation.x = -Math.PI / 2; webMesh.position.y = -0.08; core.add(webMesh);
+      core.add(tube(0.22, 0.36, 0.7, 0, Math.PI * 2, M.steel()));
+      var bear = new T.Group();
+      bear.add(tube(0.1, 0.22, 0.56, 0, Math.PI * 2, M.steelDark()));
+      var axle = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 1.2, 32), M.steel()); bear.add(axle);
+      [tread, bond, core, bear].forEach(function (o) { inner.add(o); });
+      root.position.y = 0.2;
+      return {
+        group: root, frame: 3.6,
+        comps: [
+          { obj: tread, explode: new T.Vector3(0, -1.3, 0), anchor: new T.Vector3(1.36 * Math.sin(2.2), 0.1, 1.36 * Math.cos(2.2)) },
+          { obj: bond, explode: new T.Vector3(0, -0.65, 0), anchor: new T.Vector3(0.99 * Math.sin(GAP0 + Math.PI), 0.2, 0.99 * Math.cos(GAP0 + Math.PI)) },
+          { obj: core, explode: new T.Vector3(0, 0, 0), anchor: new T.Vector3(0.56 * Math.cos(Math.PI / 6 + Math.PI / 3), -0.1, -0.56 * Math.sin(Math.PI / 6 + Math.PI / 3) - 0.15) },
+          { obj: bear, explode: new T.Vector3(0, 0.95, 0), anchor: new T.Vector3(0, -0.6, 0) }
+        ],
+        tick: function (t, dt, ex) { if (!reduce.matches && ex < 0.02) inner.rotation.y += dt * 0.6; }
+      };
+    },
+    p3: function (M) {           // pulley drum with grooved lagging, axis along X
+      var root = new T.Group(), inner = new T.Group();
+      inner.rotation.z = Math.PI / 2; root.add(inner);
+      var prof = [[0.94, -1.5]], y = -1.5, n = 0;
+      while (y < 1.5 - 1e-6) {
+        var top = (n % 2 === 0) ? 1.16 : 1.08, step = (n % 2 === 0) ? 0.2 : 0.07;
+        var y2 = Math.min(1.5, y + step);
+        prof.push([top, y], [top, y2]); y = y2; n++;
+      }
+      prof.push([0.94, 1.5]);
+      var lag = lathe(prof, GAP0, GAPL, M.pu(), 90);
+      var shell = tube(0.82, 0.94, 3.0, GAP0, GAPL, M.steel());
+      var discs = new T.Group();
+      [-1.42, 1.42].forEach(function (yy) {
+        var d = new T.Mesh(new T.CylinderGeometry(0.82, 0.82, 0.08, 64), M.steelDark()); d.position.y = yy; discs.add(d);
+        var hb = tube(0.14, 0.3, 0.34, 0, Math.PI * 2, M.steel()); hb.position.y = yy; discs.add(hb);
+      });
+      var shaft = new T.Mesh(new T.CylinderGeometry(0.14, 0.14, 4.6, 40), M.steel());
+      [lag, shell, discs, shaft].forEach(function (o) { inner.add(o); });
+      root.rotation.y = -0.38;
+      return {
+        group: root, frame: 4.9,
+        comps: [
+          { obj: lag, explode: new T.Vector3(0, 2.0, 0), anchor: new T.Vector3(1.16 * Math.sin(1.25), 0.25, 1.16 * Math.cos(1.25)) },
+          { obj: shell, explode: new T.Vector3(0, 0, 0), anchor: new T.Vector3(0.88 * Math.sin(-GAP0), 0.4, 0.88 * Math.cos(-GAP0)) },
+          { obj: discs, explode: new T.Vector3(0, -0.7, 0), anchor: new T.Vector3(0.5 * Math.sin(-0.4), -1.42, 0.5 * Math.cos(-0.4)) },
+          { obj: shaft, explode: new T.Vector3(0, -1.4, 0), anchor: new T.Vector3(0, -2.2, 0.14) }
+        ],
+        tick: function (t, dt, ex) { if (!reduce.matches && ex < 0.02) { lag.rotation.y += dt * 0.5; shell.rotation.y = lag.rotation.y; } }
+      };
+    },
+    p4: function (M) {           // hopper with inner lining, front wall cut away
+      var root = new T.Group();
+      var A = 1.3, B = 0.42, Y1 = 0.95, Y0 = -0.85;
+      // square frustum walls with real thickness: a 4-sided lathe, front side removed
+      var RT = A * Math.SQRT2, RB = B * Math.SQRT2;
+      function flat(m) { m.flatShading = true; return m; }
+      function matte(m) { m.clearcoat = 0.08; m.roughness = 0.62; m.envMapIntensity = 0.55; return m; }
+      var steel = new T.Group();
+      steel.add(lathe([[RT, Y1], [RT + 0.09, Y1], [RB + 0.09, Y0], [RB, Y0]], Math.PI / 4, Math.PI * 1.5, flat(M.steel()), 3));
+      var LT = RT - 0.15, LB = RB - 0.11, LY1 = Y1 - 0.02, LY0 = Y0 + 0.04;
+      var liner = new T.Group();
+      liner.add(lathe([[LT, LY1], [RT, LY1], [RB, LY0], [LB, LY0]], Math.PI / 4, Math.PI * 1.5, matte(flat(M.pu())), 3));
+      // impact patch: thicker, softer pad on the back wall where the material lands
+      function lr(y) { return LB + (LT - LB) * (y - LY0) / (LY1 - LY0); }
+      var hw = 0.42, kk = Math.cos(Math.PI / 4) / Math.cos(hw), y0p = 0.0, y1p = 0.72;
+      var ip = new T.Group();
+      ip.add(lathe([[(lr(y1p) - 0.1) * kk, y1p], [lr(y1p) * kk, y1p], [lr(y0p) * kk, y0p], [(lr(y0p) - 0.1) * kk, y0p]], Math.PI - hw, 2 * hw, matte(flat(M.puDeep())), 1));
+      var flange = new T.Group();
+      var fm = M.steelDark();
+      [[0, -A - 0.14, 2 * A + 0.56, 0.28], [0, A + 0.14, 2 * A + 0.56, 0.28]].forEach(function (p) {
+        var bx = new T.Mesh(new T.BoxGeometry(p[2], 0.06, p[3]), fm); bx.position.set(p[0], Y1 + 0.03, p[1]); flange.add(bx);
+      });
+      [-A - 0.14, A + 0.14].forEach(function (x) {
+        var bx = new T.Mesh(new T.BoxGeometry(0.28, 0.06, 2 * A), fm); bx.position.set(x, Y1 + 0.03, 0); flange.add(bx);
+      });
+      var holeM = M.hole();
+      for (var i = -2; i <= 2; i++) {
+        [[i * 0.55, -A - 0.14], [i * 0.55, A + 0.14], [-A - 0.14, i * 0.5], [A + 0.14, i * 0.5]].forEach(function (p) {
+          var hc = new T.Mesh(new T.CylinderGeometry(0.045, 0.045, 0.07, 12), holeM); hc.position.set(p[0], Y1 + 0.035, p[1]); flange.add(hc);
+        });
+      }
+      [steel, liner, ip, flange].forEach(function (o) { root.add(o); });
+      var rs = rocks(9, M.rock(), 7);
+      rs.forEach(function (r) { root.add(r); });
+      root.rotation.y = 0.35;
+      root.position.y = -0.05;
+      return {
+        group: root, frame: 3.8,
+        comps: [
+          { obj: liner, explode: new T.Vector3(0, 1.25, 0), anchor: new T.Vector3(-0.85, 0.2, -0.2) },
+          { obj: ip, explode: new T.Vector3(0, 1.25, 0.25), anchor: new T.Vector3(0.1, 0.4, -0.78) },
+          { obj: steel, explode: new T.Vector3(0, 0, 0), anchor: new T.Vector3(1.0, 0.25, 0.45) },
+          { obj: flange, explode: new T.Vector3(0, 0.45, 0), anchor: new T.Vector3(-A - 0.14, Y1 + 0.06, 0.75) }
+        ],
+        tick: function (t, dt, ex) {
+          rs.forEach(function (r) {
+            var u = r.userData;
+            if (reduce.matches || ex > 0.02) { r.visible = false; return; }
+            r.visible = true;
+            var p = (t * 0.32 + u.phase) % 1;
+            var x0 = (u.x - 0.5) * 0.9;
+            if (p < 0.35) {                               // falls from above onto the back wall
+              var k = p / 0.35;
+              r.position.set(x0, 2.4 - k * k * 1.8, 0.2 - k * 0.95);
+            } else if (p < 0.85) {                        // slides down the lining toward the outlet
+              var q = (p - 0.35) / 0.5;
+              r.position.set(x0 * (1 - q * 0.7), 0.6 - q * 1.35, -0.75 + q * 0.75);
+            } else {                                      // drops out of the bottom
+              var w = (p - 0.85) / 0.15;
+              r.position.set(x0 * 0.3, -0.75 - w * w * 1.2, 0);
+            }
+            r.rotation.x += dt * 4 * u.spin.x; r.rotation.y += dt * 4 * u.spin.y;
+          });
+        }
+      };
+    },
+    p5: function (M) {           // PU stop on a metal base, hit by a moving part
+      var root = new T.Group();
+      var base = new T.Shape();
+      base.moveTo(-1.6, -0.65); base.lineTo(1.6, -0.65); base.lineTo(1.6, 0.65); base.lineTo(-1.6, 0.65); base.lineTo(-1.6, -0.65);
+      [-1.25, 1.25].forEach(function (x) { var h = new T.Path(); h.absarc(x, 0, 0.12, 0, Math.PI * 2, true); base.holes.push(h); });
+      var baseMesh = new T.Mesh(new T.ExtrudeGeometry(base, { depth: 0.2, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 2, curveSegments: 24 }), M.steel());
+      baseMesh.rotation.x = -Math.PI / 2; baseMesh.position.y = -0.6;
+      var baseG = new T.Group(); baseG.add(baseMesh);
+      var prof = new T.Shape();
+      prof.moveTo(-0.95, 0); prof.lineTo(0.95, 0); prof.lineTo(0.95, 0.9); prof.lineTo(0.7, 1.15); prof.lineTo(-0.7, 1.15); prof.lineTo(-0.95, 0.9); prof.lineTo(-0.95, 0);
+      var blockMesh = new T.Mesh(new T.ExtrudeGeometry(prof, { depth: 0.95, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 }), M.pu());
+      blockMesh.position.set(0, 0, -0.475);
+      var block = new T.Group(); block.add(blockMesh); block.position.y = -0.4;
+      var bolts = new T.Group();
+      [-1.25, 1.25].forEach(function (x) {
+        var head = new T.Mesh(new T.CylinderGeometry(0.2, 0.1, 0.1, 24), M.steelDark()); head.position.set(x, -0.45, 0); bolts.add(head);
+        var sh = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.55, 20), M.steelDark()); sh.position.set(x, -0.75, 0); bolts.add(sh);
+        var slot = new T.Mesh(new T.BoxGeometry(0.26, 0.02, 0.04), M.hole()); slot.position.set(x, -0.395, 0); bolts.add(slot);
+      });
+      var ram = new T.Group();
+      var ramBox = new T.Mesh(new T.BoxGeometry(1.7, 0.36, 1.15), M.steelDark()); ram.add(ramBox);
+      var rod = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 1.4, 24), M.steel()); rod.position.y = 0.88; ram.add(rod);
+      ram.position.y = 1.9;
+      [baseG, block, bolts, ram].forEach(function (o) { root.add(o); });
+      root.rotation.y = -0.5; root.position.y = -0.45;
+      var restTop = -0.4 + 1.15 + 0.03;      // block top in root space
+      return {
+        group: root, frame: 4.3,
+        comps: [
+          { obj: block, explode: new T.Vector3(0, 0.75, 0), anchor: new T.Vector3(0.6, 0.75, 0.5) },
+          { obj: baseG, explode: new T.Vector3(0, 0, 0), anchor: new T.Vector3(0.6, -0.5, 0.65) },
+          { obj: bolts, explode: new T.Vector3(0, -0.8, 0), anchor: new T.Vector3(-1.25, -0.42, 0.18) },
+          { obj: ram, explode: new T.Vector3(0, 0.45, 0), anchor: new T.Vector3(0.85, 0.0, 0.58) }
+        ],
+        tick: function (t, dt, ex) {
+          var y = 1.9, sq = 1;
+          if (!reduce.matches && ex < 0.02) {
+            var p = (t * 0.55) % 1;
+            var travel = 1.9 - (restTop + 0.18);
+            if (p < 0.4) { var k = p / 0.4; y = 1.9 - travel * k * k; }
+            else if (p < 0.55) { var c = Math.sin((p - 0.4) / 0.15 * Math.PI); sq = 1 - 0.13 * c; y = restTop + 0.18 - 0.15 * c; }
+            else { var r = (p - 0.55) / 0.45; y = restTop + 0.18 + travel * (1 - Math.pow(1 - r, 3)); }
+          }
+          ram.userData.baseY = y;
+          blockMesh.scale.y = sq;
+          blockMesh.scale.x = blockMesh.scale.z = 1 + (1 - sq) * 0.35;
+        },
+        lateY: function () { return ram.userData.baseY; },
+        lateObj: ram
+      };
+    },
+    p6: function (M) {           // bolted wear plate with material sliding over it
+      var root = new T.Group();
+      var steel = new T.Mesh(new T.BoxGeometry(3.6, 0.3, 2.1), M.steel()); steel.position.y = -0.55;
+      var steelG = new T.Group(); steelG.add(steel);
+      var plate = new T.Group();
+      var pm = new T.Mesh(new T.BoxGeometry(3.6, 0.55, 2.1), M.pu()); plate.add(pm);
+      var holeM = M.hole();
+      var pts = [[-1.3, -0.62], [1.3, -0.62], [-1.3, 0.62], [1.3, 0.62]];
+      pts.forEach(function (p) {
+        var cone = new T.Mesh(new T.CylinderGeometry(0.22, 0.11, 0.14, 28, 1, true), holeM); cone.position.set(p[0], 0.21, p[1]); plate.add(cone);
+      });
+      plate.position.y = -0.125;
+      var screws = new T.Group();
+      pts.forEach(function (p) {
+        var head = new T.Mesh(new T.CylinderGeometry(0.2, 0.1, 0.12, 28), M.steelDark()); head.position.set(p[0], 0.08, p[1]); screws.add(head);
+        var slot = new T.Mesh(new T.BoxGeometry(0.28, 0.02, 0.05), holeM); slot.position.set(p[0], 0.145, p[1]); screws.add(slot);
+        var sh = new T.Mesh(new T.CylinderGeometry(0.09, 0.09, 0.9, 20), M.steelDark()); sh.position.set(p[0], -0.43, p[1]); screws.add(sh);
+      });
+      [steelG, plate, screws].forEach(function (o) { root.add(o); });
+      var rs = rocks(10, M.rock(), 3);
+      var rockG = new T.Group(); rs.forEach(function (r) { rockG.add(r); }); root.add(rockG);
+      root.rotation.y = -0.45; root.rotation.x = 0.05; root.position.y = 0.1;
+      return {
+        group: root, frame: 3.9,
+        comps: [
+          { obj: plate, explode: new T.Vector3(0, 0.8, 0), anchor: new T.Vector3(0.4, 0.28, 1.05) },
+          { obj: screws, explode: new T.Vector3(0, 1.6, 0), anchor: new T.Vector3(1.3, 0.14, 0.62) },
+          { obj: steelG, explode: new T.Vector3(0, 0, 0), anchor: new T.Vector3(0.6, -0.55, 1.05) },
+          { obj: rockG, explode: new T.Vector3(0, 1.1, 0), anchor: new T.Vector3(0, 0.35, 0) }
+        ],
+        tick: function (t, dt, ex) {
+          rs.forEach(function (r) {
+            var u = r.userData;
+            if (reduce.matches) { r.position.set((u.phase - 0.5) * 3, 0.15 + u.r, (u.z - 0.5) * 1.4); return; }
+            var p = (t * 0.22 + u.phase) % 1;
+            r.position.set(-1.9 + p * 3.8, 0.15 + u.r, (u.z - 0.5) * 1.4);
+            r.visible = p > 0.03 && p < 0.97;
+            r.rotation.z -= dt * 5 * (0.5 + u.spin.x); r.rotation.x += dt * 2 * u.spin.y;
+          });
+        }
+      };
+    }
+  };
+
+  /* ---------- viewer ---------- */
+  function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+
+  function show(article) {
+    var host = article.querySelector('.p3d');
+    if (!host) return;
+    if (!webglOK()) { host.classList.add('is-fallback'); return; }
+    host.classList.add('is-loading');
+    loadThree().then(function (three) {
+      T = three;
+      if (!article.isConnected || article.hidden) return;
+      try { mount(host); } catch (e) { console.error(e); host.classList.add('is-fallback'); }
+      host.classList.remove('is-loading');
+    }).catch(function () { host.classList.remove('is-loading'); host.classList.add('is-fallback'); });
+  }
+
+  function mount(host) {
+    stop();
+    var r = initRenderer();
+    var stage = host.querySelector('.p3d__stage');
+    stage.insertBefore(r.renderer.domElement, stage.firstChild);
+    var M = mats();
+    var model = MODELS[host.getAttribute('data-model')](M);
+    r.scene.add(model.group);
+    model.comps.forEach(function (c) {
+      c.home = c.obj.position.clone();
+      c.mats = [];
+      c.obj.traverse(function (o) { if (o.isMesh) { c.mats.push(o.material); } });
+    });
+    var spots = host.querySelectorAll('.p3d__spot');
+    var items = host.querySelectorAll('.p3d__item');
+    var toggle = host.querySelector('.p3d__toggle');
+    var state = {
+      host: host, stage: stage, model: model, spots: spots, items: items, toggle: toggle,
+      ex: 0, exGoal: 0, auto: !reduce.matches, autoT: 0, focus: -1,
+      yaw: 0, pitch: 0, yawV: 0, drag: null, idle: 0, time: 0, last: performance.now()
+    };
+    active = state;
+    setToggle(state);
+    resize(state);
+    state.ro = new ResizeObserver(function () { resize(state); });
+    state.ro.observe(stage);
+
+    // interaction
+    var cv = r.renderer.domElement;
+    state.onDown = function (e) {
+      state.drag = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch };
+      cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
+    };
+    state.onMove = function (e) {
+      if (!state.drag) return;
+      state.yaw = state.drag.yaw + (e.clientX - state.drag.x) * 0.01;
+      state.pitch = Math.max(-0.35, Math.min(0.5, state.drag.pitch + (e.clientY - state.drag.y) * 0.006));
+      state.idle = 0;
+    };
+    state.onUp = function () { state.drag = null; };
+    cv.addEventListener('pointerdown', state.onDown);
+    cv.addEventListener('pointermove', state.onMove);
+    cv.addEventListener('pointerup', state.onUp);
+    cv.addEventListener('pointercancel', state.onUp);
+    state.onToggle = function () {
+      state.auto = false;
+      state.exGoal = state.exGoal > 0.5 ? 0 : 1;
+      setToggle(state);
+    };
+    toggle.addEventListener('click', state.onToggle);
+    state.onFocus = function (e) {
+      var el = e.target.closest('[data-c]');
+      if (!el) return;
+      var i = +el.getAttribute('data-c');
+      if (e.type === 'click') state.focus = state.focus === i ? -1 : i;
+      else if (e.type === 'mouseover' || e.type === 'focusin') state.focus = i;
+      paintFocus(state);
+    };
+    state.onBlur = function (e) {
+      if (e.type === 'mouseout' && host.contains(e.relatedTarget) && e.relatedTarget.closest && e.relatedTarget.closest('[data-c]')) return;
+      if (e.type === 'focusout' && host.contains(e.relatedTarget) && e.relatedTarget.closest && e.relatedTarget.closest('[data-c]')) return;
+      state.focus = -1; paintFocus(state);
+    };
+    ['click', 'mouseover', 'focusin'].forEach(function (ev) { host.addEventListener(ev, state.onFocus); });
+    ['mouseout', 'focusout'].forEach(function (ev) { host.addEventListener(ev, state.onBlur); });
+
+    host.classList.add('is-ready');
+    loop();
+  }
+
+  function setToggle(s) {
+    var on = s.exGoal > 0.5;
+    s.toggle.setAttribute('aria-pressed', String(on));
+    s.host.setAttribute('data-exploded', on ? 'true' : 'false');
+  }
+
+  function paintFocus(s) {
+    s.model.comps.forEach(function (c, i) {
+      var dim = s.focus >= 0 && s.focus !== i;
+      var hi = s.focus === i;
+      c.mats.forEach(function (m) {
+        if (m.transparent !== dim) { m.transparent = dim; m.needsUpdate = true; }
+        m.opacity = dim ? 0.16 : 1;
+        m.depthWrite = !dim;
+        if (m.emissive) m.emissive.setHex(hi ? 0x2a1406 : 0x000000);
+      });
+    });
+    Array.prototype.forEach.call(s.items, function (el, i) { el.classList.toggle('is-on', s.focus === i); });
+    Array.prototype.forEach.call(s.spots, function (el, i) { el.classList.toggle('is-on', s.focus === i); el.classList.toggle('is-dim', s.focus >= 0 && s.focus !== i); });
+  }
+
+  function resize(s) {
+    var w = s.stage.clientWidth, h = s.stage.clientHeight;
+    if (!w || !h) return;
+    R.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    R.renderer.setSize(w, h, false);
+    R.camera.aspect = w / h;
+    // keep the whole model in frame: wider stages can come closer
+    var f = s.model.frame || 4.5;
+    var dist = f / (2 * Math.tan(R.camera.fov * Math.PI / 360)) / Math.min(1, R.camera.aspect) * 1.12;
+    R.camera.position.set(0, dist * 0.36, dist * 0.95);
+    R.camera.lookAt(0, 0.05, 0);
+    R.camera.updateProjectionMatrix();
+  }
+
+  var v3 = null;
+  function loop() {
+    var s = active;
+    if (!s) return;
+    R.raf = requestAnimationFrame(loop);
+    var now = performance.now(), dt = Math.min(0.05, (now - s.last) / 1000);
+    s.last = now; s.time += dt; s.idle += dt;
+    if (s.host.offsetParent === null) return;           // sheet hidden
+
+    // automatic exploded/assembled cycle until the user takes over
+    if (s.auto) {
+      s.autoT += dt;
+      var c = s.autoT % 9;
+      var goal = c > 2.2 && c < 6 ? 1 : 0;
+      if (goal !== s.exGoal) { s.exGoal = goal; setToggle(s); }
+    }
+    var sp = dt * 1.4;
+    s.ex += Math.max(-sp, Math.min(sp, s.exGoal - s.ex));
+    var e = ease(Math.max(0, Math.min(1, s.ex)));
+
+    // gentle sway when idle, so the cutaway stays toward the viewer
+    if (!s.drag && s.idle > 3 && !reduce.matches) {
+      s.yaw += (Math.sin(s.time * 0.45) * 0.38 - s.yaw) * Math.min(1, dt * 0.8);
+      s.pitch += (0 - s.pitch) * Math.min(1, dt * 0.8);
+    }
+    var g = s.model.group;
+    if (g.userData.baseRotY === undefined) { g.userData.baseRotY = g.rotation.y; g.userData.baseRotX = g.rotation.x; }
+    g.rotation.y = g.userData.baseRotY + s.yaw;
+    g.rotation.x = g.userData.baseRotX + s.pitch;
+
+    s.model.tick(s.time, dt, e);
+    s.model.comps.forEach(function (c) {
+      c.obj.position.copy(c.home).addScaledVector(c.explode, e);
+    });
+    if (s.model.lateObj) s.model.lateObj.position.y = s.model.lateY() + s.model.comps[3].explode.y * e;
+
+    R.renderer.render(R.scene, R.camera);
+
+    // hotspots follow their anchors
+    if (!v3) v3 = new T.Vector3();
+    var w = s.stage.clientWidth, h = s.stage.clientHeight;
+    s.model.comps.forEach(function (c, i) {
+      var el = s.spots[i];
+      if (!el) return;
+      v3.copy(c.anchor);
+      c.obj.localToWorld(v3);
+      v3.project(R.camera);
+      el.style.transform = 'translate(' + ((v3.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' + ((-v3.y * 0.5 + 0.5) * h).toFixed(1) + 'px)';
+    });
+  }
+
+  function stop() {
+    var s = active;
+    if (!s) return;
+    cancelAnimationFrame(R.raf);
+    active = null;
+    if (s.ro) s.ro.disconnect();
+    var cv = R.renderer.domElement;
+    cv.removeEventListener('pointerdown', s.onDown);
+    cv.removeEventListener('pointermove', s.onMove);
+    cv.removeEventListener('pointerup', s.onUp);
+    cv.removeEventListener('pointercancel', s.onUp);
+    s.toggle.removeEventListener('click', s.onToggle);
+    ['click', 'mouseover', 'focusin'].forEach(function (ev) { s.host.removeEventListener(ev, s.onFocus); });
+    ['mouseout', 'focusout'].forEach(function (ev) { s.host.removeEventListener(ev, s.onBlur); });
+    s.host.classList.remove('is-ready');
+    R.scene.remove(s.model.group);
+    s.model.group.traverse(function (o) {
+      if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); }
+    });
+  }
+
+  window.ElaplasPart3D = { show: show, stop: stop };
+})();
+
+/* =========================================================
    SERVICIOS · technical sheet dialog per part
    ========================================================= */
 (function () {
@@ -3846,6 +4701,7 @@ html.has-sheet { overflow: hidden; }
     document.documentElement.classList.add('has-sheet');
     dlg.showModal();
     scroller.scrollTop = 0;
+    if (cur && window.ElaplasPart3D) window.ElaplasPart3D.show(cur);
   }
   function close() {
     if (!dlg.open || dlg.classList.contains('is-closing')) return;
@@ -3854,6 +4710,7 @@ html.has-sheet { overflow: hidden; }
     setTimeout(function () { dlg.classList.remove('is-closing'); dlg.close(); }, 240);
   }
   dlg.addEventListener('close', function () {
+    if (window.ElaplasPart3D) window.ElaplasPart3D.stop();
     document.documentElement.classList.remove('has-sheet');
     if (opener) opener.focus({ preventScroll: true });
   });
