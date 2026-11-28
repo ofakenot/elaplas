@@ -154,7 +154,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   transition: color .25s;
 }
 .lang__button:hover, .lang__button[aria-expanded="true"] { color: #0B132B; }
-.lang__button .nimbus-glass { --n-tint: rgba(255,255,255,.14); --n-rim: rgba(255,255,255,.7); }
+.lang__button .nimbus-glass { display: none; }   /* plain: no pill behind the language selector */
+.lang__button { padding: 0 6px; color: var(--ink); }
+.lang__button:hover, .lang__button[aria-expanded="true"] { color: var(--orange-text); }
 .lang__icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .lang__button[aria-expanded="true"] .lang__icon { animation: nvSpin 1s cubic-bezier(.2,.75,.25,1) both; }
 
@@ -973,20 +975,6 @@ body::before {
 .svc-more-btn:focus-visible { border-radius: 980px; }
 .sk__toggle { padding: 3px; }
 .sk__thumb { background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.85)); box-shadow: inset 0 1px 0 #fff, 0 2px 8px -2px rgba(16, 24, 40, 0.25); }
-
-/* logo sits in a glass pill, like the language button, so it reads over any section */
-.brand {
-  height: 54px; padding: 0 20px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.62);
-  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0, 0, 0, 0.03), 0 10px 28px -12px rgba(16, 24, 40, 0.3);
-}
-.brand__logo { height: 38px; }
-@media (max-width: 520px) {
-  .brand { height: 48px; padding: 0 12px; }
-  .brand__logo { height: 28px; max-width: 96px; }
-}
 
 /* footer: one floating glass card */
 .foot { background: transparent; padding: 0 var(--gutter) clamp(20px, 3vw, 32px); }
