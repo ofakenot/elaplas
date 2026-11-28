@@ -60,6 +60,11 @@ Para ligar os canais, preencha no `<form id="lead-form">`:
 
 Sem nenhum dos dois, o resumo avisa que os canais ainda não estão configurados.
 
+## Rodapé
+
+Logo (`media/logo_elaplas.png`, a mesma do topo), telefone, e-mail e Instagram com links, e embaixo RUC e copyright
+com o ano atual. No celular tudo fica centralizado. Os textos estão direto no HTML, no `<footer class="foot">`.
+
 ## Vídeo do hero
 
 Cada quadro do vídeo vira uma imagem WebP, pré-carregada e desenhada num canvas do tamanho do cartão
