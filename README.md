@@ -22,13 +22,15 @@ Para trocar um ícone, substitua o `<svg>` dentro do `a.nimbus-item`; o texto ve
 
 ## Nosotros (#nosotros)
 
-Seção logo abaixo do hero: quem é a Elaplas, o que é o poliuretano e os setores onde as peças trabalham.
+Seção logo abaixo do hero: quem é a Elaplas e, em linhas separadas por filetes, o que é o poliuretano e os
+setores onde as peças trabalham (lista numerada).
 Fecha com "Un año en el taller", um gráfico de um ano de produção (port em JS puro do ContributionSkyline,
 sem React): abre plano em 2D e sobe para 3D quando entra na tela. Botão 2D/3D, arrastar para girar,
-duplo clique para voltar, cursor ou setas mostram o dia, e a legenda destaca um nível.
+duplo clique para voltar, cursor ou setas mostram o dia, e a legenda destaca um nível. No celular
+o ano corre de cima para baixo, para o desenho ficar maior que os números.
 
 Os dados ficam no bloco `<script type="application/json" id="skyline-data">`. Vazio (`[]`), o gráfico mostra
-dados de exemplo com o aviso "Datos de ejemplo". Para usar o registro real, preencha com um item por dia:
+dados de exemplo gerados. Para usar o registro real, preencha com um item por dia:
 
 ```json
 [{"date":"2026-01-05","count":12},{"date":"2026-01-06","count":8}]
