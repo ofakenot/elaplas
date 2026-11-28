@@ -42,7 +42,7 @@ Dias ausentes contam como zero. Totais, dia com mais peças e sequências são c
 ## Serviços (#servicios)
 
 Lista única com as 6 peças. Cada linha alterna foto sem fundo (`media/servicios/*.webp`, recortadas da imagem
-do catálogo) e texto curto. O botão "Ver ficha técnica" abre um card de vidro (`<dialog id="part-sheet">`) com:
+do catálogo) e texto curto. O botão laranja "Explorar la pieza en 3D" (ícone de cubo, seta) abre um card de vidro (`<dialog id="part-sheet">`) com:
 desenho técnico em corte (SVG inline, rótulos traduzidos), descrição completa, ficha técnica (base,
 revestimento, dureza de referência, zona de trabalho, o que avaliamos), etapas do processo, o que enviar para
 orçar e o botão "Pedir avaliação", que fecha o card, leva ao formulário e já escolhe a peça.
