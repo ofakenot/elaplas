@@ -853,31 +853,150 @@ select.lf-input:invalid { color: #a1a1a6; }
 }
   
 /* ============ FOOTER ============ */
-.foot { background: var(--paper-2); padding: clamp(56px, 7vw, 88px) var(--gutter) 28px; color: var(--ink); }
-.foot__inner, .foot__bar { max-width: 1180px; margin: 0 auto; }
-.foot__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 5vw, 80px); align-items: center; padding-bottom: clamp(40px, 5vw, 56px); }
-.foot__logo { display: block; width: 100%; max-width: 190px; height: auto; }
-.foot__info { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.foot__item { min-width: 0; }
-.foot__item dt { margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
-.foot__item dd { margin: 0; font-size: 17px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.foot__item a { color: var(--ink); text-decoration: none; transition: color 0.2s var(--ease); }
-.foot__item a:hover { color: var(--orange-text); }
-.foot__item a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
-.foot__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; padding-top: 20px; border-top: 1px solid rgba(0, 0, 0, 0.1); font-size: 13px; color: var(--ink-2); }
+.foot__inner { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.foot__logo { display: block; width: 168px; height: auto; }
+.foot__nav ul, .foot__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin: 0; padding: 0; list-style: none; }
+.foot__nav a { font-size: 17px; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; transition: color 0.2s var(--ease); }
+.foot__nav a:hover { color: var(--orange-text); }
+.foot__social { display: flex; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.foot__icon {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--ink);
+  background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0, 0, 0, 0.05), 0 8px 20px -10px rgba(16, 24, 40, 0.35);
+  transition: transform 0.25s var(--ease), color 0.2s var(--ease);
+}
+.foot__icon:hover { transform: translateY(-2px); color: var(--orange-text); }
+.foot__icon svg { width: 20px; height: 20px; }
+.foot__contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin: 0; font-size: 15px; color: var(--ink-2); }
+.foot__contact a { color: var(--ink-2); text-decoration: none; }
+.foot__contact a:hover { color: var(--ink); }
+.foot__bar { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(0, 0, 0, 0.08); font-size: 13px; color: var(--ink-2); text-align: center; }
 .foot__bar p { margin: 0; }
-.foot__links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+.foot__links { gap: 8px 20px; }
 .foot__links a { color: var(--ink-2); text-decoration: none; transition: color 0.2s var(--ease); }
 .foot__links a:hover { color: var(--ink); }
-.foot__links a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+.foot a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+.foot__icon:focus-visible { border-radius: 50%; }
 @media (max-width: 760px) {
-  .foot__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-  .foot__logo { max-width: 170px; margin: 0 auto; }
-  .foot__links { justify-content: center; }
-  .foot__info { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .foot__bar { flex-direction: column; align-items: center; text-align: center; }
+  .foot__logo { width: 150px; }
+  .foot__nav ul { gap: 8px 24px; }
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ============ APPLE GLASS THEME ============
+   Soft colour field behind the page so the frosted panels have something to blur,
+   rounded translucent panels for every section block, and glass pill buttons. */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-rim: rgba(255, 255, 255, 0.8);
+  --glass-blur: blur(28px) saturate(175%);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 1px 2px rgba(16, 24, 40, 0.04), 0 18px 48px -18px rgba(16, 24, 40, 0.22);
+  --glass-radius: 32px;
+}
+body { background: #eef0f4; }
+body::before {
+  content: ""; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 34vmax at 12% 18%, rgba(242, 107, 29, 0.30), transparent 70%),
+    radial-gradient(42vmax 36vmax at 88% 30%, rgba(22, 50, 85, 0.20), transparent 70%),
+    radial-gradient(40vmax 34vmax at 30% 88%, rgba(255, 178, 122, 0.32), transparent 70%),
+    radial-gradient(36vmax 30vmax at 82% 86%, rgba(206, 38, 54, 0.12), transparent 70%),
+    #eef0f4;
+}
+.about, .services, .contact { background: transparent; }
+
+.glass, .svc-card--part, .lead-form, .about__spec, .sk, .services__note, .foot__card {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .svc-card--part, .lead-form, .about__spec, .sk, .services__note, .foot__card { background: rgba(255, 255, 255, 0.92); }
+}
+
+/* Nosotros: the spec rows and the chart each sit in one panel */
+.about__spec { padding: 0 clamp(24px, 4vw, 56px); border-top: 1px solid var(--glass-rim); }
+.about__row:last-child { border-bottom: 0; }
+.about__row { border-bottom-color: rgba(0, 0, 0, 0.08); }
+.sk { padding: clamp(22px, 3.2vw, 44px); }
+.sk__stats { border-top-color: rgba(0, 0, 0, 0.08); }
+
+/* Servicios */
+.svc-card--part { min-height: 0; }
+@media (hover: hover) {
+  .svc-card--part:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 2px 4px rgba(16, 24, 40, 0.05), 0 28px 64px -20px rgba(16, 24, 40, 0.28); }
+}
+.services__note { padding: clamp(32px, 4vw, 52px); max-width: 720px; }
+
+/* Contacto */
+.contact__num {
+  background: var(--glass-bg-strong); border: 1px solid var(--glass-rim);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 12px -4px rgba(242, 107, 29, 0.35);
+}
+.lf-input, .lf-choice {
+  background: rgba(255, 255, 255, 0.66);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.lf-choice.is-on { background: rgba(255, 244, 236, 0.85); box-shadow: 0 0 0 1.5px var(--orange); }
+.lf-summary { background: var(--glass-bg-strong); border: 1px solid var(--glass-rim); }
+.lf-actions { border-top-color: rgba(0, 0, 0, 0.07); }
+
+/* ---- glass buttons ---- */
+.btn--primary, .lead-form .btn--primary {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 138, 66, 0.96) 0%, rgba(242, 107, 29, 0.94) 55%, rgba(226, 92, 16, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(140, 50, 0, 0.18), 0 10px 24px -10px rgba(242, 107, 29, 0.75);
+  -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
+}
+.btn--primary:hover { background: linear-gradient(180deg, rgba(255, 150, 82, 0.98) 0%, rgba(250, 117, 38, 0.96) 55%, rgba(232, 98, 22, 0.98) 100%); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(140, 50, 0, 0.18), 0 14px 30px -10px rgba(242, 107, 29, 0.85); }
+.btn--primary:active { transform: scale(0.98); }
+
+.lf-back, .lf-ghost, .svc-more-btn, .sk__toggle {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(0, 0, 0, 0.04), 0 6px 16px -8px rgba(16, 24, 40, 0.25);
+}
+.lf-back:hover, .lf-ghost:hover { background: rgba(255, 255, 255, 0.9); color: var(--ink); }
+.lf-back { padding: 0 18px; }
+.svc-more-btn { min-height: 40px; padding: 0 16px 0 8px; border-radius: 980px; transition: background-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.svc-more-btn:hover { background: rgba(255, 255, 255, 0.92); }
+.svc-more-btn:hover .svc-more-btn__text { text-decoration: none; }
+.svc-more-btn:focus-visible { border-radius: 980px; }
+.sk__toggle { padding: 3px; }
+.sk__thumb { background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.85)); box-shadow: inset 0 1px 0 #fff, 0 2px 8px -2px rgba(16, 24, 40, 0.25); }
+
+/* logo sits in a glass pill, like the language button, so it reads over any section */
+.brand {
+  height: 54px; padding: 0 20px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0, 0, 0, 0.03), 0 10px 28px -12px rgba(16, 24, 40, 0.3);
+}
+.brand__logo { height: 38px; }
+@media (max-width: 520px) {
+  .brand { height: 48px; padding: 0 12px; }
+  .brand__logo { height: 28px; max-width: 96px; }
+}
+
+/* footer: one floating glass card */
+.foot { background: transparent; padding: 0 var(--gutter) clamp(20px, 3vw, 32px); }
+.foot__card { max-width: 1180px; margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 56px) 24px; }
+.foot__bar { border-top-color: rgba(0, 0, 0, 0.08); }
+
+@media (max-width: 760px) {
+  :root { --glass-radius: 26px; --glass-blur: blur(22px) saturate(170%); }
+  .about__spec { padding: 0 22px; }
+}
 </style>
 </head>
 <body>
@@ -1149,25 +1268,24 @@ select.lf-input:invalid { color: #a1a1a6; }
   </main>
 
   <footer class="foot" aria-labelledby="foot-title">
+   <div class="foot__card">
     <div class="foot__inner">
-      <div class="foot__brand">
-        <h2 class="visually-hidden" id="foot-title">Elaplas</h2>
-        <img class="foot__logo" src="media/logo_elaplas.svg" alt="Elaplas · Soluciones en poliuretano industrial" width="2196" height="680" loading="lazy" decoding="async">
-      </div>
-      <dl class="foot__info">
-        <div class="foot__item">
-          <dt data-i18n="foot.phone">Teléfono</dt>
-          <dd><a href="tel:044887710">(044) 887 710</a></dd>
-        </div>
-        <div class="foot__item">
-          <dt data-i18n="foot.email">Correo</dt>
-          <dd><a href="mailto:contacto@elaplas.co">contacto@elaplas.co</a></dd>
-        </div>
-        <div class="foot__item">
-          <dt>Instagram</dt>
-          <dd><a href="https://www.instagram.com/elaplas.py/" target="_blank" rel="noopener">@elaplas.py</a></dd>
-        </div>
-      </dl>
+      <h2 class="visually-hidden" id="foot-title">Elaplas</h2>
+      <a href="#top" aria-label="Elaplas"><img class="foot__logo" src="media/logo_elaplas.svg" alt="Elaplas · Soluciones en poliuretano industrial" width="2196" height="680" loading="lazy" decoding="async"></a>
+      <nav class="foot__nav" aria-label="Elaplas">
+        <ul>
+          <li><a href="#nosotros" data-i18n="nav.about">Nosotros</a></li>
+          <li><a href="#servicios" data-i18n="nav.services">Servicios</a></li>
+          <li><a href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+      </nav>
+      <ul class="foot__social">
+        <li><a class="foot__icon" href="https://www.instagram.com/elaplas.py/" target="_blank" rel="noopener" aria-label="Instagram @elaplas.py"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a></li>
+      </ul>
+      <p class="foot__contact">
+        <a href="tel:044887710">(044) 887 710</a>
+        <a href="mailto:contacto@elaplas.co">contacto@elaplas.co</a>
+      </p>
     </div>
     <div class="foot__bar">
       <p>© 2020 Elaplas · RUC 4488771-0. <span data-i18n="foot.rights">Todos los derechos reservados.</span></p>
@@ -1177,6 +1295,7 @@ select.lf-input:invalid { color: #a1a1a6; }
         <li><a href="terminos.html" data-legal="terminos" data-i18n="foot.terms">Términos de uso</a></li>
       </ul>
     </div>
+   </div>
   </footer>
 
   <script>
@@ -1195,8 +1314,6 @@ select.lf-input:invalid { color: #a1a1a6; }
       'meta.description': 'Fabricamos barras y ruedas de poliuretano y recubrimos ruedas de montacargas y piezas industriales en Paraguay.',
       'nav.aria': 'Principal',
       'nav.about': 'Nosotros',
-      'foot.phone': 'Teléfono',
-      'foot.email': 'Correo',
       'foot.rights': 'Todos los derechos reservados.',
       'foot.privacy': 'Privacidad',
       'foot.cookies': 'Cookies',
@@ -1357,8 +1474,6 @@ select.lf-input:invalid { color: #a1a1a6; }
       'meta.description': 'Fabricamos barras e rodas de poliuretano e revestimos rodas de empilhadeira e peças industriais no Paraguai.',
       'nav.aria': 'Principal',
       'nav.about': 'Sobre',
-      'foot.phone': 'Telefone',
-      'foot.email': 'E-mail',
       'foot.rights': 'Todos os direitos reservados.',
       'foot.privacy': 'Privacidade',
       'foot.cookies': 'Cookies',
@@ -1519,8 +1634,6 @@ select.lf-input:invalid { color: #a1a1a6; }
       'meta.description': 'We make polyurethane bars and wheels and coat forklift wheels and industrial parts in Paraguay.',
       'nav.aria': 'Main',
       'nav.about': 'About',
-      'foot.phone': 'Phone',
-      'foot.email': 'Email',
       'foot.rights': 'All rights reserved.',
       'foot.privacy': 'Privacy',
       'foot.cookies': 'Cookies',

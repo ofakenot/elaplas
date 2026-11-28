@@ -61,10 +61,16 @@ Para ligar os canais, preencha no `<form id="lead-form">`:
 
 Sem nenhum dos dois, o resumo avisa que os canais ainda não estão configurados.
 
+## Estilo vidro
+
+Fundo com manchas suaves de cor (laranja, azul-marinho, pêssego) fixas atrás da página, e cada bloco das seções
+(linhas do Nosotros, gráfico, cards das peças, formulário, rodapé) é um painel de vidro arredondado
+(`backdrop-filter`). Botões em pílula de vidro; o principal é laranja translúcido. Variáveis `--glass-*` no `:root`.
+
 ## Rodapé
 
-Logo, telefone, e-mail e Instagram com links; embaixo copyright (© 2020), RUC e os links para as páginas legais.
-No celular tudo fica centralizado. Os textos estão direto no HTML, no `<footer class="foot">`.
+Cartão de vidro centralizado: logo, links (Nosotros, Servicios, Contacto), botão do Instagram (única rede social),
+telefone e e-mail; embaixo copyright (© 2020), RUC e os links para as páginas legais. Os textos estão direto no HTML, no `<footer class="foot">`.
 
 A logo é vetorial (`media/logo_elaplas.svg`, traçada a partir do PNG enviado, que fica em `media/logo_elaplas.png`),
 então fica nítida em qualquer tamanho. É usada no topo, no rodapé e nas páginas legais.
