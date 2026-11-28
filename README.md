@@ -32,6 +32,19 @@ para a direita, o texto aparece por baixo e o bloco sai. Opções: `data-reveal-
 `data-reveal-duration`, `data-reveal-stagger`, `data-reveal-delay`. Toca quando o topo passa 85% da tela
 e reinicia quando o elemento volta para baixo da tela. Com "reduzir movimento" o texto aparece direto.
 
+## Contato (#contacto)
+
+Formulário em 3 passos para os interessados (port em JS puro do MultiStepForm da PrequelUI, sem React):
+peça e serviço → rubro, função/problema e medidas → dados de contato. Valida cada passo, mostra o erro
+embaixo do campo, deixa voltar pelos marcadores e termina num resumo com os botões de envio.
+O site é estático, então o envio acontece pelo WhatsApp ou pelo e-mail do visitante, com a mensagem já escrita.
+Para ligar os canais, preencha no `<form id="lead-form">`:
+
+- `data-whatsapp="595981000000"` — número com código do país, só dígitos
+- `data-email="ventas@elaplas.com.py"` — e-mail que recebe as solicitações
+
+Sem nenhum dos dois, o resumo avisa que os canais ainda não estão configurados.
+
 ## Vídeo do hero
 
 Cada quadro do vídeo vira uma imagem WebP, pré-carregada e desenhada num canvas do tamanho do cartão

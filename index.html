@@ -561,6 +561,177 @@ ul { list-style: none; margin: 0; padding: 0; }
   .js-reveal .svc-card--part:not(.is-in) .svc-card__media { transform: translateY(16px) scale(0.96); }
 }
 
+/* =========================================================
+   CONTACTO · multi-step lead form
+   ========================================================= */
+.contact {
+  background: var(--paper);
+  padding: clamp(96px, 12vw, 168px) var(--gutter);
+}
+.contact__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  gap: clamp(48px, 7vw, 120px);
+  align-items: start;
+}
+.contact__intro { position: sticky; top: calc(var(--nav-h) + 48px); }
+.contact__process { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 24px; }
+.contact__process li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+.contact__num {
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(242, 107, 29, 0.1); color: var(--orange-text);
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.contact__step-title { margin: 2px 0 4px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.contact__step-body { margin: 0; font-size: 16px; line-height: 1.47; color: var(--ink-2); }
+
+.lead-form {
+  display: flex; flex-direction: column; gap: 28px;
+  background: var(--paper-2);
+  border-radius: 28px;
+  padding: clamp(24px, 3.4vw, 44px);
+  color: var(--ink);
+}
+.lf-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lf-title { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; }
+.lf-desc { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+
+.lf-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; color: var(--ink-2); margin-bottom: 10px; }
+.lf-meta span:last-child { font-variant-numeric: tabular-nums; }
+.lf-bar { display: block; height: 6px; border-radius: 6px; background: rgba(0, 0, 0, 0.08); overflow: hidden; }
+.lf-bar__fill { display: block; height: 100%; border-radius: inherit; background: var(--orange); transition: width 0.6s cubic-bezier(0.34, 1.3, 0.64, 1); }
+.lf-steps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; align-items: center; gap: 6px; }
+.lf-steps li { display: flex; align-items: center; flex: 1 1 0; min-width: 0; gap: 6px; }
+.lf-step {
+  display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto;
+  padding: 4px 6px; margin: 0; border: 0; border-radius: 10px; background: none;
+  font: inherit; font-size: 13px; text-align: left; color: var(--ink-2); cursor: default;
+}
+.lf-step[aria-current="step"] { color: var(--ink); font-weight: 600; }
+.lf-step.is-done { color: var(--ink); cursor: pointer; }
+.lf-step.is-done:hover { background: rgba(0, 0, 0, 0.05); }
+.lf-step__dot {
+  display: grid; place-items: center; flex: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.18);
+  font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.lf-step[aria-current="step"] .lf-step__dot { border-color: var(--orange); color: var(--orange-text); }
+.lf-step.is-done .lf-step__dot { border-color: var(--orange); background: var(--orange); color: #fff; }
+.lf-step__dot svg { width: 13px; height: 13px; }
+.lf-step__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lf-sep { flex: 0 0 16px; height: 1.5px; background: rgba(0, 0, 0, 0.12); border-radius: 2px; }
+.lf-sep.is-done { background: rgba(242, 107, 29, 0.5); }
+
+.lf-panel { display: flex; flex-direction: column; gap: 20px; }
+.lf-panel__title { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+.lf-panel__desc { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); }
+.lf-field { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.lf-label { display: flex; align-items: baseline; gap: 6px; padding: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.lf-label .lf-opt { font-weight: 400; font-size: 13px; color: var(--ink-2); }
+.lf-req { color: var(--orange-text); }
+.lf-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+  background: #fff;
+  font: inherit; font-size: 17px; color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  -webkit-appearance: none; appearance: none;
+}
+.lf-input::placeholder { color: #a1a1a6; }
+.lf-input:focus-visible { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(242, 107, 29, 0.18); }
+.lf-input[aria-invalid="true"] { border-color: #d70015; }
+textarea.lf-input { min-height: 112px; resize: vertical; line-height: 1.45; }
+select.lf-input {
+  padding-right: 40px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+}
+select.lf-input:invalid { color: #a1a1a6; }
+.lf-help { margin: 0; font-size: 13px; color: var(--ink-2); }
+.lf-error { margin: 0; font-size: 13px; font-weight: 500; color: #d70015; }
+
+.lf-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lf-choice {
+  position: relative; display: flex; flex-direction: column; gap: 4px;
+  padding: 14px 16px; border: 1px solid rgba(0, 0, 0, 0.14); border-radius: 14px; background: #fff;
+  cursor: pointer; transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.lf-choice:hover { border-color: rgba(0, 0, 0, 0.28); }
+.lf-choice:focus-within { box-shadow: 0 0 0 4px rgba(242, 107, 29, 0.18); }
+.lf-choice.is-on { border-color: var(--orange); background: #fff8f3; }
+.lf-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.lf-choice__label { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.lf-radio { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(0, 0, 0, 0.3); }
+.lf-choice.is-on .lf-radio { border-color: var(--orange); }
+.lf-choice.is-on .lf-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.lf-choice__desc { padding-left: 28px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.lf-choices[aria-invalid="true"] .lf-choice { border-color: #d70015; }
+
+.lf-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.lf-back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border: 0; border-radius: 980px; background: none; font: inherit; font-size: 17px; color: var(--ink-2); cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.lf-back:hover { background: rgba(0, 0, 0, 0.05); color: var(--ink); }
+.lf-back:disabled { opacity: 0; pointer-events: none; }
+.lead-form .btn { gap: 8px; border: 0; font: inherit; font-size: 17px; cursor: pointer; }
+.lead-form svg { width: 18px; height: 18px; flex: none; }
+.lead-form :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.lead-form .lf-input:focus-visible, .lf-choice input:focus-visible { outline: none; }
+.lead-form .lf-success:focus, .lead-form .lf-success:focus-visible { outline: none; }  /* focused only to announce the result */
+
+.lf-success { display: flex; flex-direction: column; gap: 24px; outline: none; }
+.lf-success__head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.lf-check {
+  display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+  background: rgba(36, 138, 61, 0.12); color: #248a3d;
+  animation: lf-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.lead-form .lf-check svg { width: 30px; height: 30px; }
+@keyframes lf-pop { from { transform: scale(0.5); opacity: 0; } to { transform: none; opacity: 1; } }
+.lf-summary { margin: 0; display: grid; gap: 10px; padding: 18px 20px; border-radius: 16px; background: #fff; font-size: 15px; }
+.lf-summary div { display: flex; justify-content: space-between; gap: 16px; }
+.lf-summary dt { color: var(--ink-2); flex: none; }
+.lf-summary dd { margin: 0; font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+.lf-send { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.lf-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px;
+  border: 1px solid rgba(0, 0, 0, 0.16); border-radius: 980px; background: #fff;
+  font: inherit; font-size: 17px; color: var(--ink); cursor: pointer; transition: background-color 0.2s var(--ease);
+}
+.lf-ghost:hover { background: rgba(0, 0, 0, 0.04); }
+.lf-reset { align-self: center; border: 0; background: none; color: var(--orange-text); }
+.lf-unset { margin: 0; text-align: center; font-size: 14px; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .contact__inner { grid-template-columns: minmax(0, 1fr); }
+  .contact__intro { position: static; }
+  .contact__process { margin-top: 36px; }
+}
+@media (max-width: 520px) {
+  .lf-step__label { display: none; }
+  .lf-steps li { flex: 0 0 auto; }
+  .lf-steps li:not(:last-child) { flex: 1 1 auto; }
+  .lf-sep { flex: 1 1 auto; }
+  .lf-choices { grid-template-columns: minmax(0, 1fr); }
+  .lf-summary div { flex-direction: column; gap: 2px; }
+  .lf-summary dd { text-align: left; }
+  .lf-send { flex-direction: column; }
+  .lf-send > * { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-bar__fill, .lf-check { transition: none; animation: none; }
+}
+
 /* cards rise in one after another (only when JS runs the reveal) */
 .js-reveal .svc-card:not(.is-in) { opacity: 0; transform: translateY(32px); }
 .js-reveal .svc-card {
@@ -823,6 +994,53 @@ ul { list-style: none; margin: 0; padding: 0; }
       </div>
     </section>
 
+    <!-- ============ CONTACTO ============ -->
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <div class="contact__intro">
+          <p class="services__eyebrow" data-i18n="contact.eyebrow">Contacto</p>
+          <h2 class="services__title" id="contact-title" data-i18n="contact.title" data-reveal data-reveal-color="#f26b1d" data-reveal-duration="0.7">Contanos sobre tu pieza.</h2>
+          <p class="services__lead" data-i18n="contact.lead" data-reveal data-reveal-color="#1d1d1f" data-reveal-stagger="0.05">Completá tres pasos y te respondemos con una propuesta. Cuanta más información tengamos, mejor podemos orientar la evaluación.</p>
+          <ol class="contact__process">
+            <li>
+              <span class="contact__num" aria-hidden="true">01</span>
+              <div>
+                <p class="contact__step-title" data-i18n="contact.p1.title">Identificar</p>
+                <p class="contact__step-body" data-i18n="contact.p1.body">Qué pieza es, de qué material está hecha y qué parte necesita revestimiento.</p>
+              </div>
+            </li>
+            <li>
+              <span class="contact__num" aria-hidden="true">02</span>
+              <div>
+                <p class="contact__step-title" data-i18n="contact.p2.title">Entender el uso</p>
+                <p class="contact__step-body" data-i18n="contact.p2.body">En qué máquina trabaja, qué carga recibe y qué desgaste querés resolver.</p>
+              </div>
+            </li>
+            <li>
+              <span class="contact__num" aria-hidden="true">03</span>
+              <div>
+                <p class="contact__step-title" data-i18n="contact.p3.title">Medir y documentar</p>
+                <p class="contact__step-body" data-i18n="contact.p3.body">Medidas, fotos de varios ángulos y, si existe, un plano o una muestra.</p>
+              </div>
+            </li>
+            <li>
+              <span class="contact__num" aria-hidden="true">04</span>
+              <div>
+                <p class="contact__step-title" data-i18n="contact.p4.title">Evaluar y cotizar</p>
+                <p class="contact__step-body" data-i18n="contact.p4.body">Revisamos compatibilidad, base y entorno, y te enviamos el alcance y los tiempos.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- data-whatsapp: number with country code, digits only (e.g. 595981000000)
+             data-email: address that receives the requests -->
+        <form class="lead-form" id="lead-form" novalidate data-whatsapp="" data-email="">
+          <noscript><p data-i18n="form.desc">Tres pasos rápidos para entender tu pieza.</p></noscript>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <script>
@@ -862,6 +1080,77 @@ ul { list-style: none; margin: 0; padding: 0; }
       'hero.cta.primary': 'Solicitar evaluación',
       'hero.cta.secondary': 'Ver servicios',
       'hero.hint': 'Deslizá para descubrir',
+      'contact.eyebrow': 'Contacto',
+      'contact.title': 'Contanos sobre tu pieza.',
+      'contact.lead': 'Completá tres pasos y te respondemos con una propuesta. Cuanta más información tengamos, mejor podemos orientar la evaluación.',
+      'contact.p1.title': 'Identificar',
+      'contact.p1.body': 'Qué pieza es, de qué material está hecha y qué parte necesita revestimiento.',
+      'contact.p2.title': 'Entender el uso',
+      'contact.p2.body': 'En qué máquina trabaja, qué carga recibe y qué desgaste querés resolver.',
+      'contact.p3.title': 'Medir y documentar',
+      'contact.p3.body': 'Medidas, fotos de varios ángulos y, si existe, un plano o una muestra.',
+      'contact.p4.title': 'Evaluar y cotizar',
+      'contact.p4.body': 'Revisamos compatibilidad, base y entorno, y te enviamos el alcance y los tiempos.',
+      'form.title': 'Solicitar evaluación',
+      'form.desc': 'Tres pasos rápidos para entender tu pieza.',
+      'form.stepOf': 'Paso {n} de {total}',
+      'form.progress': 'Progreso del formulario',
+      'form.next': 'Continuar',
+      'form.back': 'Atrás',
+      'form.submit': 'Enviar solicitud',
+      'form.select': 'Elegí una opción',
+      'form.required': 'Este campo es obligatorio.',
+      'form.emailInvalid': 'Ingresá un correo válido.',
+      'form.optional': 'opcional',
+      'form.s1.title': 'Tu pieza',
+      'form.s1.desc': 'Qué pieza es y qué necesitás.',
+      'form.s2.title': 'El trabajo',
+      'form.s2.desc': 'Dónde trabaja la pieza y qué querés resolver.',
+      'form.s3.title': 'Tus datos',
+      'form.s3.desc': 'Para enviarte la propuesta.',
+      'form.f.part': 'Tipo de pieza',
+      'form.o.part.rodillo': 'Rodillo industrial',
+      'form.o.part.rueda': 'Rueda o rueda de carga',
+      'form.o.part.montacargas': 'Rueda de montacargas',
+      'form.o.part.polea': 'Polea o tambor',
+      'form.o.part.tolva': 'Tolva, canaleta o placa',
+      'form.o.part.tope': 'Raspador, tope o amortiguador',
+      'form.o.part.barra': 'Barra de poliuretano',
+      'form.o.part.otra': 'Otra pieza',
+      'form.f.service': 'Qué necesitás',
+      'form.o.service.revestir': 'Revestir una pieza',
+      'form.o.service.revestir.desc': 'Renovar la superficie de una pieza existente.',
+      'form.o.service.fabricar': 'Fabricar una pieza',
+      'form.o.service.fabricar.desc': 'Una pieza nueva a partir de un plano o una muestra.',
+      'form.f.sector': 'Rubro',
+      'form.o.sector.logistica': 'Logística y depósitos',
+      'form.o.sector.mineria': 'Minería, canteras y áridos',
+      'form.o.sector.agro': 'Agro y agroindustria',
+      'form.o.sector.industria': 'Metal, papel e imprenta',
+      'form.o.sector.alimentos': 'Alimentos y bebidas',
+      'form.o.sector.construccion': 'Construcción y manufactura',
+      'form.o.sector.otro': 'Otro',
+      'form.f.details': 'Función y problema',
+      'form.f.details.ph': 'Qué función cumple, qué carga recibe y qué desgaste o falla querés resolver.',
+      'form.f.size': 'Medidas',
+      'form.f.size.ph': 'Largo, diámetro, ancho…',
+      'form.f.size.help': 'Si no las tenés, las tomamos en la evaluación.',
+      'form.f.name': 'Nombre',
+      'form.f.name.ph': 'Tu nombre',
+      'form.f.company': 'Empresa',
+      'form.f.company.ph': 'Nombre de la empresa',
+      'form.f.email': 'Correo',
+      'form.f.email.ph': 'nombre@empresa.com',
+      'form.f.phone': 'Teléfono o WhatsApp',
+      'form.f.phone.ph': '+595 …',
+      'form.success.title': 'Solicitud lista',
+      'form.success.desc': 'Revisá el resumen y envialo por el canal que prefieras. Si tenés fotos de la pieza, sumalas en el mensaje.',
+      'form.success.whatsapp': 'Enviar por WhatsApp',
+      'form.success.email': 'Enviar por correo',
+      'form.success.reset': 'Empezar de nuevo',
+      'form.success.unset': 'Los canales de envío todavía no están configurados.',
+      'form.msg.subject': 'Solicitud de evaluación · Elaplas',
+      'form.msg.intro': 'Hola, quiero solicitar una evaluación:',
       'svc.eyebrow': 'Servicios',
       'svc.title': 'Todo lo que hacemos en poliuretano.',
       'svc.lead': 'Fabricamos piezas nuevas y renovamos las que ya trabajan. Cada trabajo se define según la pieza, la carga y el entorno.',
@@ -920,6 +1209,77 @@ ul { list-style: none; margin: 0; padding: 0; }
       'hero.cta.primary': 'Solicitar avaliação',
       'hero.cta.secondary': 'Ver serviços',
       'hero.hint': 'Role para descobrir',
+      'contact.eyebrow': 'Contato',
+      'contact.title': 'Conte sobre a sua peça.',
+      'contact.lead': 'Complete três passos e respondemos com uma proposta. Quanto mais informação tivermos, melhor conseguimos orientar a avaliação.',
+      'contact.p1.title': 'Identificar',
+      'contact.p1.body': 'Qual é a peça, de que material é feita e qual parte precisa de revestimento.',
+      'contact.p2.title': 'Entender o uso',
+      'contact.p2.body': 'Em que máquina trabalha, que carga recebe e qual desgaste você quer resolver.',
+      'contact.p3.title': 'Medir e documentar',
+      'contact.p3.body': 'Medidas, fotos de vários ângulos e, se houver, um desenho ou uma amostra.',
+      'contact.p4.title': 'Avaliar e orçar',
+      'contact.p4.body': 'Analisamos compatibilidade, base e ambiente, e enviamos o escopo e os prazos.',
+      'form.title': 'Solicitar avaliação',
+      'form.desc': 'Três passos rápidos para entender a sua peça.',
+      'form.stepOf': 'Passo {n} de {total}',
+      'form.progress': 'Progresso do formulário',
+      'form.next': 'Continuar',
+      'form.back': 'Voltar',
+      'form.submit': 'Enviar solicitação',
+      'form.select': 'Escolha uma opção',
+      'form.required': 'Este campo é obrigatório.',
+      'form.emailInvalid': 'Digite um e-mail válido.',
+      'form.optional': 'opcional',
+      'form.s1.title': 'Sua peça',
+      'form.s1.desc': 'Qual é a peça e o que você precisa.',
+      'form.s2.title': 'O trabalho',
+      'form.s2.desc': 'Onde a peça trabalha e o que você quer resolver.',
+      'form.s3.title': 'Seus dados',
+      'form.s3.desc': 'Para enviarmos a proposta.',
+      'form.f.part': 'Tipo de peça',
+      'form.o.part.rodillo': 'Rolo industrial',
+      'form.o.part.rueda': 'Roda ou roda de carga',
+      'form.o.part.montacargas': 'Roda de empilhadeira',
+      'form.o.part.polea': 'Polia ou tambor',
+      'form.o.part.tolva': 'Tremonha, calha ou placa',
+      'form.o.part.tope': 'Raspador, batente ou amortecedor',
+      'form.o.part.barra': 'Barra de poliuretano',
+      'form.o.part.otra': 'Outra peça',
+      'form.f.service': 'O que você precisa',
+      'form.o.service.revestir': 'Revestir uma peça',
+      'form.o.service.revestir.desc': 'Renovar a superfície de uma peça existente.',
+      'form.o.service.fabricar': 'Fabricar uma peça',
+      'form.o.service.fabricar.desc': 'Uma peça nova a partir de um desenho ou uma amostra.',
+      'form.f.sector': 'Setor',
+      'form.o.sector.logistica': 'Logística e armazéns',
+      'form.o.sector.mineria': 'Mineração, pedreiras e agregados',
+      'form.o.sector.agro': 'Agro e agroindústria',
+      'form.o.sector.industria': 'Metal, papel e gráfica',
+      'form.o.sector.alimentos': 'Alimentos e bebidas',
+      'form.o.sector.construccion': 'Construção e manufatura',
+      'form.o.sector.otro': 'Outro',
+      'form.f.details': 'Função e problema',
+      'form.f.details.ph': 'Que função cumpre, que carga recebe e qual desgaste ou falha você quer resolver.',
+      'form.f.size': 'Medidas',
+      'form.f.size.ph': 'Comprimento, diâmetro, largura…',
+      'form.f.size.help': 'Se não tiver, medimos na avaliação.',
+      'form.f.name': 'Nome',
+      'form.f.name.ph': 'Seu nome',
+      'form.f.company': 'Empresa',
+      'form.f.company.ph': 'Nome da empresa',
+      'form.f.email': 'E-mail',
+      'form.f.email.ph': 'nome@empresa.com',
+      'form.f.phone': 'Telefone ou WhatsApp',
+      'form.f.phone.ph': '+595 …',
+      'form.success.title': 'Solicitação pronta',
+      'form.success.desc': 'Confira o resumo e envie pelo canal que preferir. Se tiver fotos da peça, inclua na mensagem.',
+      'form.success.whatsapp': 'Enviar pelo WhatsApp',
+      'form.success.email': 'Enviar por e-mail',
+      'form.success.reset': 'Começar de novo',
+      'form.success.unset': 'Os canais de envio ainda não estão configurados.',
+      'form.msg.subject': 'Solicitação de avaliação · Elaplas',
+      'form.msg.intro': 'Olá, quero solicitar uma avaliação:',
       'svc.eyebrow': 'Serviços',
       'svc.title': 'Tudo o que fazemos em poliuretano.',
       'svc.lead': 'Fabricamos peças novas e renovamos as que já trabalham. Cada trabalho é definido conforme a peça, a carga e o ambiente.',
@@ -978,6 +1338,77 @@ ul { list-style: none; margin: 0; padding: 0; }
       'hero.cta.primary': 'Request an assessment',
       'hero.cta.secondary': 'See services',
       'hero.hint': 'Scroll to explore',
+      'contact.eyebrow': 'Contact',
+      'contact.title': 'Tell us about your part.',
+      'contact.lead': 'Fill in three short steps and we reply with a proposal. The more we know, the better we can guide the assessment.',
+      'contact.p1.title': 'Identify',
+      'contact.p1.body': 'What the part is, what it is made of and which area needs coating.',
+      'contact.p2.title': 'Understand the use',
+      'contact.p2.body': 'Which machine it runs in, the load it takes and the wear you want to solve.',
+      'contact.p3.title': 'Measure and document',
+      'contact.p3.body': 'Dimensions, photos from several angles and, if available, a drawing or a sample.',
+      'contact.p4.title': 'Assess and quote',
+      'contact.p4.body': 'We check compatibility, the base and the environment, then send scope and lead times.',
+      'form.title': 'Request an assessment',
+      'form.desc': 'Three quick steps to understand your part.',
+      'form.stepOf': 'Step {n} of {total}',
+      'form.progress': 'Form progress',
+      'form.next': 'Continue',
+      'form.back': 'Back',
+      'form.submit': 'Send request',
+      'form.select': 'Choose an option',
+      'form.required': 'This field is required.',
+      'form.emailInvalid': 'Enter a valid email address.',
+      'form.optional': 'optional',
+      'form.s1.title': 'Your part',
+      'form.s1.desc': 'What the part is and what you need.',
+      'form.s2.title': 'The job',
+      'form.s2.desc': 'Where the part works and what you want to solve.',
+      'form.s3.title': 'Your details',
+      'form.s3.desc': 'So we can send you the proposal.',
+      'form.f.part': 'Part type',
+      'form.o.part.rodillo': 'Industrial roller',
+      'form.o.part.rueda': 'Wheel or load wheel',
+      'form.o.part.montacargas': 'Forklift wheel',
+      'form.o.part.polea': 'Pulley or drum',
+      'form.o.part.tolva': 'Hopper, chute or plate',
+      'form.o.part.tope': 'Scraper, bumper or damper',
+      'form.o.part.barra': 'Polyurethane bar',
+      'form.o.part.otra': 'Other part',
+      'form.f.service': 'What you need',
+      'form.o.service.revestir': 'Coat a part',
+      'form.o.service.revestir.desc': 'Renew the surface of an existing part.',
+      'form.o.service.fabricar': 'Make a part',
+      'form.o.service.fabricar.desc': 'A new part from a drawing or a sample.',
+      'form.f.sector': 'Industry',
+      'form.o.sector.logistica': 'Logistics and warehousing',
+      'form.o.sector.mineria': 'Mining, quarries and aggregates',
+      'form.o.sector.agro': 'Agriculture and agribusiness',
+      'form.o.sector.industria': 'Metal, paper and printing',
+      'form.o.sector.alimentos': 'Food and beverage',
+      'form.o.sector.construccion': 'Construction and manufacturing',
+      'form.o.sector.otro': 'Other',
+      'form.f.details': 'Function and problem',
+      'form.f.details.ph': 'What it does, the load it takes and the wear or failure you want to solve.',
+      'form.f.size': 'Dimensions',
+      'form.f.size.ph': 'Length, diameter, width…',
+      'form.f.size.help': 'If you do not have them, we measure during the assessment.',
+      'form.f.name': 'Name',
+      'form.f.name.ph': 'Your name',
+      'form.f.company': 'Company',
+      'form.f.company.ph': 'Company name',
+      'form.f.email': 'Email',
+      'form.f.email.ph': 'name@company.com',
+      'form.f.phone': 'Phone or WhatsApp',
+      'form.f.phone.ph': '+595 …',
+      'form.success.title': 'Request ready',
+      'form.success.desc': 'Check the summary and send it through the channel you prefer. If you have photos of the part, add them to the message.',
+      'form.success.whatsapp': 'Send via WhatsApp',
+      'form.success.email': 'Send by email',
+      'form.success.reset': 'Start over',
+      'form.success.unset': 'The sending channels are not set up yet.',
+      'form.msg.subject': 'Assessment request · Elaplas',
+      'form.msg.intro': 'Hello, I would like to request an assessment:',
       'svc.eyebrow': 'Services',
       'svc.title': 'Everything we do in polyurethane.',
       'svc.lead': 'We make new parts and renew the ones already at work. Every job is defined by the part, the load and the environment.',
@@ -1877,6 +2308,322 @@ ul { list-style: none; margin: 0; padding: 0; }
     // i18n just replaced the text with a plain string: split it again
     els.forEach(function (el) { el._reveal.text = null; refresh(el); });
   });
+})();
+
+/* =========================================================
+   LEAD FORM · vanilla port of PrequelUI "MultiStepForm"
+   Per-step validation with inline errors, progress bar and
+   step markers, directional slide between steps, success
+   summary that sends the request by WhatsApp or email.
+   Configure the channels on the form element:
+     data-whatsapp="595981000000"   data-email="ventas@…"
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var form = document.getElementById('lead-form');
+  if (!form) return;
+  var i18n = window.ElaplasI18n;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var ICONS = {"arrow-left": "<path d=\"m12 19-7-7 7-7\" /> <path d=\"M19 12H5\" />", "arrow-right": "<path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" />", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />"};
+
+  var STEPS = [
+    { id: 's1', fields: [
+      { id: 'part', type: 'select', required: true,
+        options: ['rodillo', 'rueda', 'montacargas', 'polea', 'tolva', 'tope', 'barra', 'otra'] },
+      { id: 'service', type: 'choice', required: true, options: ['revestir', 'fabricar'] }
+    ] },
+    { id: 's2', fields: [
+      { id: 'sector', type: 'select', required: true,
+        options: ['logistica', 'mineria', 'agro', 'industria', 'alimentos', 'construccion', 'otro'] },
+      { id: 'details', type: 'textarea', required: true, ph: true },
+      { id: 'size', type: 'text', ph: true, help: true }
+    ] },
+    { id: 's3', fields: [
+      { id: 'name', type: 'text', required: true, ph: true, auto: 'name' },
+      { id: 'company', type: 'text', ph: true, auto: 'organization' },
+      { id: 'email', type: 'email', required: true, ph: true, auto: 'email' },
+      { id: 'phone', type: 'tel', ph: true, auto: 'tel' }
+    ] }
+  ];
+
+  var state = { index: 0, values: {}, errors: {}, done: false, busy: false };
+  var uid = 'lf' + Math.random().toString(36).slice(2, 7);
+
+  function t(key) { return i18n.t(key); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function svg(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>';
+  }
+  function stepOf(n) { return t('form.stepOf').replace('{n}', n).replace('{total}', STEPS.length); }
+  function fieldLabel(f) { return t('form.f.' + f.id); }
+  function optionLabel(f, v) { return t('form.o.' + f.id + '.' + v); }
+  function displayValue(f) {
+    var v = (state.values[f.id] || '').trim();
+    if (!v) return '';
+    return (f.type === 'select' || f.type === 'choice') ? optionLabel(f, v) : v;
+  }
+
+  /* ---------- markup ---------- */
+  function fieldHTML(f) {
+    var id = uid + '-' + f.id;
+    var v = state.values[f.id] || '';
+    var err = state.errors[f.id];
+    var described = [f.help ? id + '-help' : '', err ? id + '-err' : ''].filter(Boolean).join(' ');
+    var aria = (err ? ' aria-invalid="true"' : '') + (described ? ' aria-describedby="' + described + '"' : '');
+    var label = esc(fieldLabel(f)) + (f.required
+      ? ' <span class="lf-req" aria-hidden="true">*</span>'
+      : ' <span class="lf-opt">(' + esc(t('form.optional')) + ')</span>');
+    var help = f.help ? '<p class="lf-help" id="' + id + '-help">' + esc(t('form.f.' + f.id + '.help')) + '</p>' : '';
+    var error = err ? '<p class="lf-error" id="' + id + '-err" role="alert">' + esc(err) + '</p>' : '';
+
+    if (f.type === 'choice') {
+      var cards = f.options.map(function (o) {
+        var on = v === o;
+        return '<label class="lf-choice' + (on ? ' is-on' : '') + '">' +
+          '<input type="radio" name="' + f.id + '" value="' + o + '"' + (on ? ' checked' : '') + ' data-field="' + f.id + '">' +
+          '<span class="lf-choice__label"><span class="lf-radio" aria-hidden="true"></span>' + esc(optionLabel(f, o)) + '</span>' +
+          '<span class="lf-choice__desc">' + esc(t('form.o.' + f.id + '.' + o + '.desc')) + '</span></label>';
+      }).join('');
+      return '<fieldset class="lf-field" data-wrap="' + f.id + '"' + (described ? ' aria-describedby="' + described + '"' : '') + '>' +
+        '<legend class="lf-label">' + label + '</legend>' +
+        '<div class="lf-choices"' + (err ? ' aria-invalid="true"' : '') + '>' + cards + '</div>' + help + error + '</fieldset>';
+    }
+
+    var control;
+    var common = ' id="' + id + '" name="' + f.id + '" data-field="' + f.id + '"' + (f.required ? ' required' : '') + aria;
+    if (f.type === 'select') {
+      control = '<select class="lf-input"' + common + '><option value="" disabled' + (v ? '' : ' selected') + '>' + esc(t('form.select')) + '</option>' +
+        f.options.map(function (o) {
+          return '<option value="' + o + '"' + (v === o ? ' selected' : '') + '>' + esc(optionLabel(f, o)) + '</option>';
+        }).join('') + '</select>';
+    } else {
+      var ph = f.ph ? ' placeholder="' + esc(t('form.f.' + f.id + '.ph')) + '"' : '';
+      var auto = f.auto ? ' autocomplete="' + f.auto + '"' : '';
+      if (f.type === 'textarea') {
+        control = '<textarea class="lf-input" rows="4"' + common + ph + '>' + esc(v) + '</textarea>';
+      } else {
+        var mode = f.type === 'tel' ? ' inputmode="tel"' : '';
+        control = '<input class="lf-input" type="' + f.type + '"' + common + ph + auto + mode + ' value="' + esc(v) + '">';
+      }
+    }
+    return '<div class="lf-field" data-wrap="' + f.id + '"><label class="lf-label" for="' + id + '">' + label + '</label>' + control + help + error + '</div>';
+  }
+
+  function panelHTML() {
+    var step = STEPS[state.index];
+    return '<div><h4 class="lf-panel__title">' + esc(t('form.' + step.id + '.title')) + '</h4>' +
+      '<p class="lf-panel__desc">' + esc(t('form.' + step.id + '.desc')) + '</p></div>' +
+      step.fields.map(fieldHTML).join('');
+  }
+
+  function shellHTML() {
+    return '<div><h3 class="lf-title">' + esc(t('form.title')) + '</h3><p class="lf-desc">' + esc(t('form.desc')) + '</p></div>' +
+      '<div><div class="lf-meta"><span data-lf="count"></span><span data-lf="pct"></span></div>' +
+      '<span class="lf-bar" role="progressbar" aria-valuemin="1" aria-valuemax="' + STEPS.length + '" data-lf="bar"><span class="lf-bar__fill" data-lf="fill"></span></span>' +
+      '<ol class="lf-steps" data-lf="steps"></ol></div>' +
+      '<p class="lf-sr" aria-live="polite" data-lf="live"></p>' +
+      '<div class="lf-panel" data-lf="panel"></div>' +
+      '<div class="lf-actions"><button type="button" class="lf-back" data-lf="back">' + svg('arrow-left') + '<span></span></button>' +
+      '<button type="submit" class="btn btn--primary" data-lf="next"><span></span></button></div>';
+  }
+
+  function q(name) { return form.querySelector('[data-lf="' + name + '"]'); }
+
+  function updateChrome() {
+    var n = state.index + 1;
+    var pct = Math.round(n / STEPS.length * 100);
+    q('count').textContent = stepOf(n);
+    q('pct').textContent = pct + '%';
+    var bar = q('bar');
+    bar.setAttribute('aria-valuenow', n);
+    bar.setAttribute('aria-valuetext', stepOf(n));
+    bar.setAttribute('aria-label', t('form.progress'));
+    q('fill').style.width = pct + '%';
+    q('live').textContent = stepOf(n) + ': ' + t('form.' + STEPS[state.index].id + '.title');
+    q('steps').innerHTML = STEPS.map(function (s, i) {
+      var done = i < state.index;
+      var active = i === state.index;
+      return '<li><button type="button" class="lf-step' + (done ? ' is-done' : '') + '" data-goto="' + i + '"' +
+        (active ? ' aria-current="step"' : '') + (done ? '' : ' disabled') +
+        ' aria-label="' + esc(stepOf(i + 1) + ': ' + t('form.' + s.id + '.title')) + '">' +
+        '<span class="lf-step__dot">' + (done ? svg('check') : (i + 1)) + '</span>' +
+        '<span class="lf-step__label">' + esc(t('form.' + s.id + '.title')) + '</span></button>' +
+        (i < STEPS.length - 1 ? '<span class="lf-sep' + (done ? ' is-done' : '') + '" aria-hidden="true"></span>' : '') + '</li>';
+    }).join('');
+    var back = q('back');
+    back.disabled = state.index === 0;
+    back.querySelector('span').textContent = t('form.back');
+    var last = state.index === STEPS.length - 1;
+    q('next').innerHTML = '<span>' + esc(last ? t('form.submit') : t('form.next')) + '</span>' + svg(last ? 'check' : 'arrow-right');
+  }
+
+  function renderEditing() {
+    form.setAttribute('data-state', 'editing');
+    form.innerHTML = shellHTML();
+    q('panel').innerHTML = panelHTML();
+    updateChrome();
+  }
+
+  function focusField(id) {
+    var el = form.querySelector('[data-field="' + id + '"]');
+    if (el) el.focus({ preventScroll: true });
+  }
+
+  /* ---------- validation ---------- */
+  function validate(step) {
+    var errs = {};
+    step.fields.forEach(function (f) {
+      var v = (state.values[f.id] || '').trim();
+      if (f.required && !v) errs[f.id] = t('form.required');
+      else if (f.type === 'email' && v && !EMAIL.test(v)) errs[f.id] = t('form.emailInvalid');
+    });
+    return errs;
+  }
+
+  function clearError(id) {
+    if (!state.errors[id]) return;
+    delete state.errors[id];
+    var wrap = form.querySelector('[data-wrap="' + id + '"]');
+    if (!wrap) return;
+    var e = wrap.querySelector('.lf-error');
+    if (e) e.remove();
+    Array.prototype.forEach.call(wrap.querySelectorAll('[aria-invalid]'), function (n) { n.removeAttribute('aria-invalid'); });
+  }
+
+  /* ---------- navigation ---------- */
+  function slide(dir, swap) {
+    var panel = q('panel');
+    if (reduceMotion || typeof panel.animate !== 'function') { swap(); return; }
+    state.busy = true;
+    var out = panel.animate(
+      [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-36 * dir) + 'px)' }],
+      { duration: 160, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+    out.onfinish = function () {
+      swap();
+      out.cancel();
+      panel.animate(
+        [{ opacity: 0, transform: 'translateX(' + (36 * dir) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      state.busy = false;
+    };
+  }
+
+  function goTo(next) {
+    next = Math.max(0, Math.min(STEPS.length - 1, next));
+    if (next === state.index || state.busy) return;
+    var dir = next > state.index ? 1 : -1;
+    state.errors = {};
+    slide(dir, function () {
+      state.index = next;
+      q('panel').innerHTML = panelHTML();
+      updateChrome();
+      focusField(STEPS[next].fields[0].id);
+    });
+  }
+
+  function advance() {
+    if (state.busy) return;
+    var step = STEPS[state.index];
+    var errs = validate(step);
+    if (Object.keys(errs).length) {
+      state.errors = errs;
+      q('panel').innerHTML = panelHTML();
+      focusField(Object.keys(errs)[0]);
+      return;
+    }
+    if (state.index === STEPS.length - 1) { state.done = true; renderSuccess(true); return; }
+    goTo(state.index + 1);
+  }
+
+  /* ---------- success ---------- */
+  function summaryPairs() {
+    var pairs = [];
+    STEPS.forEach(function (s) {
+      s.fields.forEach(function (f) {
+        var v = displayValue(f);
+        if (v) pairs.push([fieldLabel(f), v]);
+      });
+    });
+    return pairs;
+  }
+
+  function messageText() {
+    return t('form.msg.intro') + '\n\n' + summaryPairs().map(function (p) { return p[0] + ': ' + p[1]; }).join('\n');
+  }
+
+  function renderSuccess(focus) {
+    form.setAttribute('data-state', 'complete');
+    var wa = (form.getAttribute('data-whatsapp') || '').replace(/\D/g, '');
+    var mail = (form.getAttribute('data-email') || '').trim();
+    var text = messageText();
+    var send = '';
+    if (wa) {
+      send += '<a class="btn btn--primary" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' +
+        encodeURIComponent(text) + '">' + svg('message-circle') + '<span>' + esc(t('form.success.whatsapp')) + '</span></a>';
+    }
+    if (mail && EMAIL.test(mail)) {
+      send += '<a class="' + (wa ? 'lf-ghost' : 'btn btn--primary') + '" href="mailto:' + encodeURIComponent(mail).replace('%40', '@') +
+        '?subject=' + encodeURIComponent(t('form.msg.subject')) + '&body=' + encodeURIComponent(text) + '">' +
+        svg('mail') + '<span>' + esc(t('form.success.email')) + '</span></a>';
+    }
+    form.innerHTML =
+      '<div class="lf-success" role="status" aria-live="polite" tabindex="-1" data-lf="success">' +
+        '<div class="lf-success__head"><span class="lf-check">' + svg('check') + '</span>' +
+        '<div><h3 class="lf-title">' + esc(t('form.success.title')) + '</h3>' +
+        '<p class="lf-desc">' + esc(t('form.success.desc')) + '</p></div></div>' +
+        '<dl class="lf-summary">' + summaryPairs().map(function (p) {
+          return '<div><dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd></div>';
+        }).join('') + '</dl>' +
+        (send ? '<div class="lf-send">' + send + '</div>' : '<p class="lf-unset">' + esc(t('form.success.unset')) + '</p>') +
+        '<button type="button" class="lf-ghost lf-reset" data-lf="reset">' + svg('rotate-ccw') + '<span>' + esc(t('form.success.reset')) + '</span></button>' +
+      '</div>';
+    if (focus) q('success').focus({ preventScroll: true });
+  }
+
+  function reset() {
+    state = { index: 0, values: {}, errors: {}, done: false, busy: false };
+    renderEditing();
+    focusField(STEPS[0].fields[0].id);
+  }
+
+  /* ---------- events (delegated, survive re-renders) ---------- */
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (!state.done) advance(); });
+  form.addEventListener('input', function (e) {
+    var id = e.target.getAttribute('data-field');
+    if (!id) return;
+    state.values[id] = e.target.value;
+    clearError(id);
+  });
+  form.addEventListener('change', function (e) {
+    var id = e.target.getAttribute('data-field');
+    if (!id) return;
+    state.values[id] = e.target.value;
+    clearError(id);
+    if (e.target.type === 'radio') {
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="' + id + '"]'), function (r) {
+        r.closest('.lf-choice').classList.toggle('is-on', r.checked);
+      });
+    }
+  });
+  form.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-goto]');
+    if (go && !go.disabled) { goTo(+go.getAttribute('data-goto')); return; }
+    if (e.target.closest('[data-lf="back"]')) { goTo(state.index - 1); return; }
+    if (e.target.closest('[data-lf="reset"]')) reset();
+  });
+
+  i18n.onChange(function () {
+    if (state.done) { renderSuccess(false); return; }
+    renderEditing();
+  });
+
+  renderEditing();
 })();
   </script>
 </body>
