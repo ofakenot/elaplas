@@ -261,7 +261,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .beat--left  { left: var(--gutter); }
 .beat--right { right: var(--gutter); text-align: right; }
-.beat--right .beat__actions { justify-content: flex-end; }
 
 .beat__eyebrow {
   margin: 0 0 10px;
@@ -284,13 +283,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   letter-spacing: -0.012em;
   color: var(--hero-ink-2);
 }
-.beat__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-  margin-top: 28px;
-}
 
 .btn {
   display: inline-flex;
@@ -308,9 +300,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   color: #fff;
 }
 .btn--primary:hover { background: var(--orange-hover); }
-.btn--link { color: var(--orange-text); }
-.btn--link::after { content: "›"; margin-left: 6px; font-size: 1.15em; transition: transform 0.2s var(--ease); }
-.btn--link:hover::after { transform: translateX(3px); }
 
 .hero__progress {
   position: absolute;
@@ -355,7 +344,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   .beat__eyebrow { font-size: 15px; margin-bottom: 6px; }
   .beat__title { font-size: clamp(26px, 7.4vw, 32px); }
   .beat__body { font-size: 16px; margin-top: 10px; }
-  .beat__actions { margin-top: 16px; }
   .beat, .beat--left, .beat--right { width: min(84%, 420px); }
   .beat--left {
     top: auto;
@@ -375,7 +363,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   .beat__eyebrow { font-size: 14px; margin-bottom: 4px; }
   .beat__title { font-size: 24px; }
   .beat__body { font-size: 15px; margin-top: 8px; line-height: 1.32; }
-  .beat__actions { margin-top: 12px; }
   /* drop the composition 12px so the tallest beat clears the nav */
   .hero__media { top: calc(var(--nav-h) + 24px + (100% - var(--nav-h) - 24px) / 2); }
   .hero__beats { inset: calc(var(--nav-h) + 24px) 0 0 0; }
@@ -952,10 +939,6 @@ select.lf-input:invalid { color: #a1a1a6; }
           <article class="beat beat--left" data-start="0.84" data-end="1" data-hold="true">
             <h2 class="beat__title" data-i18n="hero.b5.title">Mandanos una foto de tu pieza.</h2>
             <p class="beat__body" data-i18n="hero.b5.body">La evaluamos y te proponemos la solución adecuada.</p>
-            <div class="beat__actions">
-              <a class="btn btn--primary" href="#contacto" data-i18n="hero.cta.primary">Solicitar evaluación</a>
-              <a class="btn btn--link" href="#servicios" data-i18n="hero.cta.secondary">Ver servicios</a>
-            </div>
           </article>
         </div>
 
@@ -1173,7 +1156,6 @@ select.lf-input:invalid { color: #a1a1a6; }
       'hero.b5.title': 'Mandanos una foto de tu pieza.',
       'hero.b5.body': 'La evaluamos y te proponemos la solución adecuada.',
       'hero.cta.primary': 'Solicitar evaluación',
-      'hero.cta.secondary': 'Ver servicios',
       'hero.hint': 'Deslizá para descubrir',
       'about.eyebrow': 'Nosotros',
       'about.title': 'Una fábrica chica, especializada en poliuretano.',
@@ -1330,7 +1312,6 @@ select.lf-input:invalid { color: #a1a1a6; }
       'hero.b5.title': 'Envie uma foto da sua peça.',
       'hero.b5.body': 'Nós avaliamos e propomos a solução adequada.',
       'hero.cta.primary': 'Solicitar avaliação',
-      'hero.cta.secondary': 'Ver serviços',
       'hero.hint': 'Role para descobrir',
       'about.eyebrow': 'Sobre nós',
       'about.title': 'Uma fábrica pequena, especializada em poliuretano.',
@@ -1487,7 +1468,6 @@ select.lf-input:invalid { color: #a1a1a6; }
       'hero.b5.title': 'Send us a photo of your part.',
       'hero.b5.body': 'We assess it and propose the right solution.',
       'hero.cta.primary': 'Request an assessment',
-      'hero.cta.secondary': 'See services',
       'hero.hint': 'Scroll to explore',
       'about.eyebrow': 'About',
       'about.title': 'A small factory that specialises in polyurethane.',
