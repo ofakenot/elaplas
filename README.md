@@ -3,7 +3,8 @@
 Estrutura:
 
 - `index.html` — página completa, com HTML, CSS e JS no mesmo arquivo
-- `media/logo_elaplas.png` — logo do nav (46 px de altura no desktop, 26 px no celular; se faltar, aparece o texto "Elaplas")
+- `media/logo_elaplas.svg` — logo vetorial do nav e do rodapé (`media/logo_elaplas.png` é o original enviado)
+- `privacidad.html`, `cookies.html`, `terminos.html` — páginas legais
 - `media/servicios/*.webp` — fotos sem fundo das 6 peças (rodillo, rueda, polea, tolva, tope, placa)
 - `media/hero/f/0001–0190.webp` — os 190 quadros do vídeo do hero (1040×720, tamanho real do vídeo sem as faixas pretas)
 
@@ -62,8 +63,17 @@ Sem nenhum dos dois, o resumo avisa que os canais ainda não estão configurados
 
 ## Rodapé
 
-Logo (`media/logo_elaplas.png`, a mesma do topo), telefone, e-mail e Instagram com links, e embaixo RUC e copyright
-com o ano atual. No celular tudo fica centralizado. Os textos estão direto no HTML, no `<footer class="foot">`.
+Logo, telefone, e-mail e Instagram com links; embaixo copyright (© 2020), RUC e os links para as páginas legais.
+No celular tudo fica centralizado. Os textos estão direto no HTML, no `<footer class="foot">`.
+
+A logo é vetorial (`media/logo_elaplas.svg`, traçada a partir do PNG enviado, que fica em `media/logo_elaplas.png`),
+então fica nítida em qualquer tamanho. É usada no topo, no rodapé e nas páginas legais.
+
+## Páginas legais
+
+`privacidad.html`, `cookies.html` e `terminos.html`, cada uma em ES/PT/EN (seletor no topo ou `?lang=pt|en`).
+O link do rodapé leva o idioma atual. Os textos são um modelo padrão para o Paraguai, baseado no que o site faz
+hoje (sem cookies, formulário que abre WhatsApp/e-mail): vale uma revisão do advogado da empresa.
 
 ## Vídeo do hero
 
