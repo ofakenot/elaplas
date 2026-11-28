@@ -982,6 +982,103 @@ body::before {
   :root { --glass-radius: 26px; --glass-blur: blur(22px) saturate(170%); }
   .about__spec { padding: 0 22px; }
 }
+
+.td { display: block; width: 100%; height: auto; overflow: visible; }
+.td-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.td-metal, .td-metal2 { fill: #dfe3e9; stroke: #163255; stroke-width: 1.4; }
+.td-metal2 { fill: #c9cfd8; }
+.td-hatch, .td-hatchp { fill: url(#td-hatch); stroke: #163255; stroke-width: 1.4; }
+.td-pu { fill: #f58a4b; stroke: #a8420a; stroke-width: 1.4; }
+.td-pu--thick { fill: #f26b1d; }
+.td-line { fill: none; stroke: #163255; stroke-width: 1.2; }
+.td-ring { fill: #eef0f3; stroke: #163255; stroke-width: 1.2; }
+.td-hole, .td-hole2 { fill: #fff; stroke: #163255; stroke-width: 1.2; }
+.td-bond { fill: none; stroke: #163255; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.td-bondc { fill: none; stroke: #163255; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.td-axis { fill: none; stroke: #8a93a1; stroke-width: 1; stroke-dasharray: 14 4 3 4; }
+.td-steelw { fill: none; stroke: #6b7686; stroke-width: 14; stroke-linejoin: round; }
+.td-steel { fill: none; stroke: #6b7686; stroke-width: 8; stroke-linecap: round; }
+.td-belt { fill: none; stroke: #163255; stroke-width: 5; stroke-linecap: round; }
+.td-rock { fill: #b9a48e; stroke: #6e5a45; stroke-width: 1; }
+.td-flow, .td-load { fill: none; stroke: #c4500c; stroke-width: 2.4; stroke-linecap: round; }
+.td-deform { fill: none; stroke: #c4500c; stroke-width: 1.4; stroke-dasharray: 6 5; }
+.td-bolt { fill: #9aa3b0; stroke: #163255; stroke-width: 1.2; }
+.td-lead { fill: none; stroke: #6e6e73; stroke-width: 1; }
+.td-dot { fill: #163255; }
+.td-lbl { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; fill: #1d1d1f; }
+.td-dim { fill: none; stroke: #163255; stroke-width: 1.1; }
+.td-dimt { font-size: 13px; fill: #4a5361; font-style: italic; }
+
+/* ============ PART SHEET (glass dialog) ============ */
+.part-sheet {
+  width: min(1040px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 48px);
+  margin: auto; padding: 0; border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 34px;
+  background: rgba(255, 255, 255, 0.78); color: var(--ink);
+  -webkit-backdrop-filter: blur(36px) saturate(180%); backdrop-filter: blur(36px) saturate(180%);
+  box-shadow: inset 0 1px 0 #fff, 0 40px 120px -30px rgba(16, 24, 40, 0.5);
+  overflow: hidden;
+}
+.part-sheet::backdrop { background: rgba(22, 30, 46, 0.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.part-sheet[open] { animation: ps-in 0.45s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.part-sheet[open]::backdrop { animation: ps-fade 0.35s ease both; }
+.part-sheet.is-closing { animation: ps-out 0.25s ease both; }
+.part-sheet.is-closing::backdrop { animation: ps-fade 0.25s ease reverse both; }
+@keyframes ps-in { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes ps-out { to { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes ps-fade { from { opacity: 0; } to { opacity: 1; } }
+.part-sheet__scroll { position: relative; max-height: calc(100dvh - 50px); overflow-y: auto; overscroll-behavior: contain; padding: clamp(28px, 4vw, 52px); }
+.part-sheet__close {
+  position: sticky; top: 0; float: right; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; margin: -8px -8px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 50%; background: rgba(255, 255, 255, 0.8); color: var(--ink);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0, 0, 0, 0.05), 0 6px 16px -8px rgba(16, 24, 40, 0.3);
+  font: inherit; font-size: 24px; line-height: 1; cursor: pointer; transition: transform 0.2s var(--ease);
+}
+.part-sheet__close:hover { transform: scale(1.06); }
+.part-sheet :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.ps__head { margin-bottom: 28px; padding-right: 48px; }
+.ps__num { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--orange-text); font-variant-numeric: tabular-nums; }
+.ps__title { margin: 0; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.035em; }
+.ps__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+.ps__fig { margin: 0; padding: clamp(16px, 2.4vw, 28px); border-radius: 24px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0, 0, 0, 0.04); }
+@media (min-width: 761px) { .ps__fig { position: sticky; top: 0; } }
+.ps__fig figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-2); text-align: center; }
+.ps__lead { margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: -0.012em; }
+.ps__text { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.ps__h { margin: 28px 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.ps__spec { margin: 0; }
+.ps__spec div { display: grid; grid-template-columns: minmax(110px, 0.42fr) minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.ps__spec div:first-child { border-top: 0; padding-top: 0; }
+.ps__spec dt { font-size: 14px; font-weight: 600; }
+.ps__spec dd { margin: 0; font-size: 15px; line-height: 1.45; color: #3a3a3c; }
+.ps__note { margin: 14px 0 0; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+.ps__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.ps__cols section { padding: 4px 24px 22px; border-radius: 22px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.9); }
+.ps__cols .ps__h { margin-top: 20px; }
+.ps__steps { margin: 0; padding: 0; list-style: none; counter-reset: ps; display: grid; gap: 10px; }
+.ps__steps li { counter-increment: ps; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: center; font-size: 15px; }
+.ps__steps li::before {
+  content: counter(ps); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(242, 107, 29, 0.12); color: var(--orange-text); font-size: 13px; font-weight: 600;
+}
+.ps__quote { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; }
+.ps__quote li::marker { color: var(--orange); }
+.ps__foot { display: flex; justify-content: center; margin-top: 28px; }
+html.has-sheet { overflow: hidden; }
+@media (max-width: 760px) {
+  .part-sheet { width: 100vw; max-height: 92dvh; margin: auto 0 0; border-radius: 28px 28px 0 0; border-bottom: 0; }
+  .part-sheet[open] { animation-name: ps-up; }
+  .part-sheet.is-closing { animation-name: ps-down; }
+  @keyframes ps-up { from { transform: translateY(100%); } to { transform: none; } }
+  @keyframes ps-down { to { transform: translateY(100%); } }
+  .part-sheet__scroll { max-height: 92dvh; padding: 24px 20px calc(28px + env(safe-area-inset-bottom)); }
+  .ps__grid, .ps__cols { grid-template-columns: minmax(0, 1fr); }
+  .ps__spec div { grid-template-columns: minmax(0, 1fr); }
+  .ps__lead { font-size: 17px; }
+  .td-lbl { font-size: 17px; }
+  .td-dimt { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .part-sheet[open], .part-sheet.is-closing, .part-sheet[open]::backdrop { animation: none; } }
 </style>
 </head>
 <body>
@@ -1130,8 +1227,7 @@ body::before {
             <span class="svc-card__num" aria-hidden="true">01</span>
             <h4 class="svc-card__title" data-i18n="svc.p1.title" data-reveal data-reveal-color="#f26b1d">Rodillos industriales</h4>
             <p class="svc-card__body" data-i18n="svc.p1.body">De transporte, arrastre, presión o guía. El recubrimiento aporta agarre, amortigua el contacto y resiste el roce repetido.</p>
-            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p1"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
-            <div class="svc-more" id="svc-more-p1" role="region" aria-label="Rodillos industriales"><div class="svc-more__inner"><p data-i18n="svc.p1.more1">Trabajamos rodillos de cintas transportadoras, líneas de producción, imprentas y equipos agrícolas. El recubrimiento puede cubrir todo el cuerpo o solo la zona que trabaja.</p><p data-i18n="svc.p1.more2">Inspeccionamos y medimos el rodillo, preparamos la superficie para lograr adherencia, aplicamos el poliuretano, lo dejamos curar y lo terminamos a medida con control dimensional.</p></div></div>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p1"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text" data-i18n="svc.more">Ver ficha técnica</span></button>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -1142,8 +1238,7 @@ body::before {
             <span class="svc-card__num" aria-hidden="true">02</span>
             <h4 class="svc-card__title" data-i18n="svc.p2.title" data-reveal data-reveal-color="#f26b1d">Ruedas de carga</h4>
             <p class="svc-card__body" data-i18n="svc.p2.body">Para carros, zorras hidráulicas y equipos de movimiento interno. Evaluamos carga, piso, giros y arranques.</p>
-            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p2"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
-            <div class="svc-more" id="svc-more-p2" role="region" aria-label="Ruedas de carga"><div class="svc-more__inner"><p data-i18n="svc.p2.more1">Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes, incluidas las ruedas y rodillos de montacargas. La banda de poliuretano es la superficie que toca el piso.</p><p data-i18n="svc.p2.more2">Retiramos la superficie gastada, preparamos el núcleo, colocamos el poliuretano alrededor, lo dejamos curar y ajustamos la rueda para que vuelva a la operación diaria.</p></div></div>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p2"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text" data-i18n="svc.more">Ver ficha técnica</span></button>
           </div>
         </article>
         <article class="svc-card svc-card--part" style="--i:0">
@@ -1154,8 +1249,7 @@ body::before {
             <span class="svc-card__num" aria-hidden="true">03</span>
             <h4 class="svc-card__title" data-i18n="svc.p3.title" data-reveal data-reveal-color="#f26b1d">Poleas y tambores</h4>
             <p class="svc-card__body" data-i18n="svc.p3.body">Componentes de transportadores y transmisiones, con mejor contacto con la correa y protección de la superficie.</p>
-            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p3"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
-            <div class="svc-more" id="svc-more-p3" role="region" aria-label="Poleas y tambores"><div class="svc-more__inner"><p data-i18n="svc.p3.more1">Revestimos poleas motrices, de cola y de retorno, y tambores de cintas transportadoras en logística, minería y agroindustria.</p><p data-i18n="svc.p3.more2">La dureza y el espesor se eligen según la carga, la velocidad y el material que mueve la línea.</p></div></div>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p3"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text" data-i18n="svc.more">Ver ficha técnica</span></button>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -1166,8 +1260,7 @@ body::before {
             <span class="svc-card__num" aria-hidden="true">04</span>
             <h4 class="svc-card__title" data-i18n="svc.p4.title" data-reveal data-reveal-color="#f26b1d">Tolvas y canaletas</h4>
             <p class="svc-card__body" data-i18n="svc.p4.body">Piezas por donde circula material. El revestimiento protege las zonas de impacto y abrasión.</p>
-            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p4"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
-            <div class="svc-more" id="svc-more-p4" role="region" aria-label="Tolvas y canaletas"><div class="svc-more__inner"><p data-i18n="svc.p4.more1">Revestimos tolvas, canaletas, alimentadores y componentes de cribas en minería, canteras, áridos y plantas de procesamiento.</p><p data-i18n="svc.p4.more2">El espesor y la formulación se definen según el tamaño del material, el impacto y la abrasión que recibe cada zona.</p></div></div>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p4"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text" data-i18n="svc.more">Ver ficha técnica</span></button>
           </div>
         </article>
         <article class="svc-card svc-card--part" style="--i:0">
@@ -1178,8 +1271,7 @@ body::before {
             <span class="svc-card__num" aria-hidden="true">05</span>
             <h4 class="svc-card__title" data-i18n="svc.p5.title" data-reveal data-reveal-color="#f26b1d">Raspadores, topes y amortiguadores</h4>
             <p class="svc-card__body" data-i18n="svc.p5.body">Elementos de limpieza, guiado o golpe, con la dureza, la forma y la flexibilidad que pide su función.</p>
-            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p5"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
-            <div class="svc-more" id="svc-more-p5" role="region" aria-label="Raspadores, topes y amortiguadores"><div class="svc-more__inner"><p data-i18n="svc.p5.more1">Fabricamos raspadores de cinta, topes de fin de carrera y amortiguadores de golpe a partir de barras de poliuretano o moldeados sobre una base de metal.</p><p data-i18n="svc.p5.more2">Partimos del plano, de una muestra o de la pieza gastada; elegimos el poliuretano, cortamos o trabajamos la barra y terminamos la pieza a medida.</p></div></div>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p5"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text" data-i18n="svc.more">Ver ficha técnica</span></button>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -1190,8 +1282,7 @@ body::before {
             <span class="svc-card__num" aria-hidden="true">06</span>
             <h4 class="svc-card__title" data-i18n="svc.p6.title" data-reveal data-reveal-color="#f26b1d">Placas de desgaste y piezas especiales</h4>
             <p class="svc-card__body" data-i18n="svc.p6.body">Placas, guías, bujes y tacos que apoyan, separan o protegen. Los evaluamos a partir de un plano, una muestra o la pieza existente.</p>
-            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p6"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
-            <div class="svc-more" id="svc-more-p6" role="region" aria-label="Placas de desgaste y piezas especiales"><div class="svc-more__inner"><p data-i18n="svc.p6.more1">Las placas de desgaste protegen superficies de metal en maquinaria de obra, talleres y plantas de fabricación. Las piezas especiales se hacen a medida, una por una.</p><p data-i18n="svc.p6.more2">Antes de cotizar revisamos la temperatura, la humedad, los aceites o químicos presentes y el estado de la base: no hay una única formulación para todos los trabajos.</p></div></div>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p6"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text" data-i18n="svc.more">Ver ficha técnica</span></button>
           </div>
         </article>
         </div>
@@ -1252,6 +1343,158 @@ body::before {
 
   </main>
 
+  <dialog class="part-sheet" id="part-sheet" aria-label="Ficha técnica">
+    <svg class="td-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="td-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e3e6eb"/><line x1="0" y1="0" x2="0" y2="8" stroke="#8a93a1" stroke-width="1.2"/></pattern><marker id="td-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#163255"/></marker><marker id="td-arrow-o" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#c4500c"/></marker></defs></svg>
+    <div class="part-sheet__scroll">
+      <button type="button" class="part-sheet__close" data-sheet-close aria-label="Cerrar" data-i18n-aria="sheet.close"><span aria-hidden="true">×</span></button>
+
+      <article class="ps" data-sheet="p1" aria-labelledby="ps-title-p1" hidden>
+        <header class="ps__head">
+          <span class="ps__num">01</span>
+          <h3 class="ps__title" id="ps-title-p1" data-i18n="svc.p1.title">Rodillos industriales</h3>
+        </header>
+        <div class="ps__grid">
+          <figure class="ps__fig">
+            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p1-fig-t"><title id="sheet-p1-fig-t" data-i18n="sheet.p1.fig"></title><rect class="td-metal" x="40" y="158" width="440" height="24" rx="3"/><rect class="td-pu" x="130" y="64" width="300" height="30"/><rect class="td-pu" x="130" y="246" width="300" height="30"/><rect class="td-hatch" x="130" y="94" width="300" height="20"/><rect class="td-hatch" x="130" y="226" width="300" height="20"/><rect class="td-metal" x="130" y="114" width="26" height="112"/><path class="td-line" d="M130,114 L156,226 M156,114 L130,226"/><rect class="td-metal" x="404" y="114" width="26" height="112"/><path class="td-line" d="M404,114 L430,226 M430,114 L404,226"/><path class="td-bond" d="M130,94 L430,94 M130,246 L430,246"/><path class="td-axis" d="M24,170 L496,170"/><path class="td-lead" d="M300,72 L300,35"/><circle class="td-dot" cx="300" cy="72" r="3"/><text class="td-lbl" x="300" y="40" text-anchor="middle" data-i18n="sheet.d.pu">Capa de poliuretano</text><path class="td-lead" d="M190,94 L150,35"/><circle class="td-dot" cx="190" cy="94" r="3"/><text class="td-lbl" x="144" y="40" text-anchor="end" data-i18n="sheet.d.bond">Zona de adhesión</text><path class="td-lead" d="M400,236 L430,319"/><circle class="td-dot" cx="400" cy="236" r="3"/><text class="td-lbl" x="436" y="324" text-anchor="start" data-i18n="sheet.d.core">Núcleo metálico</text><path class="td-lead" d="M143,150 L100,123"/><circle class="td-dot" cx="143" cy="150" r="3"/><text class="td-lbl" x="94" y="128" text-anchor="end" data-i18n="sheet.d.bearing">Rodamiento</text><path class="td-lead" d="M66,182 L90,223"/><circle class="td-dot" cx="66" cy="182" r="3"/><text class="td-lbl" x="96" y="228" text-anchor="start" data-i18n="sheet.d.shaft">Eje</text><path class="td-dim" d="M505,64 L505,276" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="520" y="170.0" text-anchor="middle" transform="rotate(-90 520 170.0)" data-i18n="sheet.d.od">Ø exterior</text><path class="td-dim" d="M130,298 L430,298" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="280.0" y="318" text-anchor="middle" data-i18n="sheet.d.length">Largo</text></svg>
+            <figcaption data-i18n="sheet.p1.fig">Corte longitudinal de un rodillo revestido.</figcaption>
+          </figure>
+          <div class="ps__body">
+            <p class="ps__lead" data-i18n="svc.p1.more1">Trabajamos rodillos de cintas transportadoras, líneas de producción, imprentas y equipos agrícolas. El recubrimiento puede cubrir todo el cuerpo o solo la zona que trabaja.</p>
+            <p class="ps__text" data-i18n="svc.p1.more2">Inspeccionamos y medimos el rodillo, preparamos la superficie para lograr adherencia, aplicamos el poliuretano, lo dejamos curar y lo terminamos a medida con control dimensional.</p>
+            <h4 class="ps__h" data-i18n="sheet.spec">Ficha técnica</h4>
+            <dl class="ps__spec"><div><dt data-i18n="sheet.l.base">Base</dt><dd data-i18n="sheet.p1.base">Tubo o cilindro de acero con eje y rodamientos.</dd></div><div><dt data-i18n="sheet.l.layer">Recubrimiento</dt><dd data-i18n="sheet.p1.layer">Camisa de poliuretano adherida al núcleo, en todo el cuerpo o solo en la zona que trabaja.</dd></div><div><dt data-i18n="sheet.l.hard">Dureza de referencia</dt><dd data-i18n="sheet.p1.hard">60 a 95 Shore A. Más blanda para agarre y presión; más dura para transporte y abrasión.</dd></div><div><dt data-i18n="sheet.l.zone">Zona de trabajo</dt><dd data-i18n="sheet.p1.zone">Superficie de contacto con la cinta, el papel, el producto o la chapa.</dd></div><div><dt data-i18n="sheet.l.eval">Qué evaluamos</dt><dd data-i18n="sheet.p1.eval">Carga, velocidad, temperatura y picos por fricción, contacto con agua, aceites o químicos, y estado del núcleo.</dd></div></dl>
+            <p class="ps__note" data-i18n="sheet.note">Valores de referencia de la industria. La formulación, la dureza y el espesor se definen en la evaluación de cada pieza.</p>
+          </div>
+        </div>
+        <div class="ps__cols">
+          <section><h4 class="ps__h" data-i18n="sheet.process">Cómo lo hacemos</h4><ol class="ps__steps"><li data-i18n="sheet.s1">Inspección y medición de la pieza</li><li data-i18n="sheet.s2">Preparación de la superficie para la adherencia</li><li data-i18n="sheet.s3">Aplicación o moldeo del poliuretano</li><li data-i18n="sheet.s4">Curado controlado</li><li data-i18n="sheet.s5">Terminación y control dimensional</li></ol></section>
+          <section><h4 class="ps__h" data-i18n="sheet.quote">Para cotizar, envianos</h4><ul class="ps__quote"><li data-i18n="sheet.p1.q1">Diámetro exterior, largo de la camisa y medidas del eje.</li><li data-i18n="sheet.p1.q2">Función del rodillo: transporte, arrastre, presión o guía.</li><li data-i18n="sheet.p1.q3">Fotos de varios ángulos y el desgaste que querés resolver.</li></ul></section>
+        </div>
+        <div class="ps__foot"><a class="btn btn--primary" href="#contacto" data-sheet-cta="rodillo" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
+      </article>
+      <article class="ps" data-sheet="p2" aria-labelledby="ps-title-p2" hidden>
+        <header class="ps__head">
+          <span class="ps__num">02</span>
+          <h3 class="ps__title" id="ps-title-p2" data-i18n="svc.p2.title">Ruedas de carga</h3>
+        </header>
+        <div class="ps__grid">
+          <figure class="ps__fig">
+            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p2-fig-t"><title id="sheet-p2-fig-t" data-i18n="sheet.p2.fig"></title><circle class="td-pu" cx="170" cy="170" r="130"/><circle class="td-metal" cx="170" cy="170" r="100"/><circle class="td-bondc" cx="170" cy="170" r="100"/><circle class="td-hole" cx="227.2" cy="203.0" r="17"/><circle class="td-hole" cx="170.0" cy="236.0" r="17"/><circle class="td-hole" cx="112.8" cy="203.0" r="17"/><circle class="td-hole" cx="112.8" cy="137.0" r="17"/><circle class="td-hole" cx="170.0" cy="104.0" r="17"/><circle class="td-hole" cx="227.2" cy="137.0" r="17"/><circle class="td-metal2" cx="170" cy="170" r="36"/><circle class="td-ring" cx="170" cy="170" r="26"/><circle class="td-hole" cx="170" cy="170" r="16"/><path class="td-axis" d="M20,170 L320,170 M170,20 L170,320"/><rect class="td-pu" x="400" y="40" width="70" height="30"/><rect class="td-pu" x="400" y="270" width="70" height="30"/><rect class="td-hatch" x="406" y="70" width="58" height="200"/><rect class="td-hatch" x="392" y="134" width="86" height="72"/><rect class="td-metal" x="404" y="144" width="62" height="52"/><path class="td-line" d="M404,144 L466,196 M466,144 L404,196"/><path class="td-bond" d="M400,70 L470,70 M400,270 L470,270"/><path class="td-axis" d="M380,170 L490,170"/><path class="td-lead" d="M262,80 L330,29"/><circle class="td-dot" cx="262" cy="80" r="3"/><text class="td-lbl" x="336" y="34" text-anchor="start" data-i18n="sheet.d.tread">Banda de poliuretano</text><path class="td-lead" d="M230,240 L330,313"/><circle class="td-dot" cx="230" cy="240" r="3"/><text class="td-lbl" x="336" y="318" text-anchor="start" data-i18n="sheet.d.core">Núcleo metálico</text><path class="td-lead" d="M150,196 L36,313"/><circle class="td-dot" cx="150" cy="196" r="3"/><text class="td-lbl" x="42" y="318" text-anchor="start" data-i18n="sheet.d.hub">Cubo</text><path class="td-lead" d="M160,148 L36,25"/><circle class="td-dot" cx="160" cy="148" r="3"/><text class="td-lbl" x="42" y="30" text-anchor="start" data-i18n="sheet.d.bearing">Rodamiento</text><path class="td-dim" d="M496,40 L496,300" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="511" y="170.0" text-anchor="middle" transform="rotate(-90 511 170.0)" data-i18n="sheet.d.od">Ø exterior</text><path class="td-dim" d="M400,326 L470,326" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="435.0" y="346" text-anchor="middle" data-i18n="sheet.d.width">Ancho</text></svg>
+            <figcaption data-i18n="sheet.p2.fig">Vista frontal y corte de una rueda de carga.</figcaption>
+          </figure>
+          <div class="ps__body">
+            <p class="ps__lead" data-i18n="svc.p2.more1">Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes, incluidas las ruedas y rodillos de montacargas. La banda de poliuretano es la superficie que toca el piso.</p>
+            <p class="ps__text" data-i18n="svc.p2.more2">Retiramos la superficie gastada, preparamos el núcleo, colocamos el poliuretano alrededor, lo dejamos curar y ajustamos la rueda para que vuelva a la operación diaria.</p>
+            <h4 class="ps__h" data-i18n="sheet.spec">Ficha técnica</h4>
+            <dl class="ps__spec"><div><dt data-i18n="sheet.l.base">Base</dt><dd data-i18n="sheet.p2.base">Núcleo de acero o fundición con cubo y rodamiento.</dd></div><div><dt data-i18n="sheet.l.layer">Recubrimiento</dt><dd data-i18n="sheet.p2.layer">Banda de rodadura de poliuretano moldeada sobre el núcleo y terminada a medida.</dd></div><div><dt data-i18n="sheet.l.hard">Dureza de referencia</dt><dd data-i18n="sheet.p2.hard">85 a 95 Shore A; las ruedas de montacargas suelen trabajar en el rango alto.</dd></div><div><dt data-i18n="sheet.l.zone">Zona de trabajo</dt><dd data-i18n="sheet.p2.zone">Banda que toca el piso: soporta la carga, los giros y los arranques.</dd></div><div><dt data-i18n="sheet.l.eval">Qué evaluamos</dt><dd data-i18n="sheet.p2.eval">Carga por rueda, tipo de piso, velocidad, frecuencia de giros y arranques, y calor generado en marcha.</dd></div></dl>
+            <p class="ps__note" data-i18n="sheet.note">Valores de referencia de la industria. La formulación, la dureza y el espesor se definen en la evaluación de cada pieza.</p>
+          </div>
+        </div>
+        <div class="ps__cols">
+          <section><h4 class="ps__h" data-i18n="sheet.process">Cómo lo hacemos</h4><ol class="ps__steps"><li data-i18n="sheet.s1">Inspección y medición de la pieza</li><li data-i18n="sheet.s2">Preparación de la superficie para la adherencia</li><li data-i18n="sheet.s3">Aplicación o moldeo del poliuretano</li><li data-i18n="sheet.s4">Curado controlado</li><li data-i18n="sheet.s5">Terminación y control dimensional</li></ol></section>
+          <section><h4 class="ps__h" data-i18n="sheet.quote">Para cotizar, envianos</h4><ul class="ps__quote"><li data-i18n="sheet.p2.q1">Diámetro exterior, ancho de la banda y diámetro del núcleo.</li><li data-i18n="sheet.p2.q2">Equipo en el que trabaja y carga aproximada.</li><li data-i18n="sheet.p2.q3">Fotos de la rueda y del desgaste de la banda.</li></ul></section>
+        </div>
+        <div class="ps__foot"><a class="btn btn--primary" href="#contacto" data-sheet-cta="rueda" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
+      </article>
+      <article class="ps" data-sheet="p3" aria-labelledby="ps-title-p3" hidden>
+        <header class="ps__head">
+          <span class="ps__num">03</span>
+          <h3 class="ps__title" id="ps-title-p3" data-i18n="svc.p3.title">Poleas y tambores</h3>
+        </header>
+        <div class="ps__grid">
+          <figure class="ps__fig">
+            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p3-fig-t"><title id="sheet-p3-fig-t" data-i18n="sheet.p3.fig"></title><rect class="td-metal" x="30" y="158" width="500" height="24" rx="3"/><path class="td-axis" d="M16,170 L544,170"/><path class="td-pu" d="M120,96 L120,66 L136.5,66 L136.5,76 L146.7,76 L146.7,66 L163.2,66 L163.2,76 L173.3,76 L173.3,66 L189.9,66 L189.9,76 L200.0,76 L200.0,66 L216.5,66 L216.5,76 L226.7,76 L226.7,66 L243.2,66 L243.2,76 L253.3,76 L253.3,66 L269.9,66 L269.9,76 L280.0,76 L280.0,66 L296.5,66 L296.5,76 L306.7,76 L306.7,66 L323.2,66 L323.2,76 L333.3,76 L333.3,66 L349.9,66 L349.9,76 L360.0,76 L360.0,66 L376.5,66 L376.5,76 L386.7,76 L386.7,66 L403.2,66 L403.2,76 L413.3,76 L413.3,66 L440,66 L440,96 Z"/><path class="td-pu" d="M120,244 L120,274 L136.5,274 L136.5,264 L146.7,264 L146.7,274 L163.2,274 L163.2,264 L173.3,264 L173.3,274 L189.9,274 L189.9,264 L200.0,264 L200.0,274 L216.5,274 L216.5,264 L226.7,264 L226.7,274 L243.2,274 L243.2,264 L253.3,264 L253.3,274 L269.9,274 L269.9,264 L280.0,264 L280.0,274 L296.5,274 L296.5,264 L306.7,264 L306.7,274 L323.2,274 L323.2,264 L333.3,264 L333.3,274 L349.9,274 L349.9,264 L360.0,264 L360.0,274 L376.5,274 L376.5,264 L386.7,264 L386.7,274 L403.2,274 L403.2,264 L413.3,264 L413.3,274 L440,274 L440,244 Z"/><rect class="td-hatch" x="120" y="96" width="320" height="16"/><rect class="td-hatch" x="120" y="228" width="320" height="16"/><path class="td-hatchp" d="M120,112 L160,158 L160,182 L120,228 Z"/><path class="td-hatchp" d="M440,112 L400,158 L400,182 L440,228 Z"/><path class="td-bond" d="M120,96 L440,96 M120,244 L440,244"/><path class="td-belt" d="M40,58 L520,58"/><path class="td-lead" d="M90,58 L110,35"/><circle class="td-dot" cx="90" cy="58" r="3"/><text class="td-lbl" x="116" y="40" text-anchor="start" data-i18n="sheet.d.belt">Cinta</text><path class="td-lead" d="M262,72 L280,25"/><circle class="td-dot" cx="262" cy="72" r="3"/><text class="td-lbl" x="280" y="30" text-anchor="middle" data-i18n="sheet.d.grooves">Ranuras de drenaje</text><path class="td-lead" d="M300,236 L330,321"/><circle class="td-dot" cx="300" cy="236" r="3"/><text class="td-lbl" x="336" y="326" text-anchor="start" data-i18n="sheet.d.drum">Tambor metálico</text><path class="td-lead" d="M500,176 L520,209"/><circle class="td-dot" cx="500" cy="176" r="3"/><text class="td-lbl" x="514" y="214" text-anchor="end" data-i18n="sheet.d.shaft">Eje</text><path class="td-lead" d="M150,270 L40,313"/><circle class="td-dot" cx="150" cy="270" r="3"/><text class="td-lbl" x="46" y="318" text-anchor="start" data-i18n="sheet.d.pu">Capa de poliuretano</text></svg>
+            <figcaption data-i18n="sheet.p3.fig">Corte de un tambor con revestimiento ranurado.</figcaption>
+          </figure>
+          <div class="ps__body">
+            <p class="ps__lead" data-i18n="svc.p3.more1">Revestimos poleas motrices, de cola y de retorno, y tambores de cintas transportadoras en logística, minería y agroindustria.</p>
+            <p class="ps__text" data-i18n="svc.p3.more2">La dureza y el espesor se eligen según la carga, la velocidad y el material que mueve la línea.</p>
+            <h4 class="ps__h" data-i18n="sheet.spec">Ficha técnica</h4>
+            <dl class="ps__spec"><div><dt data-i18n="sheet.l.base">Base</dt><dd data-i18n="sheet.p3.base">Tambor de acero de polea motriz, de cola o de retorno.</dd></div><div><dt data-i18n="sheet.l.layer">Recubrimiento</dt><dd data-i18n="sheet.p3.layer">Revestimiento de poliuretano liso o ranurado sobre la cara del tambor.</dd></div><div><dt data-i18n="sheet.l.hard">Dureza de referencia</dt><dd data-i18n="sheet.p3.hard">60 a 80 Shore A, según la tensión de la cinta y el material transportado.</dd></div><div><dt data-i18n="sheet.l.zone">Zona de trabajo</dt><dd data-i18n="sheet.p3.zone">Cara del tambor en contacto con la cinta: transmite el movimiento y evita el patinamiento.</dd></div><div><dt data-i18n="sheet.l.eval">Qué evaluamos</dt><dd data-i18n="sheet.p3.eval">Diámetro y ancho de cara, tensión y velocidad de la cinta, humedad y material que mueve la línea.</dd></div></dl>
+            <p class="ps__note" data-i18n="sheet.note">Valores de referencia de la industria. La formulación, la dureza y el espesor se definen en la evaluación de cada pieza.</p>
+          </div>
+        </div>
+        <div class="ps__cols">
+          <section><h4 class="ps__h" data-i18n="sheet.process">Cómo lo hacemos</h4><ol class="ps__steps"><li data-i18n="sheet.s1">Inspección y medición de la pieza</li><li data-i18n="sheet.s2">Preparación de la superficie para la adherencia</li><li data-i18n="sheet.s3">Aplicación o moldeo del poliuretano</li><li data-i18n="sheet.s4">Curado controlado</li><li data-i18n="sheet.s5">Terminación y control dimensional</li></ol></section>
+          <section><h4 class="ps__h" data-i18n="sheet.quote">Para cotizar, envianos</h4><ul class="ps__quote"><li data-i18n="sheet.p3.q1">Diámetro, ancho de cara y medidas del eje.</li><li data-i18n="sheet.p3.q2">Posición en la cinta (motriz, cola o retorno) y ancho de la cinta.</li><li data-i18n="sheet.p3.q3">Si hay agua, barro o material pegajoso en la línea.</li></ul></section>
+        </div>
+        <div class="ps__foot"><a class="btn btn--primary" href="#contacto" data-sheet-cta="polea" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
+      </article>
+      <article class="ps" data-sheet="p4" aria-labelledby="ps-title-p4" hidden>
+        <header class="ps__head">
+          <span class="ps__num">04</span>
+          <h3 class="ps__title" id="ps-title-p4" data-i18n="svc.p4.title">Tolvas y canaletas</h3>
+        </header>
+        <div class="ps__grid">
+          <figure class="ps__fig">
+            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p4-fig-t"><title id="sheet-p4-fig-t" data-i18n="sheet.p4.fig"></title><path class="td-steel" d="M40,62 L80,62 M480,62 L520,62"/><path class="td-steelw" d="M70,70 L490,70 L350,276 L210,276 Z"/><path class="td-pu" d="M86,78 L474,78 L344,266 L216,266 Z M118,94 L442,94 L332,252 L228,252 Z" fill-rule="evenodd"/><path class="td-pu td-pu--thick" d="M380,94 L442,94 L332,252 L312,252 Z"/><circle class="td-rock" cx="250" cy="18" r="7"/><circle class="td-rock" cx="270" cy="36" r="5"/><circle class="td-rock" cx="240" cy="48" r="6"/><circle class="td-rock" cx="262" cy="60" r="8"/><circle class="td-rock" cx="300" cy="112" r="7"/><circle class="td-rock" cx="330" cy="140" r="6"/><path class="td-flow" d="M256,20 C 300,70 350,110 400,150" marker-end="url(#td-arrow-o)"/><path class="td-lead" d="M248,40 L160,25"/><circle class="td-dot" cx="248" cy="40" r="3"/><text class="td-lbl" x="154" y="30" text-anchor="end" data-i18n="sheet.d.flow">Material</text><path class="td-lead" d="M404,150 L430,217"/><circle class="td-dot" cx="404" cy="150" r="3"/><text class="td-lbl" x="436" y="222" text-anchor="start" data-i18n="sheet.d.impact">Zona de impacto</text><path class="td-lead" d="M150,140 L20,227"/><circle class="td-dot" cx="150" cy="140" r="3"/><text class="td-lbl" x="26" y="232" text-anchor="start" data-i18n="sheet.d.liner">Revestimiento de PU</text><path class="td-lead" d="M196,250 L30,305"/><circle class="td-dot" cx="196" cy="250" r="3"/><text class="td-lbl" x="36" y="310" text-anchor="start" data-i18n="sheet.d.wall">Chapa de acero</text><path class="td-dim" d="M98,86 L126,104" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="18" y="122" data-i18n="sheet.d.thick">Espesor</text></svg>
+            <figcaption data-i18n="sheet.p4.fig">Corte de una tolva con revestimiento interior.</figcaption>
+          </figure>
+          <div class="ps__body">
+            <p class="ps__lead" data-i18n="svc.p4.more1">Revestimos tolvas, canaletas, alimentadores y componentes de cribas en minería, canteras, áridos y plantas de procesamiento.</p>
+            <p class="ps__text" data-i18n="svc.p4.more2">El espesor y la formulación se definen según el tamaño del material, el impacto y la abrasión que recibe cada zona.</p>
+            <h4 class="ps__h" data-i18n="sheet.spec">Ficha técnica</h4>
+            <dl class="ps__spec"><div><dt data-i18n="sheet.l.base">Base</dt><dd data-i18n="sheet.p4.base">Chapa de acero de la tolva, canaleta o alimentador.</dd></div><div><dt data-i18n="sheet.l.layer">Recubrimiento</dt><dd data-i18n="sheet.p4.layer">Revestimiento interior de poliuretano, con más espesor en las zonas de impacto.</dd></div><div><dt data-i18n="sheet.l.hard">Dureza de referencia</dt><dd data-i18n="sheet.p4.hard">70 a 90 Shore A: más blanda para absorber impacto, más dura para el deslizamiento abrasivo.</dd></div><div><dt data-i18n="sheet.l.zone">Zona de trabajo</dt><dd data-i18n="sheet.p4.zone">Paredes por donde cae y se desliza el material, y bordes de descarga.</dd></div><div><dt data-i18n="sheet.l.eval">Qué evaluamos</dt><dd data-i18n="sheet.p4.eval">Tamaño y peso del material, altura de caída, ángulo de las paredes, abrasión y humedad.</dd></div></dl>
+            <p class="ps__note" data-i18n="sheet.note">Valores de referencia de la industria. La formulación, la dureza y el espesor se definen en la evaluación de cada pieza.</p>
+          </div>
+        </div>
+        <div class="ps__cols">
+          <section><h4 class="ps__h" data-i18n="sheet.process">Cómo lo hacemos</h4><ol class="ps__steps"><li data-i18n="sheet.s1">Inspección y medición de la pieza</li><li data-i18n="sheet.s2">Preparación de la superficie para la adherencia</li><li data-i18n="sheet.s3">Aplicación o moldeo del poliuretano</li><li data-i18n="sheet.s4">Curado controlado</li><li data-i18n="sheet.s5">Terminación y control dimensional</li></ol></section>
+          <section><h4 class="ps__h" data-i18n="sheet.quote">Para cotizar, envianos</h4><ul class="ps__quote"><li data-i18n="sheet.p4.q1">Medidas de la tolva o canaleta y de cada pared a revestir.</li><li data-i18n="sheet.p4.q2">Qué material pasa y de qué tamaño.</li><li data-i18n="sheet.p4.q3">Fotos de las zonas más gastadas.</li></ul></section>
+        </div>
+        <div class="ps__foot"><a class="btn btn--primary" href="#contacto" data-sheet-cta="tolva" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
+      </article>
+      <article class="ps" data-sheet="p5" aria-labelledby="ps-title-p5" hidden>
+        <header class="ps__head">
+          <span class="ps__num">05</span>
+          <h3 class="ps__title" id="ps-title-p5" data-i18n="svc.p5.title">Raspadores, topes y amortiguadores</h3>
+        </header>
+        <div class="ps__grid">
+          <figure class="ps__fig">
+            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p5-fig-t"><title id="sheet-p5-fig-t" data-i18n="sheet.p5.fig"></title><rect class="td-hatch" x="70" y="232" width="420" height="26"/><rect class="td-hole2" x="104" y="232" width="22" height="26"/><rect class="td-hole2" x="434" y="232" width="22" height="26"/><path class="td-metal" d="M100,262 L130,262 L124,232 L106,232 Z" transform="translate(0,-30)" opacity="0"/><path class="td-pu" d="M170,232 L170,128 L200,98 L360,98 L390,128 L390,232 Z"/><path class="td-deform" d="M160,232 L160,150 L196,124 L364,124 L400,150 L400,232"/><path class="td-bond" d="M170,232 L390,232"/><path class="td-load" d="M280,20 L280,84" marker-end="url(#td-arrow-o)"/><path class="td-bolt" d="M98,222 L132,222 L126,232 L104,232 Z M108,232 L122,232 L122,272 L108,272 Z"/><path class="td-bolt" d="M428,222 L462,222 L456,232 L434,232 Z M438,232 L452,232 L452,272 L438,272 Z"/><path class="td-lead" d="M280,40 L300,31"/><circle class="td-dot" cx="280" cy="40" r="3"/><text class="td-lbl" x="306" y="36" text-anchor="start" data-i18n="sheet.d.load">Carga o golpe</text><path class="td-lead" d="M370,150 L410,91"/><circle class="td-dot" cx="370" cy="150" r="3"/><text class="td-lbl" x="416" y="96" text-anchor="start" data-i18n="sheet.d.block">Bloque de PU</text><path class="td-lead" d="M300,258 L320,301"/><circle class="td-dot" cx="300" cy="258" r="3"/><text class="td-lbl" x="326" y="306" text-anchor="start" data-i18n="sheet.d.base">Base metálica</text><path class="td-lead" d="M115,262 L40,301"/><circle class="td-dot" cx="115" cy="262" r="3"/><text class="td-lbl" x="46" y="306" text-anchor="start" data-i18n="sheet.d.bolt">Fijación</text><path class="td-dim" d="M150,98 L150,232" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="143" y="165.0" text-anchor="middle" transform="rotate(-90 143 165.0)" data-i18n="sheet.d.thick">Espesor</text></svg>
+            <figcaption data-i18n="sheet.p5.fig">Corte de un tope de poliuretano sobre base metálica.</figcaption>
+          </figure>
+          <div class="ps__body">
+            <p class="ps__lead" data-i18n="svc.p5.more1">Fabricamos raspadores de cinta, topes de fin de carrera y amortiguadores de golpe a partir de barras de poliuretano o moldeados sobre una base de metal.</p>
+            <p class="ps__text" data-i18n="svc.p5.more2">Partimos del plano, de una muestra o de la pieza gastada; elegimos el poliuretano, cortamos o trabajamos la barra y terminamos la pieza a medida.</p>
+            <h4 class="ps__h" data-i18n="sheet.spec">Ficha técnica</h4>
+            <dl class="ps__spec"><div><dt data-i18n="sheet.l.base">Base</dt><dd data-i18n="sheet.p5.base">Base o placa metálica con perforaciones de fijación, o pieza maciza desde barra.</dd></div><div><dt data-i18n="sheet.l.layer">Recubrimiento</dt><dd data-i18n="sheet.p5.layer">Bloque o lámina de poliuretano moldeado sobre la base o trabajado desde barra.</dd></div><div><dt data-i18n="sheet.l.hard">Dureza de referencia</dt><dd data-i18n="sheet.p5.hard">Raspadores 70 a 90 Shore A; topes y amortiguadores 80 a 95 Shore A.</dd></div><div><dt data-i18n="sheet.l.zone">Zona de trabajo</dt><dd data-i18n="sheet.p5.zone">Cara que limpia, guía o recibe el golpe; la forma define cuánto se deforma.</dd></div><div><dt data-i18n="sheet.l.eval">Qué evaluamos</dt><dd data-i18n="sheet.p5.eval">Energía del golpe o presión de limpieza, frecuencia, recorrido disponible y medidas de montaje.</dd></div></dl>
+            <p class="ps__note" data-i18n="sheet.note">Valores de referencia de la industria. La formulación, la dureza y el espesor se definen en la evaluación de cada pieza.</p>
+          </div>
+        </div>
+        <div class="ps__cols">
+          <section><h4 class="ps__h" data-i18n="sheet.process">Cómo lo hacemos</h4><ol class="ps__steps"><li data-i18n="sheet.s1">Inspección y medición de la pieza</li><li data-i18n="sheet.s2">Preparación de la superficie para la adherencia</li><li data-i18n="sheet.s3">Aplicación o moldeo del poliuretano</li><li data-i18n="sheet.s4">Curado controlado</li><li data-i18n="sheet.s5">Terminación y control dimensional</li></ol></section>
+          <section><h4 class="ps__h" data-i18n="sheet.quote">Para cotizar, envianos</h4><ul class="ps__quote"><li data-i18n="sheet.p5.q1">Plano, muestra o la pieza gastada.</li><li data-i18n="sheet.p5.q2">Medidas de montaje y posición de las perforaciones.</li><li data-i18n="sheet.p5.q3">Qué golpe recibe o qué limpia, y cada cuánto.</li></ul></section>
+        </div>
+        <div class="ps__foot"><a class="btn btn--primary" href="#contacto" data-sheet-cta="tope" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
+      </article>
+      <article class="ps" data-sheet="p6" aria-labelledby="ps-title-p6" hidden>
+        <header class="ps__head">
+          <span class="ps__num">06</span>
+          <h3 class="ps__title" id="ps-title-p6" data-i18n="svc.p6.title">Placas de desgaste y piezas especiales</h3>
+        </header>
+        <div class="ps__grid">
+          <figure class="ps__fig">
+            <svg class="td" viewBox="0 0 560 352" role="img" aria-labelledby="sheet-p6-fig-t"><title id="sheet-p6-fig-t" data-i18n="sheet.p6.fig"></title><rect class="td-hatch" x="50" y="190" width="460" height="34"/><rect class="td-pu" x="50" y="124" width="460" height="66"/><path class="td-bond" d="M50,190 L510,190"/><path class="td-hole" d="M118,124 L162,124 L149,150 L149,224 L131,224 L131,150 Z"/><path class="td-bolt" d="M122,132 L158,132 L147,152 L147,246 L133,246 L133,152 Z"/><path class="td-line" d="M135,132 L145,132"/><path class="td-hole" d="M398,124 L442,124 L429,150 L429,224 L411,224 L411,150 Z"/><path class="td-bolt" d="M402,132 L438,132 L427,152 L427,246 L413,246 L413,152 Z"/><path class="td-line" d="M415,132 L425,132"/><path class="td-flow" d="M90,92 L470,92" marker-end="url(#td-arrow-o)"/><circle class="td-rock" cx="110" cy="106" r="6"/><circle class="td-rock" cx="190" cy="110" r="5"/><circle class="td-rock" cx="260" cy="104" r="7"/><circle class="td-rock" cx="340" cy="109" r="5"/><circle class="td-rock" cx="400" cy="106" r="6"/><path class="td-lead" d="M280,124 L280,55"/><circle class="td-dot" cx="280" cy="124" r="3"/><text class="td-lbl" x="280" y="60" text-anchor="middle" data-i18n="sheet.d.wear">Superficie de desgaste</text><path class="td-lead" d="M140,246 L40,285"/><circle class="td-dot" cx="140" cy="246" r="3"/><text class="td-lbl" x="46" y="290" text-anchor="start" data-i18n="sheet.d.screw">Tornillo avellanado</text><path class="td-lead" d="M330,214 L300,287"/><circle class="td-dot" cx="330" cy="214" r="3"/><text class="td-lbl" x="306" y="292" text-anchor="start" data-i18n="sheet.d.base">Base metálica</text><path class="td-dim" d="M530,124 L530,190" marker-start="url(#td-arrow)" marker-end="url(#td-arrow)"/><text class="td-dimt" x="523" y="157.0" text-anchor="middle" transform="rotate(-90 523 157.0)" data-i18n="sheet.d.thick">Espesor</text></svg>
+            <figcaption data-i18n="sheet.p6.fig">Corte de una placa de desgaste atornillada.</figcaption>
+          </figure>
+          <div class="ps__body">
+            <p class="ps__lead" data-i18n="svc.p6.more1">Las placas de desgaste protegen superficies de metal en maquinaria de obra, talleres y plantas de fabricación. Las piezas especiales se hacen a medida, una por una.</p>
+            <p class="ps__text" data-i18n="svc.p6.more2">Antes de cotizar revisamos la temperatura, la humedad, los aceites o químicos presentes y el estado de la base: no hay una única formulación para todos los trabajos.</p>
+            <h4 class="ps__h" data-i18n="sheet.spec">Ficha técnica</h4>
+            <dl class="ps__spec"><div><dt data-i18n="sheet.l.base">Base</dt><dd data-i18n="sheet.p6.base">Placa de acero o estructura de la máquina; en guías y bujes, pieza maciza desde barra.</dd></div><div><dt data-i18n="sheet.l.layer">Recubrimiento</dt><dd data-i18n="sheet.p6.layer">Placa de poliuretano adherida o atornillada con tornillos avellanados.</dd></div><div><dt data-i18n="sheet.l.hard">Dureza de referencia</dt><dd data-i18n="sheet.p6.hard">85 a 95 Shore A; guías y bujes pueden requerir durezas Shore D.</dd></div><div><dt data-i18n="sheet.l.zone">Zona de trabajo</dt><dd data-i18n="sheet.p6.zone">Superficie expuesta a roce, deslizamiento o golpes repetidos.</dd></div><div><dt data-i18n="sheet.l.eval">Qué evaluamos</dt><dd data-i18n="sheet.p6.eval">Tipo de desgaste, carga, temperatura, forma de fijación y tolerancias de la pieza.</dd></div></dl>
+            <p class="ps__note" data-i18n="sheet.note">Valores de referencia de la industria. La formulación, la dureza y el espesor se definen en la evaluación de cada pieza.</p>
+          </div>
+        </div>
+        <div class="ps__cols">
+          <section><h4 class="ps__h" data-i18n="sheet.process">Cómo lo hacemos</h4><ol class="ps__steps"><li data-i18n="sheet.s1">Inspección y medición de la pieza</li><li data-i18n="sheet.s2">Preparación de la superficie para la adherencia</li><li data-i18n="sheet.s3">Aplicación o moldeo del poliuretano</li><li data-i18n="sheet.s4">Curado controlado</li><li data-i18n="sheet.s5">Terminación y control dimensional</li></ol></section>
+          <section><h4 class="ps__h" data-i18n="sheet.quote">Para cotizar, envianos</h4><ul class="ps__quote"><li data-i18n="sheet.p6.q1">Plano o medidas de largo, ancho y espesor.</li><li data-i18n="sheet.p6.q2">Cómo se fija la pieza y dónde va montada.</li><li data-i18n="sheet.p6.q3">Fotos del desgaste actual.</li></ul></section>
+        </div>
+        <div class="ps__foot"><a class="btn btn--primary" href="#contacto" data-sheet-cta="tolva" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
+      </article>
+    </div>
+  </dialog>
+
   <footer class="foot" aria-labelledby="foot-title">
    <div class="foot__card">
     <div class="foot__inner">
@@ -1301,6 +1544,100 @@ body::before {
       'foot.privacy': 'Privacidad',
       'foot.cookies': 'Cookies',
       'foot.terms': 'Términos de uso',
+      'sheet.close': 'Cerrar',
+      'sheet.spec': 'Ficha técnica',
+      'sheet.l.base': 'Base',
+      'sheet.l.layer': 'Recubrimiento',
+      'sheet.l.hard': 'Dureza de referencia',
+      'sheet.l.zone': 'Zona de trabajo',
+      'sheet.l.eval': 'Qué evaluamos',
+      'sheet.process': 'Cómo lo hacemos',
+      'sheet.s1': 'Inspección y medición de la pieza',
+      'sheet.s2': 'Preparación de la superficie para la adherencia',
+      'sheet.s3': 'Aplicación o moldeo del poliuretano',
+      'sheet.s4': 'Curado controlado',
+      'sheet.s5': 'Terminación y control dimensional',
+      'sheet.quote': 'Para cotizar, envianos',
+      'sheet.note': 'Valores de referencia de la industria. La formulación, la dureza y el espesor se definen en la evaluación de cada pieza.',
+      'sheet.cta': 'Pedir evaluación de esta pieza',
+      'sheet.d.shaft': 'Eje',
+      'sheet.d.bearing': 'Rodamiento',
+      'sheet.d.core': 'Núcleo metálico',
+      'sheet.d.pu': 'Capa de poliuretano',
+      'sheet.d.bond': 'Zona de adhesión',
+      'sheet.d.tread': 'Banda de poliuretano',
+      'sheet.d.hub': 'Cubo',
+      'sheet.d.drum': 'Tambor metálico',
+      'sheet.d.grooves': 'Ranuras de drenaje',
+      'sheet.d.belt': 'Cinta',
+      'sheet.d.wall': 'Chapa de acero',
+      'sheet.d.liner': 'Revestimiento de PU',
+      'sheet.d.impact': 'Zona de impacto',
+      'sheet.d.flow': 'Material',
+      'sheet.d.block': 'Bloque de PU',
+      'sheet.d.base': 'Base metálica',
+      'sheet.d.bolt': 'Fijación',
+      'sheet.d.load': 'Carga o golpe',
+      'sheet.d.wear': 'Superficie de desgaste',
+      'sheet.d.screw': 'Tornillo avellanado',
+      'sheet.d.thick': 'Espesor',
+      'sheet.d.od': 'Ø exterior',
+      'sheet.d.width': 'Ancho',
+      'sheet.d.length': 'Largo',
+      'sheet.p1.base': 'Tubo o cilindro de acero con eje y rodamientos.',
+      'sheet.p1.layer': 'Camisa de poliuretano adherida al núcleo, en todo el cuerpo o solo en la zona que trabaja.',
+      'sheet.p1.hard': '60 a 95 Shore A. Más blanda para agarre y presión; más dura para transporte y abrasión.',
+      'sheet.p1.zone': 'Superficie de contacto con la cinta, el papel, el producto o la chapa.',
+      'sheet.p1.eval': 'Carga, velocidad, temperatura y picos por fricción, contacto con agua, aceites o químicos, y estado del núcleo.',
+      'sheet.p1.q1': 'Diámetro exterior, largo de la camisa y medidas del eje.',
+      'sheet.p1.q2': 'Función del rodillo: transporte, arrastre, presión o guía.',
+      'sheet.p1.q3': 'Fotos de varios ángulos y el desgaste que querés resolver.',
+      'sheet.p1.fig': 'Corte longitudinal de un rodillo revestido.',
+      'sheet.p2.base': 'Núcleo de acero o fundición con cubo y rodamiento.',
+      'sheet.p2.layer': 'Banda de rodadura de poliuretano moldeada sobre el núcleo y terminada a medida.',
+      'sheet.p2.hard': '85 a 95 Shore A; las ruedas de montacargas suelen trabajar en el rango alto.',
+      'sheet.p2.zone': 'Banda que toca el piso: soporta la carga, los giros y los arranques.',
+      'sheet.p2.eval': 'Carga por rueda, tipo de piso, velocidad, frecuencia de giros y arranques, y calor generado en marcha.',
+      'sheet.p2.q1': 'Diámetro exterior, ancho de la banda y diámetro del núcleo.',
+      'sheet.p2.q2': 'Equipo en el que trabaja y carga aproximada.',
+      'sheet.p2.q3': 'Fotos de la rueda y del desgaste de la banda.',
+      'sheet.p2.fig': 'Vista frontal y corte de una rueda de carga.',
+      'sheet.p3.base': 'Tambor de acero de polea motriz, de cola o de retorno.',
+      'sheet.p3.layer': 'Revestimiento de poliuretano liso o ranurado sobre la cara del tambor.',
+      'sheet.p3.hard': '60 a 80 Shore A, según la tensión de la cinta y el material transportado.',
+      'sheet.p3.zone': 'Cara del tambor en contacto con la cinta: transmite el movimiento y evita el patinamiento.',
+      'sheet.p3.eval': 'Diámetro y ancho de cara, tensión y velocidad de la cinta, humedad y material que mueve la línea.',
+      'sheet.p3.q1': 'Diámetro, ancho de cara y medidas del eje.',
+      'sheet.p3.q2': 'Posición en la cinta (motriz, cola o retorno) y ancho de la cinta.',
+      'sheet.p3.q3': 'Si hay agua, barro o material pegajoso en la línea.',
+      'sheet.p3.fig': 'Corte de un tambor con revestimiento ranurado.',
+      'sheet.p4.base': 'Chapa de acero de la tolva, canaleta o alimentador.',
+      'sheet.p4.layer': 'Revestimiento interior de poliuretano, con más espesor en las zonas de impacto.',
+      'sheet.p4.hard': '70 a 90 Shore A: más blanda para absorber impacto, más dura para el deslizamiento abrasivo.',
+      'sheet.p4.zone': 'Paredes por donde cae y se desliza el material, y bordes de descarga.',
+      'sheet.p4.eval': 'Tamaño y peso del material, altura de caída, ángulo de las paredes, abrasión y humedad.',
+      'sheet.p4.q1': 'Medidas de la tolva o canaleta y de cada pared a revestir.',
+      'sheet.p4.q2': 'Qué material pasa y de qué tamaño.',
+      'sheet.p4.q3': 'Fotos de las zonas más gastadas.',
+      'sheet.p4.fig': 'Corte de una tolva con revestimiento interior.',
+      'sheet.p5.base': 'Base o placa metálica con perforaciones de fijación, o pieza maciza desde barra.',
+      'sheet.p5.layer': 'Bloque o lámina de poliuretano moldeado sobre la base o trabajado desde barra.',
+      'sheet.p5.hard': 'Raspadores 70 a 90 Shore A; topes y amortiguadores 80 a 95 Shore A.',
+      'sheet.p5.zone': 'Cara que limpia, guía o recibe el golpe; la forma define cuánto se deforma.',
+      'sheet.p5.eval': 'Energía del golpe o presión de limpieza, frecuencia, recorrido disponible y medidas de montaje.',
+      'sheet.p5.q1': 'Plano, muestra o la pieza gastada.',
+      'sheet.p5.q2': 'Medidas de montaje y posición de las perforaciones.',
+      'sheet.p5.q3': 'Qué golpe recibe o qué limpia, y cada cuánto.',
+      'sheet.p5.fig': 'Corte de un tope de poliuretano sobre base metálica.',
+      'sheet.p6.base': 'Placa de acero o estructura de la máquina; en guías y bujes, pieza maciza desde barra.',
+      'sheet.p6.layer': 'Placa de poliuretano adherida o atornillada con tornillos avellanados.',
+      'sheet.p6.hard': '85 a 95 Shore A; guías y bujes pueden requerir durezas Shore D.',
+      'sheet.p6.zone': 'Superficie expuesta a roce, deslizamiento o golpes repetidos.',
+      'sheet.p6.eval': 'Tipo de desgaste, carga, temperatura, forma de fijación y tolerancias de la pieza.',
+      'sheet.p6.q1': 'Plano o medidas de largo, ancho y espesor.',
+      'sheet.p6.q2': 'Cómo se fija la pieza y dónde va montada.',
+      'sheet.p6.q3': 'Fotos del desgaste actual.',
+      'sheet.p6.fig': 'Corte de una placa de desgaste atornillada.',
       'nav.services': 'Servicios',
       'nav.contact': 'Contacto',
       'nav.language': 'Idioma',
@@ -1436,8 +1773,7 @@ body::before {
       'svc.p5.body': 'Elementos de limpieza, guiado o golpe, con la dureza, la forma y la flexibilidad que pide su función.',
       'svc.p6.title': 'Placas de desgaste y piezas especiales',
       'svc.p6.body': 'Placas, guías, bujes y tacos que apoyan, separan o protegen. Los evaluamos a partir de un plano, una muestra o la pieza existente.',
-      'svc.more': 'Leer más',
-      'svc.less': 'Ver menos',
+      'svc.more': 'Ver ficha técnica',
       'svc.p1.more1': 'Trabajamos rodillos de cintas transportadoras, líneas de producción, imprentas y equipos agrícolas. El recubrimiento puede cubrir todo el cuerpo o solo la zona que trabaja.',
       'svc.p1.more2': 'Inspeccionamos y medimos el rodillo, preparamos la superficie para lograr adherencia, aplicamos el poliuretano, lo dejamos curar y lo terminamos a medida con control dimensional.',
       'svc.p2.more1': 'Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes, incluidas las ruedas y rodillos de montacargas. La banda de poliuretano es la superficie que toca el piso.',
@@ -1461,6 +1797,100 @@ body::before {
       'foot.privacy': 'Privacidade',
       'foot.cookies': 'Cookies',
       'foot.terms': 'Termos de uso',
+      'sheet.close': 'Fechar',
+      'sheet.spec': 'Ficha técnica',
+      'sheet.l.base': 'Base',
+      'sheet.l.layer': 'Revestimento',
+      'sheet.l.hard': 'Dureza de referência',
+      'sheet.l.zone': 'Zona de trabalho',
+      'sheet.l.eval': 'O que avaliamos',
+      'sheet.process': 'Como fazemos',
+      'sheet.s1': 'Inspeção e medição da peça',
+      'sheet.s2': 'Preparo da superfície para a aderência',
+      'sheet.s3': 'Aplicação ou moldagem do poliuretano',
+      'sheet.s4': 'Cura controlada',
+      'sheet.s5': 'Acabamento e controle dimensional',
+      'sheet.quote': 'Para orçar, envie',
+      'sheet.note': 'Valores de referência do setor. A formulação, a dureza e a espessura são definidas na avaliação de cada peça.',
+      'sheet.cta': 'Pedir avaliação desta peça',
+      'sheet.d.shaft': 'Eixo',
+      'sheet.d.bearing': 'Rolamento',
+      'sheet.d.core': 'Núcleo metálico',
+      'sheet.d.pu': 'Camada de poliuretano',
+      'sheet.d.bond': 'Zona de aderência',
+      'sheet.d.tread': 'Banda de poliuretano',
+      'sheet.d.hub': 'Cubo',
+      'sheet.d.drum': 'Tambor metálico',
+      'sheet.d.grooves': 'Ranhuras de drenagem',
+      'sheet.d.belt': 'Correia',
+      'sheet.d.wall': 'Chapa de aço',
+      'sheet.d.liner': 'Revestimento de PU',
+      'sheet.d.impact': 'Zona de impacto',
+      'sheet.d.flow': 'Material',
+      'sheet.d.block': 'Bloco de PU',
+      'sheet.d.base': 'Base metálica',
+      'sheet.d.bolt': 'Fixação',
+      'sheet.d.load': 'Carga ou impacto',
+      'sheet.d.wear': 'Superfície de desgaste',
+      'sheet.d.screw': 'Parafuso escareado',
+      'sheet.d.thick': 'Espessura',
+      'sheet.d.od': 'Ø externo',
+      'sheet.d.width': 'Largura',
+      'sheet.d.length': 'Comprimento',
+      'sheet.p1.base': 'Tubo ou cilindro de aço com eixo e rolamentos.',
+      'sheet.p1.layer': 'Camisa de poliuretano aderida ao núcleo, no corpo inteiro ou só na zona que trabalha.',
+      'sheet.p1.hard': '60 a 95 Shore A. Mais macia para aderência e pressão; mais dura para transporte e abrasão.',
+      'sheet.p1.zone': 'Superfície de contato com a correia, o papel, o produto ou a chapa.',
+      'sheet.p1.eval': 'Carga, velocidade, temperatura e picos por atrito, contato com água, óleos ou químicos, e estado do núcleo.',
+      'sheet.p1.q1': 'Diâmetro externo, comprimento da camisa e medidas do eixo.',
+      'sheet.p1.q2': 'Função do rolo: transporte, arraste, pressão ou guia.',
+      'sheet.p1.q3': 'Fotos de vários ângulos e o desgaste que você quer resolver.',
+      'sheet.p1.fig': 'Corte longitudinal de um rolo revestido.',
+      'sheet.p2.base': 'Núcleo de aço ou ferro fundido com cubo e rolamento.',
+      'sheet.p2.layer': 'Banda de rodagem de poliuretano moldada sobre o núcleo e acabada sob medida.',
+      'sheet.p2.hard': '85 a 95 Shore A; as rodas de empilhadeira costumam trabalhar na faixa alta.',
+      'sheet.p2.zone': 'Banda que toca o piso: suporta a carga, os giros e as arrancadas.',
+      'sheet.p2.eval': 'Carga por roda, tipo de piso, velocidade, frequência de giros e arrancadas, e calor gerado em operação.',
+      'sheet.p2.q1': 'Diâmetro externo, largura da banda e diâmetro do núcleo.',
+      'sheet.p2.q2': 'Equipamento em que trabalha e carga aproximada.',
+      'sheet.p2.q3': 'Fotos da roda e do desgaste da banda.',
+      'sheet.p2.fig': 'Vista frontal e corte de uma roda de carga.',
+      'sheet.p3.base': 'Tambor de aço de polia motriz, de cauda ou de retorno.',
+      'sheet.p3.layer': 'Revestimento de poliuretano liso ou ranhurado sobre a face do tambor.',
+      'sheet.p3.hard': '60 a 80 Shore A, conforme a tensão da correia e o material transportado.',
+      'sheet.p3.zone': 'Face do tambor em contato com a correia: transmite o movimento e evita o patinamento.',
+      'sheet.p3.eval': 'Diâmetro e largura de face, tensão e velocidade da correia, umidade e material que a linha movimenta.',
+      'sheet.p3.q1': 'Diâmetro, largura de face e medidas do eixo.',
+      'sheet.p3.q2': 'Posição na correia (motriz, cauda ou retorno) e largura da correia.',
+      'sheet.p3.q3': 'Se há água, barro ou material pegajoso na linha.',
+      'sheet.p3.fig': 'Corte de um tambor com revestimento ranhurado.',
+      'sheet.p4.base': 'Chapa de aço da tremonha, calha ou alimentador.',
+      'sheet.p4.layer': 'Revestimento interno de poliuretano, com mais espessura nas zonas de impacto.',
+      'sheet.p4.hard': '70 a 90 Shore A: mais macia para absorver impacto, mais dura para o deslizamento abrasivo.',
+      'sheet.p4.zone': 'Paredes por onde o material cai e desliza, e bordas de descarga.',
+      'sheet.p4.eval': 'Tamanho e peso do material, altura de queda, ângulo das paredes, abrasão e umidade.',
+      'sheet.p4.q1': 'Medidas da tremonha ou calha e de cada parede a revestir.',
+      'sheet.p4.q2': 'Qual material passa e de que tamanho.',
+      'sheet.p4.q3': 'Fotos das zonas mais gastas.',
+      'sheet.p4.fig': 'Corte de uma tremonha com revestimento interno.',
+      'sheet.p5.base': 'Base ou placa metálica com furos de fixação, ou peça maciça a partir de barra.',
+      'sheet.p5.layer': 'Bloco ou lâmina de poliuretano moldado sobre a base ou trabalhado a partir de barra.',
+      'sheet.p5.hard': 'Raspadores 70 a 90 Shore A; batentes e amortecedores 80 a 95 Shore A.',
+      'sheet.p5.zone': 'Face que limpa, guia ou recebe o impacto; a forma define quanto se deforma.',
+      'sheet.p5.eval': 'Energia do impacto ou pressão de limpeza, frequência, curso disponível e medidas de montagem.',
+      'sheet.p5.q1': 'Desenho, amostra ou a peça gasta.',
+      'sheet.p5.q2': 'Medidas de montagem e posição dos furos.',
+      'sheet.p5.q3': 'Que impacto recebe ou o que limpa, e com que frequência.',
+      'sheet.p5.fig': 'Corte de um batente de poliuretano sobre base metálica.',
+      'sheet.p6.base': 'Placa de aço ou estrutura da máquina; em guias e buchas, peça maciça a partir de barra.',
+      'sheet.p6.layer': 'Placa de poliuretano aderida ou parafusada com parafusos escareados.',
+      'sheet.p6.hard': '85 a 95 Shore A; guias e buchas podem exigir durezas Shore D.',
+      'sheet.p6.zone': 'Superfície exposta a atrito, deslizamento ou impactos repetidos.',
+      'sheet.p6.eval': 'Tipo de desgaste, carga, temperatura, forma de fixação e tolerâncias da peça.',
+      'sheet.p6.q1': 'Desenho ou medidas de comprimento, largura e espessura.',
+      'sheet.p6.q2': 'Como a peça é fixada e onde é montada.',
+      'sheet.p6.q3': 'Fotos do desgaste atual.',
+      'sheet.p6.fig': 'Corte de uma placa de desgaste parafusada.',
       'nav.services': 'Serviços',
       'nav.contact': 'Contato',
       'nav.language': 'Idioma',
@@ -1596,8 +2026,7 @@ body::before {
       'svc.p5.body': 'Elementos de limpeza, guia ou impacto, com a dureza, a forma e a flexibilidade que sua função pede.',
       'svc.p6.title': 'Placas de desgaste e peças especiais',
       'svc.p6.body': 'Placas, guias, buchas e calços que apoiam, separam ou protegem. Avaliamos a partir de um desenho, uma amostra ou a peça existente.',
-      'svc.more': 'Ler mais',
-      'svc.less': 'Ver menos',
+      'svc.more': 'Ver ficha técnica',
       'svc.p1.more1': 'Trabalhamos rolos de esteiras transportadoras, linhas de produção, gráficas e equipamentos agrícolas. O revestimento pode cobrir o corpo inteiro ou só a área que trabalha.',
       'svc.p1.more2': 'Inspecionamos e medimos o rolo, preparamos a superfície para a aderência, aplicamos o poliuretano, deixamos curar e finalizamos na medida com controle dimensional.',
       'svc.p2.more1': 'Fabricamos rodas novas ou revestimos o núcleo das existentes, incluindo rodas e rolos de empilhadeira. A banda de poliuretano é a superfície que toca o piso.',
@@ -1621,6 +2050,100 @@ body::before {
       'foot.privacy': 'Privacy',
       'foot.cookies': 'Cookies',
       'foot.terms': 'Terms of use',
+      'sheet.close': 'Close',
+      'sheet.spec': 'Technical sheet',
+      'sheet.l.base': 'Base',
+      'sheet.l.layer': 'Coating',
+      'sheet.l.hard': 'Reference hardness',
+      'sheet.l.zone': 'Working area',
+      'sheet.l.eval': 'What we assess',
+      'sheet.process': 'How we do it',
+      'sheet.s1': 'Inspecting and measuring the part',
+      'sheet.s2': 'Preparing the surface for bonding',
+      'sheet.s3': 'Casting or applying the polyurethane',
+      'sheet.s4': 'Controlled curing',
+      'sheet.s5': 'Finishing and dimensional check',
+      'sheet.quote': 'To quote, send us',
+      'sheet.note': 'Industry reference values. Formulation, hardness and thickness are set when each part is assessed.',
+      'sheet.cta': 'Request an assessment for this part',
+      'sheet.d.shaft': 'Shaft',
+      'sheet.d.bearing': 'Bearing',
+      'sheet.d.core': 'Metal core',
+      'sheet.d.pu': 'Polyurethane layer',
+      'sheet.d.bond': 'Bond line',
+      'sheet.d.tread': 'Polyurethane tread',
+      'sheet.d.hub': 'Hub',
+      'sheet.d.drum': 'Steel drum',
+      'sheet.d.grooves': 'Drainage grooves',
+      'sheet.d.belt': 'Belt',
+      'sheet.d.wall': 'Steel plate',
+      'sheet.d.liner': 'PU lining',
+      'sheet.d.impact': 'Impact zone',
+      'sheet.d.flow': 'Material',
+      'sheet.d.block': 'PU block',
+      'sheet.d.base': 'Metal base',
+      'sheet.d.bolt': 'Fixing',
+      'sheet.d.load': 'Load or impact',
+      'sheet.d.wear': 'Wear surface',
+      'sheet.d.screw': 'Countersunk screw',
+      'sheet.d.thick': 'Thickness',
+      'sheet.d.od': 'Outer Ø',
+      'sheet.d.width': 'Width',
+      'sheet.d.length': 'Length',
+      'sheet.p1.base': 'Steel tube or cylinder with shaft and bearings.',
+      'sheet.p1.layer': 'Polyurethane sleeve bonded to the core, over the whole body or only the working zone.',
+      'sheet.p1.hard': '60 to 95 Shore A. Softer for grip and pressure; harder for conveying and abrasion.',
+      'sheet.p1.zone': 'Contact surface with the belt, paper, product or sheet.',
+      'sheet.p1.eval': 'Load, speed, temperature and frictional peaks, contact with water, oils or chemicals, and core condition.',
+      'sheet.p1.q1': 'Outer diameter, sleeve length and shaft dimensions.',
+      'sheet.p1.q2': 'Roller function: conveying, driving, pressure or guiding.',
+      'sheet.p1.q3': 'Photos from several angles and the wear you want to fix.',
+      'sheet.p1.fig': 'Longitudinal section of a coated roller.',
+      'sheet.p2.base': 'Steel or cast-iron core with hub and bearing.',
+      'sheet.p2.layer': 'Polyurethane tread cast onto the core and finished to size.',
+      'sheet.p2.hard': '85 to 95 Shore A; forklift wheels usually run at the high end.',
+      'sheet.p2.zone': 'The tread that touches the floor: it carries load, turns and starts.',
+      'sheet.p2.eval': 'Load per wheel, floor type, speed, how often it turns and starts, and heat built up in use.',
+      'sheet.p2.q1': 'Outer diameter, tread width and core diameter.',
+      'sheet.p2.q2': 'The equipment it runs on and approximate load.',
+      'sheet.p2.q3': 'Photos of the wheel and the tread wear.',
+      'sheet.p2.fig': 'Front view and section of a load wheel.',
+      'sheet.p3.base': 'Steel drum of a drive, tail or return pulley.',
+      'sheet.p3.layer': 'Smooth or grooved polyurethane lagging on the drum face.',
+      'sheet.p3.hard': '60 to 80 Shore A, depending on belt tension and the material conveyed.',
+      'sheet.p3.zone': 'Drum face in contact with the belt: it transmits motion and prevents slip.',
+      'sheet.p3.eval': 'Diameter and face width, belt tension and speed, moisture and the material on the line.',
+      'sheet.p3.q1': 'Diameter, face width and shaft dimensions.',
+      'sheet.p3.q2': 'Position on the conveyor (drive, tail or return) and belt width.',
+      'sheet.p3.q3': 'Whether there is water, mud or sticky material on the line.',
+      'sheet.p3.fig': 'Section of a drum with grooved lagging.',
+      'sheet.p4.base': 'Steel plate of the hopper, chute or feeder.',
+      'sheet.p4.layer': 'Inner polyurethane lining, thicker where the material hits.',
+      'sheet.p4.hard': '70 to 90 Shore A: softer to absorb impact, harder for abrasive sliding.',
+      'sheet.p4.zone': 'Walls where material falls and slides, and discharge edges.',
+      'sheet.p4.eval': 'Material size and weight, drop height, wall angle, abrasion and moisture.',
+      'sheet.p4.q1': 'Dimensions of the hopper or chute and each wall to line.',
+      'sheet.p4.q2': 'What material goes through and its size.',
+      'sheet.p4.q3': 'Photos of the most worn areas.',
+      'sheet.p4.fig': 'Section of a hopper with inner lining.',
+      'sheet.p5.base': 'Metal base or plate with fixing holes, or a solid part machined from bar.',
+      'sheet.p5.layer': 'Polyurethane block or blade cast onto the base or machined from bar.',
+      'sheet.p5.hard': 'Scrapers 70 to 90 Shore A; stops and buffers 80 to 95 Shore A.',
+      'sheet.p5.zone': 'The face that cleans, guides or takes the impact; its shape sets how much it deflects.',
+      'sheet.p5.eval': 'Impact energy or cleaning pressure, frequency, available travel and mounting dimensions.',
+      'sheet.p5.q1': 'A drawing, a sample or the worn part.',
+      'sheet.p5.q2': 'Mounting dimensions and hole positions.',
+      'sheet.p5.q3': 'What impact it takes or what it cleans, and how often.',
+      'sheet.p5.fig': 'Section of a polyurethane stop on a metal base.',
+      'sheet.p6.base': 'Steel plate or machine frame; for guides and bushings, a solid part from bar.',
+      'sheet.p6.layer': 'Polyurethane plate bonded or fixed with countersunk screws.',
+      'sheet.p6.hard': '85 to 95 Shore A; guides and bushings may need Shore D hardness.',
+      'sheet.p6.zone': 'Surface exposed to rubbing, sliding or repeated impacts.',
+      'sheet.p6.eval': 'Type of wear, load, temperature, fixing method and part tolerances.',
+      'sheet.p6.q1': 'A drawing or length, width and thickness.',
+      'sheet.p6.q2': 'How the part is fixed and where it is mounted.',
+      'sheet.p6.q3': 'Photos of the current wear.',
+      'sheet.p6.fig': 'Section of a bolted wear plate.',
       'nav.services': 'Services',
       'nav.contact': 'Contact',
       'nav.language': 'Language',
@@ -1756,8 +2279,7 @@ body::before {
       'svc.p5.body': 'Cleaning, guiding and impact parts, with the hardness, shape and flex their job requires.',
       'svc.p6.title': 'Wear plates and special parts',
       'svc.p6.body': 'Plates, guides, bushings and blocks that support, separate or protect. We assess them from a drawing, a sample or the existing part.',
-      'svc.more': 'Read more',
-      'svc.less': 'Show less',
+      'svc.more': 'View technical sheet',
       'svc.p1.more1': 'We handle rollers from belt conveyors, production lines, printing presses and farm equipment. The coating can cover the whole body or just the working area.',
       'svc.p1.more2': 'We inspect and measure the roller, prepare the surface for bonding, cast the polyurethane, let it cure and finish it to size with a dimensional check.',
       'svc.p2.more1': 'We make new wheels or coat the core of existing ones, forklift wheels and rollers included. The polyurethane tread is the surface that meets the floor.',
@@ -3304,20 +3826,57 @@ body::before {
 })();
 
 /* =========================================================
-   SERVICIOS · "Leer más" toggles
+   SERVICIOS · technical sheet dialog per part
    ========================================================= */
 (function () {
   'use strict';
-  Array.prototype.forEach.call(document.querySelectorAll('.svc-more-btn'), function (btn) {
-    var panel = document.getElementById(btn.getAttribute('aria-controls'));
-    if (!panel) return;
-    panel.inert = true;                          // closed: not focusable, not read
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(open));
-      panel.classList.toggle('is-open', open);
-      panel.inert = !open;
-    });
+  var dlg = document.getElementById('part-sheet');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var sheets = dlg.querySelectorAll('.ps');
+  var scroller = dlg.querySelector('.part-sheet__scroll');
+  var opener = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function open(id, btn) {
+    opener = btn || null;
+    Array.prototype.forEach.call(sheets, function (el) { el.hidden = el.getAttribute('data-sheet') !== id; });
+    var cur = dlg.querySelector('.ps:not([hidden])');
+    if (cur) dlg.setAttribute('aria-labelledby', 'ps-title-' + id);
+    dlg.classList.remove('is-closing');
+    document.documentElement.classList.add('has-sheet');
+    dlg.showModal();
+    scroller.scrollTop = 0;
+  }
+  function close() {
+    if (!dlg.open || dlg.classList.contains('is-closing')) return;
+    if (reduce.matches) { dlg.close(); return; }
+    dlg.classList.add('is-closing');
+    setTimeout(function () { dlg.classList.remove('is-closing'); dlg.close(); }, 240);
+  }
+  dlg.addEventListener('close', function () {
+    document.documentElement.classList.remove('has-sheet');
+    if (opener) opener.focus({ preventScroll: true });
+  });
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) { close(); return; }                    // click on the backdrop
+    if (e.target.closest('[data-sheet-close]')) { close(); return; }
+    var cta = e.target.closest('[data-sheet-cta]');
+    if (cta) {
+      e.preventDefault();
+      var part = cta.getAttribute('data-sheet-cta');
+      opener = null;
+      close();
+      setTimeout(function () {
+        var sel = document.querySelector('#lead-form select[data-field="part"]');
+        if (sel && part) { sel.value = part; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+        var target = document.getElementById('contacto');
+        if (target) target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+      }, reduce.matches ? 0 : 260);
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.svc-more-btn[data-sheet]'), function (btn) {
+    btn.addEventListener('click', function () { open(btn.getAttribute('data-sheet'), btn); });
   });
 })();
 

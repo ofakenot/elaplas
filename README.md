@@ -41,12 +41,14 @@ Dias ausentes contam como zero. Totais, dia com mais peças e sequências são c
 
 ## Serviços (#servicios)
 
-Seção logo abaixo do hero: título, frase de abertura e uma lista única com as 6 peças (rolos, rodas de carga,
-polias, tremonhas, raspadores/batentes, placas e peças especiais). Cada linha alterna foto sem fundo
-(`media/servicios/*.webp`) e texto curto; o botão "Leer más" abre a descrição completa logo abaixo
-(dois parágrafos, chaves `svc.pN.more1` e `svc.pN.more2`). Fechado, o painel fica `inert`, então não recebe foco.
-Títulos marcados com `data-reveal` ganham a animação de bloco (port em JS puro do TextBlockAnimation, sem GSAP).
-Opções: `data-reveal-color`, `data-reveal-duration`, `data-reveal-stagger`, `data-reveal-delay`.
+Lista única com as 6 peças. Cada linha alterna foto sem fundo (`media/servicios/*.webp`, recortadas da imagem
+do catálogo) e texto curto. O botão "Ver ficha técnica" abre um card de vidro (`<dialog id="part-sheet">`) com:
+desenho técnico em corte (SVG inline, rótulos traduzidos), descrição completa, ficha técnica (base,
+revestimento, dureza de referência, zona de trabalho, o que avaliamos), etapas do processo, o que enviar para
+orçar e o botão "Pedir avaliação", que fecha o card, leva ao formulário e já escolhe a peça.
+Fecha com Esc, clique fora ou no X; no celular abre como folha de baixo para cima.
+Os textos ficam nas chaves `sheet.*` (ES/PT/EN). As durezas são valores de referência do setor, com aviso no card.
+Títulos com `data-reveal` ganham a animação de bloco.
 
 ## Contato (#contacto)
 
