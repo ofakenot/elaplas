@@ -22,15 +22,12 @@ Para trocar um ícone, substitua o `<svg>` dentro do `a.nimbus-item`; o texto ve
 
 ## Serviços (#servicios)
 
-Seção logo abaixo do hero, com 4 cards de serviços (barras, rodas, rodas de empilhadeira, revestimentos)
-e 6 cards de peças que podem ser fabricadas ou revestidas. Os serviços usam ícones lucide embutidos;
-as peças usam fotos sem fundo em `media/servicios/*.webp` (recortadas da imagem enviada, ampliadas 4× com EDSR
-e sem fundo com rembg), alternando foto à esquerda / texto à direita e vice-versa (no celular a foto vem em cima).
-Títulos e textos marcados com `data-reveal` ganham a animação de bloco (port em JS puro do
-TextBlockAnimation, sem GSAP): cada linha é coberta por um bloco colorido que corre da esquerda
-para a direita, o texto aparece por baixo e o bloco sai. Opções: `data-reveal-color`,
-`data-reveal-duration`, `data-reveal-stagger`, `data-reveal-delay`. Toca quando o topo passa 85% da tela
-e reinicia quando o elemento volta para baixo da tela. Com "reduzir movimento" o texto aparece direto.
+Seção logo abaixo do hero: título, frase de abertura e uma lista única com as 6 peças (rolos, rodas de carga,
+polias, tremonhas, raspadores/batentes, placas e peças especiais). Cada linha alterna foto sem fundo
+(`media/servicios/*.webp`) e texto curto; o botão "Leer más" abre a descrição completa logo abaixo
+(dois parágrafos, chaves `svc.pN.more1` e `svc.pN.more2`). Fechado, o painel fica `inert`, então não recebe foco.
+Títulos marcados com `data-reveal` ganham a animação de bloco (port em JS puro do TextBlockAnimation, sem GSAP).
+Opções: `data-reveal-color`, `data-reveal-duration`, `data-reveal-stagger`, `data-reveal-delay`.
 
 ## Contato (#contacto)
 

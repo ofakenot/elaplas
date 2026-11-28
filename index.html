@@ -393,7 +393,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .services__inner { max-width: 1180px; margin: 0 auto; }
 
 .services__head { max-width: 760px; margin-bottom: clamp(48px, 6vw, 80px); }
-.services__head--parts { margin-top: clamp(96px, 12vw, 160px); }
 .services__eyebrow {
   margin: 0 0 14px;
   font-size: 19px;
@@ -426,7 +425,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 .services__grid { display: grid; gap: 20px; }
-.services__grid--main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 .svc-card {
   position: relative;
@@ -441,22 +439,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   .svc-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.25); }
 }
 
-.svc-card__icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: rgba(242, 107, 29, 0.1);
-  color: var(--orange-text);
-  margin-bottom: 28px;
-}
-.svc-card__icon svg { width: 26px; height: 26px; }
-
 .svc-card__num {
-  position: absolute;
-  top: clamp(28px, 3.2vw, 44px);
-  right: clamp(28px, 3.2vw, 44px);
+  display: block;
+  margin-bottom: 18px;
   font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -476,25 +461,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   line-height: 1.47;
   letter-spacing: -0.012em;
   color: var(--ink-2);
-}
-.svc-card__how {
-  margin-top: auto;
-  padding-top: 28px;
-}
-.svc-card__how::before {
-  content: "";
-  display: block;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.08);
-  margin-bottom: 20px;
-}
-.svc-card__how p { margin: 0; font-size: 15px; line-height: 1.47; color: var(--ink); }
-.svc-card__how .svc-card__label {
-  margin-bottom: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--orange-text);
 }
 
 .services__note {
@@ -732,6 +698,34 @@ select.lf-input:invalid { color: #a1a1a6; }
   .lf-bar__fill, .lf-check { transition: none; animation: none; }
 }
 
+/* "Leer más": the full description opens under the short text */
+.svc-more-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 20px; padding: 0; border: 0; background: none;
+  font: inherit; font-size: 17px; color: var(--orange-text); cursor: pointer;
+}
+.svc-more-btn:hover .svc-more-btn__text { text-decoration: underline; text-underline-offset: 3px; }
+.svc-more-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 4px; }
+.svc-more-btn__icon {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(242, 107, 29, 0.1); font-size: 16px; line-height: 1;
+  transition: transform 0.4s var(--ease);
+}
+.svc-more-btn[aria-expanded="true"] .svc-more-btn__icon { transform: rotate(45deg); }
+.svc-more-btn .is-less, .svc-more-btn[aria-expanded="true"] .is-more { display: none; }
+.svc-more-btn[aria-expanded="true"] .is-less { display: inline; }
+.svc-more {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 0.5s var(--ease), opacity 0.4s var(--ease);
+}
+.svc-more.is-open { grid-template-rows: 1fr; opacity: 1; }
+.svc-more__inner { overflow: hidden; min-height: 0; }
+.svc-more__inner p {
+  margin: 16px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink);
+}
+.svc-more__inner p:first-child { padding-top: 16px; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+@media (prefers-reduced-motion: reduce) { .svc-more, .svc-more-btn__icon { transition: none; } }
+
 /* cards rise in one after another (only when JS runs the reveal) */
 .js-reveal .svc-card:not(.is-in) { opacity: 0; transform: translateY(32px); }
 .js-reveal .svc-card {
@@ -756,7 +750,6 @@ select.lf-input:invalid { color: #a1a1a6; }
 .rv-done .rv-text { opacity: 1; }
 
 @media (max-width: 760px) {
-  .services__grid--main,
   .services__grid--parts { grid-template-columns: minmax(0, 1fr); }
   .services__grid { gap: 16px; }
   .svc-card { border-radius: 24px; }
@@ -873,55 +866,7 @@ select.lf-input:invalid { color: #a1a1a6; }
         <header class="services__head">
           <p class="services__eyebrow" data-i18n="svc.eyebrow">Servicios</p>
           <h2 class="services__title" id="svc-title" data-i18n="svc.title" data-reveal data-reveal-color="#f26b1d" data-reveal-duration="0.7">Todo lo que hacemos en poliuretano.</h2>
-          <p class="services__lead" data-i18n="svc.lead" data-reveal data-reveal-color="#1d1d1f" data-reveal-stagger="0.05">Fabricamos piezas nuevas y renovamos las que ya trabajan. Cada trabajo se define según la pieza, la carga y el entorno.</p>
-        </header>
-
-        <div class="services__grid services__grid--main">
-        <article class="svc-card svc-card--main" style="--i:0">
-          <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></svg></span>
-          <span class="svc-card__num" aria-hidden="true">01</span>
-          <h3 class="svc-card__title" data-i18n="svc.s1.title" data-reveal data-reveal-color="#f26b1d">Barras de poliuretano</h3>
-          <p class="svc-card__body" data-i18n="svc.s1.body">Material de partida para elaborar piezas, topes, guías y otros componentes, con la medida y la dureza que necesitás.</p>
-          <div class="svc-card__how">
-            <p class="svc-card__label" data-i18n="svc.how">Cómo lo hacemos</p>
-            <p data-i18n="svc.s1.how">Elegimos el poliuretano y la medida; después la barra se corta o se trabaja hasta obtener la pieza.</p>
-          </div>
-        </article>
-        <article class="svc-card svc-card--main" style="--i:1">
-          <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M6 12c0-1.7.7-3.2 1.8-4.2" /> <circle cx="12" cy="12" r="2" /> <path d="M18 12c0 1.7-.7 3.2-1.8 4.2" /></svg></span>
-          <span class="svc-card__num" aria-hidden="true">02</span>
-          <h3 class="svc-card__title" data-i18n="svc.s2.title" data-reveal data-reveal-color="#f26b1d">Ruedas</h3>
-          <p class="svc-card__body" data-i18n="svc.s2.body">Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes. La banda de poliuretano es la superficie que toca el piso.</p>
-          <div class="svc-card__how">
-            <p class="svc-card__label" data-i18n="svc.how">Cómo lo hacemos</p>
-            <p data-i18n="svc.s2.how">Preparamos el núcleo, colocamos el poliuretano alrededor, lo dejamos curar y terminamos la rueda a medida.</p>
-          </div>
-        </article>
-        <article class="svc-card svc-card--main" style="--i:2">
-          <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12H5a2 2 0 0 0-2 2v5" /> <circle cx="13" cy="19" r="2" /> <circle cx="5" cy="19" r="2" /> <path d="M8 19h3m5-17v17h6M6 12V7c0-1.1.9-2 2-2h3l5 5" /></svg></span>
-          <span class="svc-card__num" aria-hidden="true">03</span>
-          <h3 class="svc-card__title" data-i18n="svc.s3.title" data-reveal data-reveal-color="#f26b1d">Ruedas de montacargas</h3>
-          <p class="svc-card__body" data-i18n="svc.s3.body">Recubrimos ruedas y rodillos de montacargas para recuperar su superficie de trabajo y volver a la operación diaria.</p>
-          <div class="svc-card__how">
-            <p class="svc-card__label" data-i18n="svc.how">Cómo lo hacemos</p>
-            <p data-i18n="svc.s3.how">Retiramos la superficie gastada, aplicamos el recubrimiento sobre el núcleo, curamos y ajustamos para que vuelva a trabajar.</p>
-          </div>
-        </article>
-        <article class="svc-card svc-card--main" style="--i:3">
-          <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></svg></span>
-          <span class="svc-card__num" aria-hidden="true">04</span>
-          <h3 class="svc-card__title" data-i18n="svc.s4.title" data-reveal data-reveal-color="#f26b1d">Recubrimientos en general</h3>
-          <p class="svc-card__body" data-i18n="svc.s4.body">Revestimos rodillos y piezas industriales con una capa elastomérica: una piel técnica sobre una base de metal.</p>
-          <div class="svc-card__how">
-            <p class="svc-card__label" data-i18n="svc.how">Cómo lo hacemos</p>
-            <p data-i18n="svc.s4.how">Revisamos la pieza y su uso, preparamos la superficie, aplicamos el poliuretano y terminamos a la dimensión requerida.</p>
-          </div>
-        </article>
-        </div>
-
-        <header class="services__head services__head--parts">
-          <h3 class="services__subtitle" data-i18n="svc.parts.title" data-reveal data-reveal-color="#f26b1d" data-reveal-duration="0.7">Lo que podemos fabricar y revestir.</h3>
-          <p class="services__lead" data-i18n="svc.parts.lead" data-reveal data-reveal-color="#1d1d1f" data-reveal-stagger="0.05">Estas son las piezas que más evaluamos. Un recubrimiento puede cubrir solo la zona que trabaja, con el espesor y la dureza que pide su función.</p>
+          <p class="services__lead" data-i18n="svc.lead" data-reveal data-reveal-color="#1d1d1f" data-reveal-stagger="0.05">Fabricamos piezas nuevas y revestimos las que ya trabajan. Abrí cada pieza para ver el detalle completo.</p>
         </header>
 
         <div class="services__grid services__grid--parts">
@@ -933,6 +878,8 @@ select.lf-input:invalid { color: #a1a1a6; }
             <span class="svc-card__num" aria-hidden="true">01</span>
             <h4 class="svc-card__title" data-i18n="svc.p1.title" data-reveal data-reveal-color="#f26b1d">Rodillos industriales</h4>
             <p class="svc-card__body" data-i18n="svc.p1.body">De transporte, arrastre, presión o guía. El recubrimiento aporta agarre, amortigua el contacto y resiste el roce repetido.</p>
+            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p1"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
+            <div class="svc-more" id="svc-more-p1" role="region" aria-label="Rodillos industriales"><div class="svc-more__inner"><p data-i18n="svc.p1.more1">Trabajamos rodillos de cintas transportadoras, líneas de producción, imprentas y equipos agrícolas. El recubrimiento puede cubrir todo el cuerpo o solo la zona que trabaja.</p><p data-i18n="svc.p1.more2">Inspeccionamos y medimos el rodillo, preparamos la superficie para lograr adherencia, aplicamos el poliuretano, lo dejamos curar y lo terminamos a medida con control dimensional.</p></div></div>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -942,7 +889,9 @@ select.lf-input:invalid { color: #a1a1a6; }
           <div class="svc-card__text">
             <span class="svc-card__num" aria-hidden="true">02</span>
             <h4 class="svc-card__title" data-i18n="svc.p2.title" data-reveal data-reveal-color="#f26b1d">Ruedas de carga</h4>
-            <p class="svc-card__body" data-i18n="svc.p2.body">Para carros, zorras hidráulicas, autoelevadores y equipos de movimiento. Evaluamos carga, piso, velocidad, giros y arranques.</p>
+            <p class="svc-card__body" data-i18n="svc.p2.body">Para carros, zorras hidráulicas y equipos de movimiento interno. Evaluamos carga, piso, giros y arranques.</p>
+            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p2"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
+            <div class="svc-more" id="svc-more-p2" role="region" aria-label="Ruedas de carga"><div class="svc-more__inner"><p data-i18n="svc.p2.more1">Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes, incluidas las ruedas y rodillos de montacargas. La banda de poliuretano es la superficie que toca el piso.</p><p data-i18n="svc.p2.more2">Retiramos la superficie gastada, preparamos el núcleo, colocamos el poliuretano alrededor, lo dejamos curar y ajustamos la rueda para que vuelva a la operación diaria.</p></div></div>
           </div>
         </article>
         <article class="svc-card svc-card--part" style="--i:0">
@@ -953,6 +902,8 @@ select.lf-input:invalid { color: #a1a1a6; }
             <span class="svc-card__num" aria-hidden="true">03</span>
             <h4 class="svc-card__title" data-i18n="svc.p3.title" data-reveal data-reveal-color="#f26b1d">Poleas y tambores</h4>
             <p class="svc-card__body" data-i18n="svc.p3.body">Componentes de transportadores y transmisiones, con mejor contacto con la correa y protección de la superficie.</p>
+            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p3"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
+            <div class="svc-more" id="svc-more-p3" role="region" aria-label="Poleas y tambores"><div class="svc-more__inner"><p data-i18n="svc.p3.more1">Revestimos poleas motrices, de cola y de retorno, y tambores de cintas transportadoras en logística, minería y agroindustria.</p><p data-i18n="svc.p3.more2">La dureza y el espesor se eligen según la carga, la velocidad y el material que mueve la línea.</p></div></div>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -963,6 +914,8 @@ select.lf-input:invalid { color: #a1a1a6; }
             <span class="svc-card__num" aria-hidden="true">04</span>
             <h4 class="svc-card__title" data-i18n="svc.p4.title" data-reveal data-reveal-color="#f26b1d">Tolvas y canaletas</h4>
             <p class="svc-card__body" data-i18n="svc.p4.body">Piezas por donde circula material. El revestimiento protege las zonas de impacto y abrasión.</p>
+            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p4"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
+            <div class="svc-more" id="svc-more-p4" role="region" aria-label="Tolvas y canaletas"><div class="svc-more__inner"><p data-i18n="svc.p4.more1">Revestimos tolvas, canaletas, alimentadores y componentes de cribas en minería, canteras, áridos y plantas de procesamiento.</p><p data-i18n="svc.p4.more2">El espesor y la formulación se definen según el tamaño del material, el impacto y la abrasión que recibe cada zona.</p></div></div>
           </div>
         </article>
         <article class="svc-card svc-card--part" style="--i:0">
@@ -973,6 +926,8 @@ select.lf-input:invalid { color: #a1a1a6; }
             <span class="svc-card__num" aria-hidden="true">05</span>
             <h4 class="svc-card__title" data-i18n="svc.p5.title" data-reveal data-reveal-color="#f26b1d">Raspadores, topes y amortiguadores</h4>
             <p class="svc-card__body" data-i18n="svc.p5.body">Elementos de limpieza, guiado o golpe, con la dureza, la forma y la flexibilidad que pide su función.</p>
+            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p5"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
+            <div class="svc-more" id="svc-more-p5" role="region" aria-label="Raspadores, topes y amortiguadores"><div class="svc-more__inner"><p data-i18n="svc.p5.more1">Fabricamos raspadores de cinta, topes de fin de carrera y amortiguadores de golpe a partir de barras de poliuretano o moldeados sobre una base de metal.</p><p data-i18n="svc.p5.more2">Partimos del plano, de una muestra o de la pieza gastada; elegimos el poliuretano, cortamos o trabajamos la barra y terminamos la pieza a medida.</p></div></div>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -983,6 +938,8 @@ select.lf-input:invalid { color: #a1a1a6; }
             <span class="svc-card__num" aria-hidden="true">06</span>
             <h4 class="svc-card__title" data-i18n="svc.p6.title" data-reveal data-reveal-color="#f26b1d">Placas de desgaste y piezas especiales</h4>
             <p class="svc-card__body" data-i18n="svc.p6.body">Placas, guías, bujes y tacos que apoyan, separan o protegen. Los evaluamos a partir de un plano, una muestra o la pieza existente.</p>
+            <button type="button" class="svc-more-btn" aria-expanded="false" aria-controls="svc-more-p6"><span class="svc-more-btn__icon" aria-hidden="true">+</span><span class="svc-more-btn__text"><span class="is-more" data-i18n="svc.more">Leer más</span><span class="is-less" data-i18n="svc.less">Ver menos</span></span></button>
+            <div class="svc-more" id="svc-more-p6" role="region" aria-label="Placas de desgaste y piezas especiales"><div class="svc-more__inner"><p data-i18n="svc.p6.more1">Las placas de desgaste protegen superficies de metal en maquinaria de obra, talleres y plantas de fabricación. Las piezas especiales se hacen a medida, una por una.</p><p data-i18n="svc.p6.more2">Antes de cotizar revisamos la temperatura, la humedad, los aceites o químicos presentes y el estado de la base: no hay una única formulación para todos los trabajos.</p></div></div>
           </div>
         </article>
         </div>
@@ -1153,26 +1110,11 @@ select.lf-input:invalid { color: #a1a1a6; }
       'form.msg.intro': 'Hola, quiero solicitar una evaluación:',
       'svc.eyebrow': 'Servicios',
       'svc.title': 'Todo lo que hacemos en poliuretano.',
-      'svc.lead': 'Fabricamos piezas nuevas y renovamos las que ya trabajan. Cada trabajo se define según la pieza, la carga y el entorno.',
-      'svc.how': 'Cómo lo hacemos',
-      'svc.s1.title': 'Barras de poliuretano',
-      'svc.s1.body': 'Material de partida para elaborar piezas, topes, guías y otros componentes, con la medida y la dureza que necesitás.',
-      'svc.s1.how': 'Elegimos el poliuretano y la medida; después la barra se corta o se trabaja hasta obtener la pieza.',
-      'svc.s2.title': 'Ruedas',
-      'svc.s2.body': 'Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes. La banda de poliuretano es la superficie que toca el piso.',
-      'svc.s2.how': 'Preparamos el núcleo, colocamos el poliuretano alrededor, lo dejamos curar y terminamos la rueda a medida.',
-      'svc.s3.title': 'Ruedas de montacargas',
-      'svc.s3.body': 'Recubrimos ruedas y rodillos de montacargas para recuperar su superficie de trabajo y volver a la operación diaria.',
-      'svc.s3.how': 'Retiramos la superficie gastada, aplicamos el recubrimiento sobre el núcleo, curamos y ajustamos para que vuelva a trabajar.',
-      'svc.s4.title': 'Recubrimientos en general',
-      'svc.s4.body': 'Revestimos rodillos y piezas industriales con una capa elastomérica: una piel técnica sobre una base de metal.',
-      'svc.s4.how': 'Revisamos la pieza y su uso, preparamos la superficie, aplicamos el poliuretano y terminamos a la dimensión requerida.',
-      'svc.parts.title': 'Lo que podemos fabricar y revestir.',
-      'svc.parts.lead': 'Estas son las piezas que más evaluamos. Un recubrimiento puede cubrir solo la zona que trabaja, con el espesor y la dureza que pide su función.',
+      'svc.lead': 'Fabricamos piezas nuevas y revestimos las que ya trabajan. Abrí cada pieza para ver el detalle completo.',
       'svc.p1.title': 'Rodillos industriales',
       'svc.p1.body': 'De transporte, arrastre, presión o guía. El recubrimiento aporta agarre, amortigua el contacto y resiste el roce repetido.',
       'svc.p2.title': 'Ruedas de carga',
-      'svc.p2.body': 'Para carros, zorras hidráulicas, autoelevadores y equipos de movimiento. Evaluamos carga, piso, velocidad, giros y arranques.',
+      'svc.p2.body': 'Para carros, zorras hidráulicas y equipos de movimiento interno. Evaluamos carga, piso, giros y arranques.',
       'svc.p3.title': 'Poleas y tambores',
       'svc.p3.body': 'Componentes de transportadores y transmisiones, con mejor contacto con la correa y protección de la superficie.',
       'svc.p4.title': 'Tolvas y canaletas',
@@ -1181,6 +1123,20 @@ select.lf-input:invalid { color: #a1a1a6; }
       'svc.p5.body': 'Elementos de limpieza, guiado o golpe, con la dureza, la forma y la flexibilidad que pide su función.',
       'svc.p6.title': 'Placas de desgaste y piezas especiales',
       'svc.p6.body': 'Placas, guías, bujes y tacos que apoyan, separan o protegen. Los evaluamos a partir de un plano, una muestra o la pieza existente.',
+      'svc.more': 'Leer más',
+      'svc.less': 'Ver menos',
+      'svc.p1.more1': 'Trabajamos rodillos de cintas transportadoras, líneas de producción, imprentas y equipos agrícolas. El recubrimiento puede cubrir todo el cuerpo o solo la zona que trabaja.',
+      'svc.p1.more2': 'Inspeccionamos y medimos el rodillo, preparamos la superficie para lograr adherencia, aplicamos el poliuretano, lo dejamos curar y lo terminamos a medida con control dimensional.',
+      'svc.p2.more1': 'Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes, incluidas las ruedas y rodillos de montacargas. La banda de poliuretano es la superficie que toca el piso.',
+      'svc.p2.more2': 'Retiramos la superficie gastada, preparamos el núcleo, colocamos el poliuretano alrededor, lo dejamos curar y ajustamos la rueda para que vuelva a la operación diaria.',
+      'svc.p3.more1': 'Revestimos poleas motrices, de cola y de retorno, y tambores de cintas transportadoras en logística, minería y agroindustria.',
+      'svc.p3.more2': 'La dureza y el espesor se eligen según la carga, la velocidad y el material que mueve la línea.',
+      'svc.p4.more1': 'Revestimos tolvas, canaletas, alimentadores y componentes de cribas en minería, canteras, áridos y plantas de procesamiento.',
+      'svc.p4.more2': 'El espesor y la formulación se definen según el tamaño del material, el impacto y la abrasión que recibe cada zona.',
+      'svc.p5.more1': 'Fabricamos raspadores de cinta, topes de fin de carrera y amortiguadores de golpe a partir de barras de poliuretano o moldeados sobre una base de metal.',
+      'svc.p5.more2': 'Partimos del plano, de una muestra o de la pieza gastada; elegimos el poliuretano, cortamos o trabajamos la barra y terminamos la pieza a medida.',
+      'svc.p6.more1': 'Las placas de desgaste protegen superficies de metal en maquinaria de obra, talleres y plantas de fabricación. Las piezas especiales se hacen a medida, una por una.',
+      'svc.p6.more2': 'Antes de cotizar revisamos la temperatura, la humedad, los aceites o químicos presentes y el estado de la base: no hay una única formulación para todos los trabajos.',
       'svc.note': 'Cada pieza se evalúa antes de cotizar: material, geometría, estado de la base y condiciones de trabajo.'
     },
     pt: {
@@ -1282,26 +1238,11 @@ select.lf-input:invalid { color: #a1a1a6; }
       'form.msg.intro': 'Olá, quero solicitar uma avaliação:',
       'svc.eyebrow': 'Serviços',
       'svc.title': 'Tudo o que fazemos em poliuretano.',
-      'svc.lead': 'Fabricamos peças novas e renovamos as que já trabalham. Cada trabalho é definido conforme a peça, a carga e o ambiente.',
-      'svc.how': 'Como fazemos',
-      'svc.s1.title': 'Barras de poliuretano',
-      'svc.s1.body': 'Matéria-prima para produzir peças, batentes, guias e outros componentes, na medida e na dureza que você precisa.',
-      'svc.s1.how': 'Escolhemos o poliuretano e a medida; depois a barra é cortada ou usinada até virar a peça.',
-      'svc.s2.title': 'Rodas',
-      'svc.s2.body': 'Fabricamos rodas novas ou revestimos o núcleo das existentes. A banda de poliuretano é a superfície que toca o piso.',
-      'svc.s2.how': 'Preparamos o núcleo, aplicamos o poliuretano em volta, deixamos curar e finalizamos a roda na medida.',
-      'svc.s3.title': 'Rodas de empilhadeira',
-      'svc.s3.body': 'Revestimos rodas e rolos de empilhadeira para recuperar a superfície de trabalho e voltar à operação diária.',
-      'svc.s3.how': 'Removemos a superfície gasta, aplicamos o revestimento sobre o núcleo, curamos e ajustamos para voltar a trabalhar.',
-      'svc.s4.title': 'Revestimentos em geral',
-      'svc.s4.body': 'Revestimos rolos e peças industriais com uma camada elastomérica: uma pele técnica sobre uma base de metal.',
-      'svc.s4.how': 'Analisamos a peça e seu uso, preparamos a superfície, aplicamos o poliuretano e finalizamos na dimensão exigida.',
-      'svc.parts.title': 'O que podemos fabricar e revestir.',
-      'svc.parts.lead': 'Estas são as peças que mais avaliamos. Um revestimento pode cobrir só a área que trabalha, com a espessura e a dureza que sua função exige.',
+      'svc.lead': 'Fabricamos peças novas e revestimos as que já trabalham. Abra cada peça para ver o detalhe completo.',
       'svc.p1.title': 'Rolos industriais',
       'svc.p1.body': 'De transporte, tração, pressão ou guia. O revestimento dá aderência, amortece o contato e resiste ao atrito repetido.',
       'svc.p2.title': 'Rodas de carga',
-      'svc.p2.body': 'Para carrinhos, paleteiras, empilhadeiras e equipamentos de movimentação. Avaliamos carga, piso, velocidade, giros e arranques.',
+      'svc.p2.body': 'Para carrinhos, paleteiras e equipamentos de movimentação interna. Avaliamos carga, piso, giros e arranques.',
       'svc.p3.title': 'Polias e tambores',
       'svc.p3.body': 'Componentes de transportadores e transmissões, com melhor contato com a correia e proteção da superfície.',
       'svc.p4.title': 'Tremonhas e calhas',
@@ -1310,6 +1251,20 @@ select.lf-input:invalid { color: #a1a1a6; }
       'svc.p5.body': 'Elementos de limpeza, guia ou impacto, com a dureza, a forma e a flexibilidade que sua função pede.',
       'svc.p6.title': 'Placas de desgaste e peças especiais',
       'svc.p6.body': 'Placas, guias, buchas e calços que apoiam, separam ou protegem. Avaliamos a partir de um desenho, uma amostra ou a peça existente.',
+      'svc.more': 'Ler mais',
+      'svc.less': 'Ver menos',
+      'svc.p1.more1': 'Trabalhamos rolos de esteiras transportadoras, linhas de produção, gráficas e equipamentos agrícolas. O revestimento pode cobrir o corpo inteiro ou só a área que trabalha.',
+      'svc.p1.more2': 'Inspecionamos e medimos o rolo, preparamos a superfície para a aderência, aplicamos o poliuretano, deixamos curar e finalizamos na medida com controle dimensional.',
+      'svc.p2.more1': 'Fabricamos rodas novas ou revestimos o núcleo das existentes, incluindo rodas e rolos de empilhadeira. A banda de poliuretano é a superfície que toca o piso.',
+      'svc.p2.more2': 'Removemos a superfície gasta, preparamos o núcleo, aplicamos o poliuretano em volta, deixamos curar e ajustamos a roda para voltar à operação diária.',
+      'svc.p3.more1': 'Revestimos polias motrizes, de cauda e de retorno, e tambores de esteiras transportadoras em logística, mineração e agroindústria.',
+      'svc.p3.more2': 'A dureza e a espessura são escolhidas conforme a carga, a velocidade e o material que a linha movimenta.',
+      'svc.p4.more1': 'Revestimos tremonhas, calhas, alimentadores e componentes de peneiras em mineração, pedreiras, agregados e plantas de processamento.',
+      'svc.p4.more2': 'A espessura e a formulação são definidas conforme o tamanho do material, o impacto e a abrasão que cada área recebe.',
+      'svc.p5.more1': 'Fabricamos raspadores de esteira, batentes de fim de curso e amortecedores de impacto a partir de barras de poliuretano ou moldados sobre uma base de metal.',
+      'svc.p5.more2': 'Partimos do desenho, de uma amostra ou da peça gasta; escolhemos o poliuretano, cortamos ou usinamos a barra e finalizamos a peça na medida.',
+      'svc.p6.more1': 'As placas de desgaste protegem superfícies de metal em máquinas de obra, oficinas e plantas de fabricação. As peças especiais são feitas sob medida, uma a uma.',
+      'svc.p6.more2': 'Antes do orçamento analisamos a temperatura, a umidade, os óleos ou químicos presentes e o estado da base: não existe uma formulação única para todos os trabalhos.',
       'svc.note': 'Cada peça é avaliada antes do orçamento: material, geometria, estado da base e condições de trabalho.'
     },
     en: {
@@ -1411,26 +1366,11 @@ select.lf-input:invalid { color: #a1a1a6; }
       'form.msg.intro': 'Hello, I would like to request an assessment:',
       'svc.eyebrow': 'Services',
       'svc.title': 'Everything we do in polyurethane.',
-      'svc.lead': 'We make new parts and renew the ones already at work. Every job is defined by the part, the load and the environment.',
-      'svc.how': 'How we do it',
-      'svc.s1.title': 'Polyurethane bars',
-      'svc.s1.body': 'Stock material for parts, bumpers, guides and other components, in the size and hardness you need.',
-      'svc.s1.how': 'We choose the polyurethane and the size, then the bar is cut or machined into the finished part.',
-      'svc.s2.title': 'Wheels',
-      'svc.s2.body': 'We make new wheels or coat the core of existing ones. The polyurethane tread is the surface that meets the floor.',
-      'svc.s2.how': 'We prepare the core, cast the polyurethane around it, let it cure and finish the wheel to size.',
-      'svc.s3.title': 'Forklift wheels',
-      'svc.s3.body': 'We recoat forklift wheels and rollers to restore their working surface and get them back into daily service.',
-      'svc.s3.how': 'We strip the worn surface, coat the core, cure it and true it up so it runs properly again.',
-      'svc.s4.title': 'General coatings',
-      'svc.s4.body': 'We line rollers and industrial parts with an elastomer layer: a technical skin over a metal base.',
-      'svc.s4.how': 'We review the part and its job, prepare the surface, apply the polyurethane and finish it to the required dimensions.',
-      'svc.parts.title': 'What we can make and coat.',
-      'svc.parts.lead': 'These are the parts we assess most often. A coating can cover just the working area, with the thickness and hardness its job calls for.',
+      'svc.lead': 'We make new parts and coat the ones already at work. Open each part to see the full detail.',
       'svc.p1.title': 'Industrial rollers',
       'svc.p1.body': 'Conveying, drive, pressure or guide rollers. The coating adds grip, cushions contact and stands up to repeated wear.',
       'svc.p2.title': 'Load wheels',
-      'svc.p2.body': 'For carts, pallet jacks, forklifts and handling equipment. We assess load, floor, speed, turning and starts.',
+      'svc.p2.body': 'For carts, pallet jacks and in-plant handling equipment. We assess load, floor, turning and starts.',
       'svc.p3.title': 'Pulleys and drums',
       'svc.p3.body': 'Conveyor and drive components, with better belt contact and a protected surface.',
       'svc.p4.title': 'Hoppers and chutes',
@@ -1439,6 +1379,20 @@ select.lf-input:invalid { color: #a1a1a6; }
       'svc.p5.body': 'Cleaning, guiding and impact parts, with the hardness, shape and flex their job requires.',
       'svc.p6.title': 'Wear plates and special parts',
       'svc.p6.body': 'Plates, guides, bushings and blocks that support, separate or protect. We assess them from a drawing, a sample or the existing part.',
+      'svc.more': 'Read more',
+      'svc.less': 'Show less',
+      'svc.p1.more1': 'We handle rollers from belt conveyors, production lines, printing presses and farm equipment. The coating can cover the whole body or just the working area.',
+      'svc.p1.more2': 'We inspect and measure the roller, prepare the surface for bonding, cast the polyurethane, let it cure and finish it to size with a dimensional check.',
+      'svc.p2.more1': 'We make new wheels or coat the core of existing ones, forklift wheels and rollers included. The polyurethane tread is the surface that meets the floor.',
+      'svc.p2.more2': 'We strip the worn surface, prepare the core, cast the polyurethane around it, let it cure and true the wheel so it goes back into daily service.',
+      'svc.p3.more1': 'We line drive, tail and return pulleys and conveyor drums in logistics, mining and agribusiness.',
+      'svc.p3.more2': 'Hardness and thickness are chosen for the load, the speed and the material the line moves.',
+      'svc.p4.more1': 'We line hoppers, chutes, feeders and screen components in mining, quarries, aggregates and processing plants.',
+      'svc.p4.more2': 'Thickness and formulation are set by the size of the material and the impact and abrasion each area takes.',
+      'svc.p5.more1': 'We make belt scrapers, end stops and impact dampers from polyurethane bars or cast onto a metal base.',
+      'svc.p5.more2': 'We start from the drawing, a sample or the worn part; we choose the polyurethane, cut or machine the bar and finish the part to size.',
+      'svc.p6.more1': 'Wear plates protect metal surfaces on construction machinery, workshops and manufacturing plants. Special parts are made to measure, one by one.',
+      'svc.p6.more2': 'Before quoting we check temperature, moisture, oils or chemicals present and the condition of the base: there is no single formulation for every job.',
       'svc.note': 'Every part is assessed before we quote: material, geometry, the condition of the base and the working conditions.'
     }
   };
@@ -2307,6 +2261,24 @@ select.lf-input:invalid { color: #a1a1a6; }
   window.ElaplasI18n.onChange(function () {
     // i18n just replaced the text with a plain string: split it again
     els.forEach(function (el) { el._reveal.text = null; refresh(el); });
+  });
+})();
+
+/* =========================================================
+   SERVICIOS · "Leer más" toggles
+   ========================================================= */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('.svc-more-btn'), function (btn) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    panel.inert = true;                          // closed: not focusable, not read
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+      panel.inert = !open;
+    });
   });
 })();
 
