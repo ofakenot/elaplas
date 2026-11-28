@@ -20,6 +20,22 @@ ondulação ao clicar e ícones animados (`data-fx`: pop, spin, wave). Sem WebGL
 A gota só aparece depois que uma seção é escolhida. O seletor de idioma é uma pílula de vidro no mesmo estilo.
 Para trocar um ícone, substitua o `<svg>` dentro do `a.nimbus-item`; o texto vem de `data-i18n`.
 
+## Nosotros (#nosotros)
+
+Seção logo abaixo do hero: quem é a Elaplas, o que é o poliuretano e os setores onde as peças trabalham.
+Fecha com "Un año en el taller", um gráfico de um ano de produção (port em JS puro do ContributionSkyline,
+sem React): abre plano em 2D e sobe para 3D quando entra na tela. Botão 2D/3D, arrastar para girar,
+duplo clique para voltar, cursor ou setas mostram o dia, e a legenda destaca um nível.
+
+Os dados ficam no bloco `<script type="application/json" id="skyline-data">`. Vazio (`[]`), o gráfico mostra
+dados de exemplo com o aviso "Datos de ejemplo". Para usar o registro real, preencha com um item por dia:
+
+```json
+[{"date":"2026-01-05","count":12},{"date":"2026-01-06","count":8}]
+```
+
+Dias ausentes contam como zero. Totais, dia com mais peças e sequências são calculados sozinhos.
+
 ## Serviços (#servicios)
 
 Seção logo abaixo do hero: título, frase de abertura e uma lista única com as 6 peças (rolos, rodas de carga,
