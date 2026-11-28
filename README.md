@@ -69,8 +69,8 @@ Fundo com manchas suaves de cor (laranja, azul-marinho, pêssego) fixas atrás d
 
 ## Rodapé
 
-Cartão de vidro centralizado: logo, links (Nosotros, Servicios, Contacto), botão do Instagram (única rede social),
-telefone e e-mail; embaixo copyright (© 2020), RUC e os links para as páginas legais. Os textos estão direto no HTML, no `<footer class="foot">`.
+Cartão de vidro centralizado: logo, links (Nosotros, Servicios, Contacto), botões redondos de telefone, e-mail e Instagram
+(única rede social); embaixo copyright (© 2020), RUC e os links para as páginas legais. Os textos estão direto no HTML, no `<footer class="foot">`.
 
 A logo é vetorial (`media/logo_elaplas.svg`, traçada a partir do PNG enviado, que fica em `media/logo_elaplas.png`),
 então fica nítida em qualquer tamanho. É usada no topo, no rodapé e nas páginas legais.
