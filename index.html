@@ -1591,6 +1591,28 @@ html.has-sheet { overflow: hidden; }
   .ps__ask-cta .btn { width: 100%; justify-content: center; }
 }
 
+
+/* Nosotros · sectors as a checked list */
+.ab2__secs ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); }
+.ab2__secs li {
+  display: flex; align-items: center; gap: 12px; padding: 12px 0; border: 0; border-radius: 0; background: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.07); font-size: 16px; font-weight: 500; color: var(--ink);
+}
+.ab2__secs li:nth-child(-n+3) { border-top: 0; }
+.ab2__secs li::before {
+  content: ""; flex: none; width: 6px; height: 11px; margin: -3px 5px 0 5px;
+  border: solid var(--orange); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+@media (max-width: 900px) {
+  .ab2__secs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab2__secs li:nth-child(3) { border-top: 1px solid rgba(0, 0, 0, 0.07); }
+}
+@media (max-width: 560px) {
+  .ab2__secs ul { grid-template-columns: minmax(0, 1fr); }
+  .ab2__secs li:nth-child(2) { border-top: 1px solid rgba(0, 0, 0, 0.07); }
+  .ab2__secs li { font-size: 15px; padding: 11px 0; }
+}
+
 /* ============ Large desktop: a little wider, same type ============ */
 @media (min-width: 1600px) {
   :root { --wrap: min(1360px, 80vw); }

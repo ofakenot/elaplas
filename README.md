@@ -25,7 +25,7 @@ Para trocar um ícone, substitua o `<svg>` dentro do `a.nimbus-item`; o texto ve
 
 Um único painel de vidro, sem ícones: 4 destaques só em texto (desde 2020, coração do Paraguai, América do Sul,
 mundo todo); em duas colunas, "Quem somos" (frase grande e, embaixo, uma fileira com fotos de 4 peças: roda, polia, batente, rolo) e "Tudo o que fazemos em poliuretano" (6 linhas curtas +
-link para o formulário); embaixo, os setores em pílulas. Textos nas chaves `about.*`.
+link para o formulário); embaixo, os setores em lista com um ✓ laranja ao lado (3 colunas no desktop, 1 no celular). Textos nas chaves `about.*`.
 
 Fecha com "Nuestra evolución": barras ano a ano desde 2020 (toneladas de poliuretano processadas), em 3D com
 botão 2D. As barras sobem quando o gráfico aparece; passar o mouse, tocar ou usar as setas mostra o ano e a variação
