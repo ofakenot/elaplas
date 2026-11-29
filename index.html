@@ -1371,6 +1371,45 @@ html.has-sheet { overflow: hidden; }
   .gr__val { font-size: 22px; }
   .gr__yr { font-size: 20px; }
 }
+
+/* Nosotros · facts, capabilities, steps */
+.about__facts { list-style: none; margin: 0 0 clamp(20px, 3vw, 32px); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.about__fact {
+  display: grid; gap: 8px; align-content: start; padding: clamp(20px, 2.4vw, 28px);
+  background: var(--glass-bg); border: 1px solid var(--glass-rim); border-radius: calc(var(--glass-radius) * 0.75);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow);
+}
+.about__fact strong { font-size: clamp(20px, 2vw, 26px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--orange-text); }
+.about__fact span { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.about__caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
+.about__caps li { display: flex; gap: 16px; align-items: baseline; padding: 18px 0; border-top: 1px solid rgba(0, 0, 0, 0.08); }
+.about__caps li:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+.about__caps div { display: grid; gap: 4px; }
+.about__caps strong { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.about__caps div span { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.about__note { margin: 22px 0 0; padding: 16px 20px; border-radius: 16px; background: rgba(242, 107, 29, 0.08); font-size: 16px; line-height: 1.5; color: var(--ink); }
+.about__note a { font-weight: 600; color: var(--orange-text); text-decoration: none; white-space: nowrap; }
+.about__note a::after { content: " →"; }
+.about__note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.about__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: none; }
+.about__steps li { display: grid; gap: 12px; align-content: start; font-size: 16px; line-height: 1.45; color: var(--ink); }
+.about__step { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #163255; color: #fff; font-size: 15px; font-weight: 700; }
+@media (max-width: 960px) {
+  .about__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .about__caps { grid-template-columns: minmax(0, 1fr); }
+  .about__caps li:nth-child(2) { border-top: 1px solid rgba(0, 0, 0, 0.08); padding-top: 18px; }
+}
+@media (max-width: 560px) {
+  .about__facts { gap: 10px; }
+  .about__fact { padding: 16px; }
+  .about__fact strong { font-size: 18px; }
+  .about__fact span { font-size: 13px; }
+  .about__steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .about__steps li { grid-template-columns: 36px minmax(0, 1fr); align-items: center; }
+}
 </style>
 </head>
 <body>
@@ -1473,10 +1512,27 @@ html.has-sheet { overflow: hidden; }
         <header class="services__head">
           <p class="services__eyebrow" data-i18n="about.eyebrow">Nosotros</p>
           <h2 class="services__title" id="about-title" data-i18n="about.title" data-reveal data-reveal-color="#f26b1d" data-reveal-duration="0.7">Una gran fábrica, especializada en poliuretano.</h2>
-          <p class="services__lead" data-i18n="about.lead" data-reveal data-reveal-color="#1d1d1f" data-reveal-stagger="0.05">Estamos en Paraguay. Elaboramos barras y ruedas, y recubrimos ruedas de montacargas y otras piezas para que cada componente vuelva a estar listo para trabajar.</p>
+          <p class="services__lead" data-i18n="about.lead" data-reveal data-reveal-color="#1d1d1f" data-reveal-stagger="0.05">Desde el corazón de Paraguay fabricamos, recubrimos y renovamos piezas de poliuretano para la industria. Atendemos clientes en varios países de América del Sur y enviamos a cualquier país del mundo.</p>
         </header>
 
+        <ul class="about__facts"><li class="about__fact"><strong data-i18n="about.k1.v">Desde 2020</strong><span data-i18n="about.k1.d">Creciendo cada año en volumen y capacidad.</span></li><li class="about__fact"><strong data-i18n="about.k2.v">Corazón de Paraguay</strong><span data-i18n="about.k2.d">Planta propia en Asunción, en el centro del continente.</span></li><li class="about__fact"><strong data-i18n="about.k3.v">América del Sur</strong><span data-i18n="about.k3.d">Clientes en varios países de la región.</span></li><li class="about__fact"><strong data-i18n="about.k4.v">Todo el mundo</strong><span data-i18n="about.k4.d">Enviamos a cualquier país, con logística propia.</span></li></ul>
+
         <div class="about__spec">
+          <div class="about__row">
+            <h3 class="about__label" data-i18n="about.who.title">Quiénes somos</h3>
+            <p class="about__text" data-i18n="about.who.body">Una fábrica dedicada al poliuretano, con equipo técnico propio. Estudiamos cada pieza, elegimos la formulación y la dureza para su trabajo y la entregamos lista para montar.</p>
+          </div>
+          <div class="about__row">
+            <h3 class="about__label" data-i18n="about.do.title">Todo lo que hacemos en poliuretano</h3>
+            <div>
+              <ol class="about__caps"><li><span class="about__n">01</span><div><strong data-i18n="about.do1.t">Barras y planchas</strong><span data-i18n="about.do1.d">Material de partida en distintas durezas para mecanizar piezas propias.</span></div></li><li><span class="about__n">02</span><div><strong data-i18n="about.do2.t">Ruedas nuevas y recubiertas</strong><span data-i18n="about.do2.d">De carga, de montacargas y de equipos especiales.</span></div></li><li><span class="about__n">03</span><div><strong data-i18n="about.do3.t">Recubrimiento de rodillos</strong><span data-i18n="about.do3.d">Transporte, arrastre, presión, imprenta y tambores de cinta.</span></div></li><li><span class="about__n">04</span><div><strong data-i18n="about.do4.t">Piezas a medida</strong><span data-i18n="about.do4.d">Topes, guías, bujes, raspadores y juntas, desde un plano o una muestra.</span></div></li><li><span class="about__n">05</span><div><strong data-i18n="about.do5.t">Revestimientos antidesgaste</strong><span data-i18n="about.do5.d">Tolvas, canaletas, chutes y placas que reciben golpes y roce.</span></div></li><li><span class="about__n">06</span><div><strong data-i18n="about.do6.t">Desarrollo de piezas especiales</strong><span data-i18n="about.do6.d">Estudiamos el problema y proponemos la pieza y la formulación.</span></div></li></ol>
+              <p class="about__note"><span data-i18n="about.do.note">Las piezas de Servicios son solo una parte. Si lo que necesitás no está en la lista, lo desarrollamos con vos.</span> <a href="#contacto" data-i18n="hero.cta.primary">Solicitar evaluación</a></p>
+            </div>
+          </div>
+          <div class="about__row">
+            <h3 class="about__label" data-i18n="about.how.title">Cómo trabajamos</h3>
+            <ol class="about__steps"><li><span class="about__step">1</span><span data-i18n="about.how1">Evaluamos la pieza, su uso y su desgaste.</span></li><li><span class="about__step">2</span><span data-i18n="about.how2">Elegimos la formulación y la dureza.</span></li><li><span class="about__step">3</span><span data-i18n="about.how3">Fabricamos o recubrimos en nuestra planta.</span></li><li><span class="about__step">4</span><span data-i18n="about.how4">Controlamos las medidas y la entregamos con logística propia.</span></li></ol>
+          </div>
           <div class="about__row">
             <h3 class="about__label" data-i18n="about.pu.title">¿Qué es el poliuretano?</h3>
             <p class="about__text" data-i18n="about.pu.body">Un material que puede fabricarse con distintas durezas y propiedades. En piezas industriales se usa para crear componentes o recubrir superficies que necesitan una capa resistente y flexible.</p>
@@ -2215,7 +2271,36 @@ html.has-sheet { overflow: hidden; }
       'hero.hint': 'Deslizá para descubrir',
       'about.eyebrow': 'Nosotros',
       'about.title': 'Una gran fábrica, especializada en poliuretano.',
-      'about.lead': 'Estamos en Paraguay. Elaboramos barras y ruedas, y recubrimos ruedas de montacargas y otras piezas para que cada componente vuelva a estar listo para trabajar.',
+      'about.lead': 'Desde el corazón de Paraguay fabricamos, recubrimos y renovamos piezas de poliuretano para la industria. Atendemos clientes en varios países de América del Sur y enviamos a cualquier país del mundo.',
+      'about.k1.v': 'Desde 2020',
+      'about.k1.d': 'Creciendo cada año en volumen y capacidad.',
+      'about.k2.v': 'Corazón de Paraguay',
+      'about.k2.d': 'Planta propia en Asunción, en el centro del continente.',
+      'about.k3.v': 'América del Sur',
+      'about.k3.d': 'Clientes en varios países de la región.',
+      'about.k4.v': 'Todo el mundo',
+      'about.k4.d': 'Enviamos a cualquier país, con logística propia.',
+      'about.who.title': 'Quiénes somos',
+      'about.who.body': 'Una fábrica dedicada al poliuretano, con equipo técnico propio. Estudiamos cada pieza, elegimos la formulación y la dureza para su trabajo y la entregamos lista para montar.',
+      'about.do.title': 'Todo lo que hacemos en poliuretano',
+      'about.do.note': 'Las piezas de Servicios son solo una parte. Si lo que necesitás no está en la lista, lo desarrollamos con vos.',
+      'about.do1.t': 'Barras y planchas',
+      'about.do1.d': 'Material de partida en distintas durezas para mecanizar piezas propias.',
+      'about.do2.t': 'Ruedas nuevas y recubiertas',
+      'about.do2.d': 'De carga, de montacargas y de equipos especiales.',
+      'about.do3.t': 'Recubrimiento de rodillos',
+      'about.do3.d': 'Transporte, arrastre, presión, imprenta y tambores de cinta.',
+      'about.do4.t': 'Piezas a medida',
+      'about.do4.d': 'Topes, guías, bujes, raspadores y juntas, desde un plano o una muestra.',
+      'about.do5.t': 'Revestimientos antidesgaste',
+      'about.do5.d': 'Tolvas, canaletas, chutes y placas que reciben golpes y roce.',
+      'about.do6.t': 'Desarrollo de piezas especiales',
+      'about.do6.d': 'Estudiamos el problema y proponemos la pieza y la formulación.',
+      'about.how.title': 'Cómo trabajamos',
+      'about.how1': 'Evaluamos la pieza, su uso y su desgaste.',
+      'about.how2': 'Elegimos la formulación y la dureza.',
+      'about.how3': 'Fabricamos o recubrimos en nuestra planta.',
+      'about.how4': 'Controlamos las medidas y la entregamos con logística propia.',
       'about.pu.title': '¿Qué es el poliuretano?',
       'about.pu.body': 'Un material que puede fabricarse con distintas durezas y propiedades. En piezas industriales se usa para crear componentes o recubrir superficies que necesitan una capa resistente y flexible.',
       'about.where.title': 'Dónde trabajan nuestras piezas',
@@ -2573,7 +2658,36 @@ html.has-sheet { overflow: hidden; }
       'hero.hint': 'Role para descobrir',
       'about.eyebrow': 'Sobre nós',
       'about.title': 'Uma grande fábrica, especializada em poliuretano.',
-      'about.lead': 'Estamos no Paraguai. Produzimos barras e rodas e revestimos rodas de empilhadeira e outras peças para que cada componente volte a estar pronto para trabalhar.',
+      'about.lead': 'Do coração do Paraguai, fabricamos, revestimos e renovamos peças de poliuretano para a indústria. Atendemos clientes em vários países da América do Sul e enviamos para qualquer país do mundo.',
+      'about.k1.v': 'Desde 2020',
+      'about.k1.d': 'Crescendo a cada ano em volume e capacidade.',
+      'about.k2.v': 'Coração do Paraguai',
+      'about.k2.d': 'Fábrica própria em Assunção, no centro do continente.',
+      'about.k3.v': 'América do Sul',
+      'about.k3.d': 'Clientes em vários países da região.',
+      'about.k4.v': 'O mundo todo',
+      'about.k4.d': 'Enviamos para qualquer país, com logística própria.',
+      'about.who.title': 'Quem somos',
+      'about.who.body': 'Uma fábrica dedicada ao poliuretano, com equipe técnica própria. Estudamos cada peça, escolhemos a formulação e a dureza para o seu trabalho e entregamos pronta para montar.',
+      'about.do.title': 'Tudo o que fazemos em poliuretano',
+      'about.do.note': 'As peças de Serviços são só uma parte. Se o que você precisa não está na lista, desenvolvemos com você.',
+      'about.do1.t': 'Barras e placas',
+      'about.do1.d': 'Matéria-prima em várias durezas para usinar peças próprias.',
+      'about.do2.t': 'Rodas novas e revestidas',
+      'about.do2.d': 'De carga, de empilhadeira e de equipamentos especiais.',
+      'about.do3.t': 'Revestimento de rolos',
+      'about.do3.d': 'Transporte, tração, pressão, gráfica e tambores de correia.',
+      'about.do4.t': 'Peças sob medida',
+      'about.do4.d': 'Batentes, guias, buchas, raspadores e juntas, a partir de um desenho ou amostra.',
+      'about.do5.t': 'Revestimentos antidesgaste',
+      'about.do5.d': 'Tremonhas, calhas, chutes e placas que recebem impacto e atrito.',
+      'about.do6.t': 'Desenvolvimento de peças especiais',
+      'about.do6.d': 'Estudamos o problema e propomos a peça e a formulação.',
+      'about.how.title': 'Como trabalhamos',
+      'about.how1': 'Avaliamos a peça, o uso e o desgaste.',
+      'about.how2': 'Escolhemos a formulação e a dureza.',
+      'about.how3': 'Fabricamos ou revestimos na nossa fábrica.',
+      'about.how4': 'Conferimos as medidas e entregamos com logística própria.',
       'about.pu.title': 'O que é o poliuretano?',
       'about.pu.body': 'Um material que pode ser fabricado com diferentes durezas e propriedades. Em peças industriais, é usado para criar componentes ou revestir superfícies que precisam de uma camada resistente e flexível.',
       'about.where.title': 'Onde nossas peças trabalham',
@@ -2931,7 +3045,36 @@ html.has-sheet { overflow: hidden; }
       'hero.hint': 'Scroll to explore',
       'about.eyebrow': 'About',
       'about.title': 'A large factory that specialises in polyurethane.',
-      'about.lead': 'We are based in Paraguay. We make bars and wheels and coat forklift wheels and other parts so every component is ready to work again.',
+      'about.lead': 'From the heart of Paraguay we make, coat and renew polyurethane parts for industry. We serve customers in several South American countries and ship to any country in the world.',
+      'about.k1.v': 'Since 2020',
+      'about.k1.d': 'Growing every year in volume and capacity.',
+      'about.k2.v': 'Heart of Paraguay',
+      'about.k2.d': 'Our own plant in Asunción, at the centre of the continent.',
+      'about.k3.v': 'South America',
+      'about.k3.d': 'Customers in several countries across the region.',
+      'about.k4.v': 'Worldwide',
+      'about.k4.d': 'We ship to any country, with our own logistics.',
+      'about.who.title': 'Who we are',
+      'about.who.body': 'A factory devoted to polyurethane, with its own technical team. We study each part, choose the formulation and hardness for its job and deliver it ready to fit.',
+      'about.do.title': 'Everything we do in polyurethane',
+      'about.do.note': 'The parts in Services are just a sample. If what you need is not on the list, we develop it with you.',
+      'about.do1.t': 'Bars and sheets',
+      'about.do1.d': 'Stock in several hardnesses to machine your own parts.',
+      'about.do2.t': 'New and recoated wheels',
+      'about.do2.d': 'Load, forklift and special-equipment wheels.',
+      'about.do3.t': 'Roller coating',
+      'about.do3.d': 'Conveying, drive, pressure, printing and belt pulleys.',
+      'about.do4.t': 'Custom parts',
+      'about.do4.d': 'Stops, guides, bushings, scrapers and seals, from a drawing or a sample.',
+      'about.do5.t': 'Wear linings',
+      'about.do5.d': 'Hoppers, chutes, troughs and plates that take impact and abrasion.',
+      'about.do6.t': 'Special part development',
+      'about.do6.d': 'We study the problem and propose the part and the formulation.',
+      'about.how.title': 'How we work',
+      'about.how1': 'We assess the part, its job and its wear.',
+      'about.how2': 'We choose the formulation and hardness.',
+      'about.how3': 'We make or coat it in our plant.',
+      'about.how4': 'We check dimensions and deliver with our own logistics.',
       'about.pu.title': 'What is polyurethane?',
       'about.pu.body': 'A material that can be made in different hardnesses and properties. In industrial parts it is used to make components or to coat surfaces that need a tough, flexible layer.',
       'about.where.title': 'Where our parts work',

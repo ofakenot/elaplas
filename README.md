@@ -23,6 +23,11 @@ Para trocar um ícone, substitua o `<svg>` dentro do `a.nimbus-item`; o texto ve
 
 ## Nosotros (#nosotros)
 
+Abre com 4 destaques em vidro (desde 2020, coração do Paraguai, clientes na América do Sul, envios para o mundo
+todo) e o painel com: quem somos, tudo o que fazemos em poliuretano (6 capacidades, com o aviso de que as peças de
+Serviços são só uma parte e link para o formulário), como trabalhamos (4 passos), o que é o poliuretano e onde as
+peças trabalham. Textos nas chaves `about.*`.
+
 Seção logo abaixo do hero: quem é a Elaplas e, em linhas separadas por filetes, o que é o poliuretano e os
 setores onde as peças trabalham (lista numerada).
 Fecha com "Nuestra evolución": barras ano a ano desde 2020 (toneladas de poliuretano processadas), em 3D com
