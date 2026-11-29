@@ -25,19 +25,17 @@ Para trocar um ícone, substitua o `<svg>` dentro do `a.nimbus-item`; o texto ve
 
 Seção logo abaixo do hero: quem é a Elaplas e, em linhas separadas por filetes, o que é o poliuretano e os
 setores onde as peças trabalham (lista numerada).
-Fecha com "Un año en el taller", um gráfico de um ano de produção (port em JS puro do ContributionSkyline,
-sem React): abre plano em 2D e sobe para 3D quando entra na tela. Botão 2D/3D, arrastar para girar,
-duplo clique para voltar, cursor ou setas mostram o dia, e a legenda destaca um nível. No celular
-o ano corre de cima para baixo, para o desenho ficar maior que os números.
+Fecha com "Nuestra evolución": barras ano a ano desde 2020 (toneladas de poliuretano processadas), em 3D com
+botão 2D. As barras sobem quando o gráfico aparece; passar o mouse, tocar ou usar as setas mostra o ano e a variação
+sobre o ano anterior. Embaixo: crescimento desde 2020, total do último ano fechado e crescimento médio anual
+(calculados sozinhos).
 
-Os dados ficam no bloco `<script type="application/json" id="skyline-data">`. Vazio (`[]`), o gráfico mostra
-dados de exemplo gerados. Para usar o registro real, preencha com um item por dia:
+Os números ficam no bloco `<script type="application/json" id="growth-data">`. **Os valores atuais são de exemplo;
+troque pelos reais.** Um item por ano; `"partial": true` marca o ano em andamento (barra tracejada e nota "*"):
 
 ```json
-[{"date":"2026-01-05","count":12},{"date":"2026-01-06","count":8}]
+[{"year":2020,"t":42},{"year":2021,"t":61},{"year":2026,"t":231,"partial":true}]
 ```
-
-Dias ausentes contam como zero. Totais, dia com mais peças e sequências são calculados sozinhos.
 
 ## Serviços (#servicios)
 
