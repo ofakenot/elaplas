@@ -122,6 +122,5 @@ Basta abrir o `index.html` no navegador. Para testar no celular pela rede, `pyth
 
 ## Telas grandes
 
-A largura do conteúdo vem da variável `--wrap`: 1180px até 1600px de tela, depois até 1560px (82% da tela) e,
-acima de 2200px, até 1840px. Nessas telas os títulos, textos, fotos das peças e o Sobre nós também crescem
-(bloco "Large desktop" no fim do CSS).
+A largura do conteúdo vem da variável `--wrap`: 1180px até 1600px de tela e até 1360px acima disso.
+Os tamanhos de texto não mudam.

@@ -1520,33 +1520,10 @@ html.has-sheet { overflow: hidden; }
   .ab2__caps li { font-size: 16px; }
 }
 
-/* ============ Large desktop: let the content fill wide screens ============ */
+/* ============ Large desktop: a little wider, same type ============ */
 @media (min-width: 1600px) {
-  :root { --wrap: min(1560px, 82vw); }
-  .services__head { max-width: 980px; }
-  .services__title { font-size: clamp(80px, 5vw, 112px); }
-  .services__lead, .about .services__lead { font-size: clamp(21px, 1.25vw, 26px); max-width: 980px; }
-  .svc-card--part { min-height: 500px; padding: clamp(56px, 3.6vw, 88px); }
-  .svc-card__media { height: clamp(340px, 22vw, 520px); }
-  .svc-card--part .svc-card__text { max-width: 640px; }
-  .svc-card--part .svc-card__title { font-size: clamp(40px, 2.6vw, 56px); }
-  .svc-card--part .svc-card__body { font-size: clamp(19px, 1.1vw, 23px); }
-  .ab2__big { font-size: clamp(28px, 1.8vw, 38px); }
-  .ab2__facts strong { font-size: clamp(26px, 1.7vw, 36px); }
-  .ab2__facts span, .ab2__note { font-size: 17px; }
-  .ab2__caps li { font-size: 21px; padding: 15px 0; }
-  .ab2__secs li { font-size: 16px; padding: 10px 18px; }
-  .loc__fact strong { font-size: clamp(28px, 1.7vw, 36px); }
-  .loc__fact span { font-size: 18px; }
-  .gr__title { font-size: clamp(32px, 2vw, 42px); }
-  .gr__stats dd { font-size: clamp(44px, 2.8vw, 60px); }
-  .contact__step-title { font-size: 22px; }
-  .contact__step-body { font-size: 18px; }
-}
-@media (min-width: 2200px) {
-  :root { --wrap: min(1840px, 78vw); }
-  .services__head { max-width: 1280px; }
-  .services__lead, .about .services__lead { max-width: 1080px; }
+  :root { --wrap: min(1360px, 80vw); }
+  .svc-card--part .svc-card__text { max-width: 520px; }
 }
 </style>
 </head>
