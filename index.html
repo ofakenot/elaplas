@@ -1483,6 +1483,42 @@ html.has-sheet { overflow: hidden; }
   .ab-step__n { grid-row: 1 / span 2; margin: 0; }
   .ab-secs { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ============ Nosotros · pared back ============ */
+.ab2 {
+  margin-bottom: clamp(20px, 3vw, 32px); padding: clamp(28px, 4vw, 56px);
+  background: var(--glass-bg); border: 1px solid var(--glass-rim); border-radius: var(--glass-radius);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow);
+}
+.ab2 ul { list-style: none; margin: 0; padding: 0; }
+.ab2 .ab2__facts { padding-bottom: clamp(28px, 3.6vw, 44px); }
+.ab2__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-bottom: clamp(28px, 3.6vw, 44px); border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.ab2__facts li { display: grid; gap: 6px; align-content: start; }
+.ab2__facts strong { font-size: clamp(20px, 2vw, 26px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; color: var(--orange-text); }
+.ab2__facts span { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.ab2__body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); padding: clamp(28px, 3.6vw, 44px) 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.ab2__k { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); }
+.ab2__big { margin: 0; font-size: clamp(21px, 2.1vw, 28px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.35; color: var(--ink); }
+.ab2__caps li { padding: 12px 0; border-top: 1px solid rgba(0, 0, 0, 0.07); font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
+.ab2__caps li:first-child { border-top: 0; padding-top: 0; }
+.ab2__note { margin: 16px 0 0; font-size: 15px; color: var(--ink-2); }
+.ab2__note a { font-weight: 600; color: var(--orange-text); text-decoration: none; white-space: nowrap; }
+.ab2__note a::after { content: " →"; }
+.ab2__note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ab2__secs { padding-top: clamp(24px, 3vw, 36px); }
+.ab2__secs ul { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.ab2__secs li { padding: 8px 14px; border-radius: 980px; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(0, 0, 0, 0.06); font-size: 14px; color: var(--ink); }
+@media (max-width: 900px) {
+  .ab2__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ab2__body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ab2 { padding: 24px 20px; }
+  .ab2__facts { gap: 18px 14px; }
+  .ab2__facts strong { font-size: 18px; }
+  .ab2__facts span { font-size: 13px; }
+  .ab2__caps li { font-size: 16px; }
+}
 </style>
 </head>
 <body>
@@ -1673,39 +1709,22 @@ html.has-sheet { overflow: hidden; }
           <p class="services__lead" data-i18n="about.lead" data-reveal data-reveal-color="#1d1d1f" data-reveal-stagger="0.05">Desde el corazón de Paraguay fabricamos, recubrimos y renovamos piezas de poliuretano para la industria. Atendemos clientes en varios países de América del Sur y enviamos a cualquier país del mundo.</p>
         </header>
 
-        <ul class="ab-facts"><li class="ab-fact"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg></span><strong data-i18n="about.k1.v">Desde 2020</strong><span data-i18n="about.k1.d">Creciendo cada año en volumen y capacidad.</span></li><li class="ab-fact"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><strong data-i18n="about.k2.v">Corazón de Paraguay</strong><span data-i18n="about.k2.d">Planta propia en Asunción, en el centro del continente.</span></li><li class="ab-fact"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><strong data-i18n="about.k3.v">América del Sur</strong><span data-i18n="about.k3.d">Clientes en varios países de la región.</span></li><li class="ab-fact"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><strong data-i18n="about.k4.v">Todo el mundo</strong><span data-i18n="about.k4.d">Enviamos a cualquier país, con logística propia.</span></li></ul>
-
-        <div class="ab-intro">
-          <article class="ab-card">
-            <h3 class="ab-kicker" data-i18n="about.who.title">Quiénes somos</h3>
-            <p class="ab-big" data-i18n="about.who.body">Una fábrica dedicada al poliuretano, con equipo técnico propio. Estudiamos cada pieza, elegimos la formulación y la dureza para su trabajo y la entregamos lista para montar.</p>
-          </article>
-          <article class="ab-card ab-card--soft">
-            <h3 class="ab-kicker" data-i18n="about.pu.title">¿Qué es el poliuretano?</h3>
-            <p class="ab-big" data-i18n="about.pu.body">Un material que puede fabricarse con distintas durezas y propiedades. En piezas industriales se usa para crear componentes o recubrir superficies que necesitan una capa resistente y flexible.</p>
-          </article>
-        </div>
-
-        <div class="ab-block">
-          <header class="ab-block__head">
-            <h3 class="ab-block__title" data-i18n="about.do.title">Todo lo que hacemos en poliuretano</h3>
-            <p class="ab-block__lead" data-i18n="about.do.lead">Las seis piezas de Servicios son solo el comienzo.</p>
-          </header>
-          <ul class="ab-caps"><li class="ab-cap"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg></span><h4 data-i18n="about.do1.t">Barras y planchas</h4><p data-i18n="about.do1.d">Material de partida en distintas durezas para mecanizar piezas propias.</p></li><li class="ab-cap"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><h4 data-i18n="about.do2.t">Ruedas nuevas y recubiertas</h4><p data-i18n="about.do2.d">De carga, de montacargas y de equipos especiales.</p></li><li class="ab-cap"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="16" height="6" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="16" width="4" height="6" rx="1"/></svg></span><h4 data-i18n="about.do3.t">Recubrimiento de rodillos</h4><p data-i18n="about.do3.d">Transporte, arrastre, presión, imprenta y tambores de cinta.</p></li><li class="ab-cap"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/></svg></span><h4 data-i18n="about.do4.t">Piezas a medida</h4><p data-i18n="about.do4.d">Topes, guías, bujes, raspadores y juntas, desde un plano o una muestra.</p></li><li class="ab-cap"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><h4 data-i18n="about.do5.t">Revestimientos antidesgaste</h4><p data-i18n="about.do5.d">Tolvas, canaletas, chutes y placas que reciben golpes y roce.</p></li><li class="ab-cap"><span class="ab-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span><h4 data-i18n="about.do6.t">Desarrollo de piezas especiales</h4><p data-i18n="about.do6.d">Estudiamos el problema y proponemos la pieza y la formulación.</p></li></ul>
-          <div class="ab-note">
-            <p data-i18n="about.do.note">Las piezas de Servicios son solo una parte. Si lo que necesitás no está en la lista, lo desarrollamos con vos.</p>
-            <a class="btn btn--primary" href="#contacto" data-i18n="hero.cta.primary">Solicitar evaluación</a>
+        <div class="ab2">
+          <ul class="ab2__facts"><li><strong data-i18n="about.k1.v">Desde 2020</strong><span data-i18n="about.k1.d">Creciendo cada año en volumen y capacidad.</span></li><li><strong data-i18n="about.k2.v">Corazón de Paraguay</strong><span data-i18n="about.k2.d">Planta propia en Asunción, en el centro del continente.</span></li><li><strong data-i18n="about.k3.v">América del Sur</strong><span data-i18n="about.k3.d">Clientes en varios países de la región.</span></li><li><strong data-i18n="about.k4.v">Todo el mundo</strong><span data-i18n="about.k4.d">Enviamos a cualquier país, con logística propia.</span></li></ul>
+          <div class="ab2__body">
+            <div class="ab2__who">
+              <h3 class="ab2__k" data-i18n="about.who.title">Quiénes somos</h3>
+              <p class="ab2__big" data-i18n="about.who.body">Una fábrica dedicada al poliuretano, con equipo técnico propio. Estudiamos cada pieza, elegimos la formulación y la dureza para su trabajo y la entregamos lista para montar.</p>
+            </div>
+            <div class="ab2__do">
+              <h3 class="ab2__k" data-i18n="about.do.title">Todo lo que hacemos en poliuretano</h3>
+              <ul class="ab2__caps"><li data-i18n="about.do1.t">Barras y planchas</li><li data-i18n="about.do2.t">Ruedas nuevas y recubiertas</li><li data-i18n="about.do3.t">Recubrimiento de rodillos</li><li data-i18n="about.do4.t">Piezas a medida</li><li data-i18n="about.do5.t">Revestimientos antidesgaste</li><li data-i18n="about.do6.t">Desarrollo de piezas especiales</li></ul>
+              <p class="ab2__note"><span data-i18n="about.do.lead">Las seis piezas de Servicios son solo el comienzo.</span> <a href="#contacto" data-i18n="hero.cta.primary">Solicitar evaluación</a></p>
+            </div>
           </div>
-        </div>
-
-        <div class="ab-pair">
-          <div class="ab-block">
-            <header class="ab-block__head"><h3 class="ab-block__title" data-i18n="about.how.title">Cómo trabajamos</h3></header>
-            <ol class="ab-steps"><li class="ab-step"><span class="ab-step__n">1</span><h4 data-i18n="about.how1.t">Evaluar</h4><p data-i18n="about.how1">Evaluamos la pieza, su uso y su desgaste.</p></li><li class="ab-step"><span class="ab-step__n">2</span><h4 data-i18n="about.how2.t">Formular</h4><p data-i18n="about.how2">Elegimos la formulación y la dureza.</p></li><li class="ab-step"><span class="ab-step__n">3</span><h4 data-i18n="about.how3.t">Fabricar</h4><p data-i18n="about.how3">Fabricamos o recubrimos en nuestra planta.</p></li><li class="ab-step"><span class="ab-step__n">4</span><h4 data-i18n="about.how4.t">Entregar</h4><p data-i18n="about.how4">Controlamos las medidas y la entregamos con logística propia.</p></li></ol>
-          </div>
-          <div class="ab-block">
-            <header class="ab-block__head"><h3 class="ab-block__title" data-i18n="about.where.title">Dónde trabajan nuestras piezas</h3></header>
-            <ul class="ab-secs"><li><span class="ab-sec__n">01</span><span data-i18n="form.o.sector.logistica">Logística y depósitos</span></li><li><span class="ab-sec__n">02</span><span data-i18n="form.o.sector.mineria">Minería, canteras y áridos</span></li><li><span class="ab-sec__n">03</span><span data-i18n="form.o.sector.agro">Agro y agroindustria</span></li><li><span class="ab-sec__n">04</span><span data-i18n="form.o.sector.industria">Metal, papel e imprenta</span></li><li><span class="ab-sec__n">05</span><span data-i18n="form.o.sector.alimentos">Alimentos y bebidas</span></li><li><span class="ab-sec__n">06</span><span data-i18n="form.o.sector.construccion">Construcción y manufactura</span></li></ul>
+          <div class="ab2__secs">
+            <h3 class="ab2__k" data-i18n="about.where.title">Dónde trabajan nuestras piezas</h3>
+            <ul><li data-i18n="form.o.sector.logistica">Logística y depósitos</li><li data-i18n="form.o.sector.mineria">Minería, canteras y áridos</li><li data-i18n="form.o.sector.agro">Agro y agroindustria</li><li data-i18n="form.o.sector.industria">Metal, papel e imprenta</li><li data-i18n="form.o.sector.alimentos">Alimentos y bebidas</li><li data-i18n="form.o.sector.construccion">Construcción y manufactura</li></ul>
           </div>
         </div>
 
