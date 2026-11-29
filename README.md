@@ -24,7 +24,7 @@ Para trocar um ícone, substitua o `<svg>` dentro do `a.nimbus-item`; o texto ve
 ## Nosotros (#nosotros)
 
 Um único painel de vidro, sem ícones: 4 destaques só em texto (desde 2020, coração do Paraguai, América do Sul,
-mundo todo); em duas colunas, "Quem somos" (frase grande) e "Tudo o que fazemos em poliuretano" (6 linhas curtas +
+mundo todo); em duas colunas, "Quem somos" (frase grande e, embaixo, uma fileira com fotos de 4 peças: roda, polia, batente, rolo) e "Tudo o que fazemos em poliuretano" (6 linhas curtas +
 link para o formulário); embaixo, os setores em pílulas. Textos nas chaves `about.*`.
 
 Fecha com "Nuestra evolución": barras ano a ano desde 2020 (toneladas de poliuretano processadas), em 3D com

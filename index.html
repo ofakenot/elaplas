@@ -1520,6 +1520,22 @@ html.has-sheet { overflow: hidden; }
   .ab2__caps li { font-size: 16px; }
 }
 
+
+/* Nosotros · part lineup under "Quiénes somos" */
+.ab2__who { display: flex; flex-direction: column; }
+.ab2__show {
+  position: relative; margin-top: auto; padding-top: clamp(28px, 3vw, 40px);
+  display: grid; grid-template-columns: 0.9fr 0.9fr 1fr 1.25fr; align-items: end; gap: clamp(8px, 1.2vw, 18px);
+  min-height: 200px;
+}
+.ab2__show::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
+  border-radius: 22px; background: linear-gradient(180deg, rgba(242, 107, 29, 0.10), rgba(242, 107, 29, 0.03));
+}
+.ab2__show img { position: relative; display: block; width: 100%; height: clamp(120px, 12vw, 170px); object-fit: contain; object-position: bottom; padding: 0 0 14px; filter: drop-shadow(0 14px 14px rgba(60, 30, 10, 0.14)); }
+@media (max-width: 900px) { .ab2__show { margin-top: 28px; padding-top: 0; min-height: 0; } }
+@media (max-width: 560px) { .ab2__show img { height: 84px; padding-bottom: 10px; } }
+
 /* ============ Large desktop: a little wider, same type ============ */
 @media (min-width: 1600px) {
   :root { --wrap: min(1360px, 80vw); }
@@ -1721,6 +1737,12 @@ html.has-sheet { overflow: hidden; }
             <div class="ab2__who">
               <h3 class="ab2__k" data-i18n="about.who.title">Quiénes somos</h3>
               <p class="ab2__big" data-i18n="about.who.body">Una fábrica dedicada al poliuretano, con equipo técnico propio. Estudiamos cada pieza, elegimos la formulación y la dureza para su trabajo y la entregamos lista para montar.</p>
+              <div class="ab2__show" aria-hidden="true">
+                <img src="media/servicios/rueda.webp" alt="" loading="lazy" decoding="async">
+                <img src="media/servicios/polea.webp" alt="" loading="lazy" decoding="async">
+                <img src="media/servicios/tope.webp" alt="" loading="lazy" decoding="async">
+                <img src="media/servicios/rodillo.webp" alt="" loading="lazy" decoding="async">
+              </div>
             </div>
             <div class="ab2__do">
               <h3 class="ab2__k" data-i18n="about.do.title">Todo lo que hacemos en poliuretano</h3>
