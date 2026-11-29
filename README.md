@@ -58,9 +58,11 @@ Títulos com `data-reveal` ganham a animação de bloco.
 
 ## Onde estamos + certificações (#ubicacion)
 
-Entre Serviços e Contato. Mapa da América do Sul em SVG (formas dos países do world-atlas 50m, Natural Earth,
-domínio público), Paraguai em laranja, pino em Assunção e rotas animadas saindo da fábrica, incluindo rotas que saem
-do continente ("Envios a qualquer país"). O card "Asunción, Paraguay" cresce ao passar o mouse (ou ao tocar no
+Entre Serviços e Contato. Mapa 3D da América do Sul (three.js, o mesmo de `media/vendor`, carregado quando a
+seção se aproxima): continente branco em relevo modelado (Andes, planaltos), Paraguai elevado em laranja, sombra suave
+e pino com etiqueta "Planta Elaplas · Asunción". Gira de leve e acompanha o mouse. As formas vêm dos países do
+world-atlas 50m (Natural Earth, domínio público), guardadas no SVG de reserva, que aparece quando não há WebGL.
+O card "Asunción, Paraguay" cresce ao passar o mouse (ou ao tocar no
 celular) e vira um mapa de ruas estilizado com coordenadas e link para o Google Maps. Ao lado: fábrica em Assunção,
 clientes na América do Sul, logística própria para qualquer país. Embaixo, selos ISO 9001, 14001 e 45001
 (confirmar com a Elaplas quais certificações valem). Textos nas chaves `loc.*` e `iso.*`.
