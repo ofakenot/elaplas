@@ -1536,6 +1536,14 @@ html.has-sheet { overflow: hidden; }
 @media (max-width: 900px) { .ab2__show { margin-top: 28px; padding-top: 0; min-height: 0; } }
 @media (max-width: 560px) { .ab2__show img { height: 84px; padding-bottom: 10px; } }
 
+
+/* Footer on desktop: logo left, links and icons right; bar split left/right */
+@media (min-width: 761px) {
+  .foot__inner { flex-direction: row; justify-content: space-between; align-items: center; gap: 24px 40px; text-align: left; }
+  .foot__nav { margin-left: auto; }
+  .foot__bar { flex-direction: row; justify-content: space-between; text-align: left; }
+}
+
 /* ============ Large desktop: a little wider, same type ============ */
 @media (min-width: 1600px) {
   :root { --wrap: min(1360px, 80vw); }
