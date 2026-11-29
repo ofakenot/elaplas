@@ -379,7 +379,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   padding: clamp(96px, 12vw, 168px) var(--gutter) clamp(96px, 12vw, 160px);
   scroll-margin-top: 0;
 }
-.services__inner { max-width: 1180px; margin: 0 auto; }
+.services__inner { max-width: var(--wrap, 1180px); margin: 0 auto; }
 
 .services__head { max-width: 760px; margin-bottom: clamp(48px, 6vw, 80px); }
 .services__eyebrow {
@@ -524,7 +524,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   padding: clamp(96px, 12vw, 168px) var(--gutter);
 }
 .contact__inner {
-  max-width: 1180px;
+  max-width: var(--wrap, 1180px);
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
@@ -719,7 +719,7 @@ select.lf-input:invalid { color: #a1a1a6; }
    NOSOTROS · company facts + Contribution Skyline
    ========================================================= */
 .about { background: var(--paper); padding: clamp(96px, 12vw, 168px) var(--gutter); }
-.about__inner { max-width: 1180px; margin: 0 auto; }
+.about__inner { max-width: var(--wrap, 1180px); margin: 0 auto; }
 .about__spec { border-top: 1px solid rgba(0, 0, 0, 0.12); margin-bottom: clamp(72px, 9vw, 120px); }
 .about__row {
   display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(32px, 5vw, 80px);
@@ -1002,7 +1002,7 @@ body::before {
 
 /* footer: one floating glass card */
 .foot { background: transparent; padding: 0 var(--gutter) clamp(20px, 3vw, 32px); }
-.foot__card { max-width: 1180px; margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 56px) 24px; }
+.foot__card { max-width: var(--wrap, 1180px); margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 56px) 24px; }
 .foot__bar { border-top-color: rgba(0, 0, 0, 0.08); }
 
 @media (max-width: 760px) {
@@ -1162,7 +1162,7 @@ html.has-sheet { overflow: hidden; }
 
 /* ============ UBICACIÓN + CERTIFICACIONES ============ */
 .loc { position: relative; padding: clamp(96px, 12vw, 168px) var(--gutter) clamp(72px, 9vw, 120px); }
-.loc__inner { max-width: 1180px; margin: 0 auto; }
+.loc__inner { max-width: var(--wrap, 1180px); margin: 0 auto; }
 .loc__grid { margin-top: clamp(20px, 3vw, 32px); }
 .loc__map, .loc__facts, .iso {
   background: var(--glass-bg); border: 1px solid var(--glass-rim); border-radius: var(--glass-radius);
@@ -1518,6 +1518,35 @@ html.has-sheet { overflow: hidden; }
   .ab2__facts strong { font-size: 18px; }
   .ab2__facts span { font-size: 13px; }
   .ab2__caps li { font-size: 16px; }
+}
+
+/* ============ Large desktop: let the content fill wide screens ============ */
+@media (min-width: 1600px) {
+  :root { --wrap: min(1560px, 82vw); }
+  .services__head { max-width: 980px; }
+  .services__title { font-size: clamp(80px, 5vw, 112px); }
+  .services__lead, .about .services__lead { font-size: clamp(21px, 1.25vw, 26px); max-width: 980px; }
+  .svc-card--part { min-height: 500px; padding: clamp(56px, 3.6vw, 88px); }
+  .svc-card__media { height: clamp(340px, 22vw, 520px); }
+  .svc-card--part .svc-card__text { max-width: 640px; }
+  .svc-card--part .svc-card__title { font-size: clamp(40px, 2.6vw, 56px); }
+  .svc-card--part .svc-card__body { font-size: clamp(19px, 1.1vw, 23px); }
+  .ab2__big { font-size: clamp(28px, 1.8vw, 38px); }
+  .ab2__facts strong { font-size: clamp(26px, 1.7vw, 36px); }
+  .ab2__facts span, .ab2__note { font-size: 17px; }
+  .ab2__caps li { font-size: 21px; padding: 15px 0; }
+  .ab2__secs li { font-size: 16px; padding: 10px 18px; }
+  .loc__fact strong { font-size: clamp(28px, 1.7vw, 36px); }
+  .loc__fact span { font-size: 18px; }
+  .gr__title { font-size: clamp(32px, 2vw, 42px); }
+  .gr__stats dd { font-size: clamp(44px, 2.8vw, 60px); }
+  .contact__step-title { font-size: 22px; }
+  .contact__step-body { font-size: 18px; }
+}
+@media (min-width: 2200px) {
+  :root { --wrap: min(1840px, 78vw); }
+  .services__head { max-width: 1280px; }
+  .services__lead, .about .services__lead { max-width: 1080px; }
 }
 </style>
 </head>
