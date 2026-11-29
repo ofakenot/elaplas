@@ -56,6 +56,15 @@ Sem WebGL, aparece o desenho SVG antigo.
 Os textos ficam nas chaves `sheet.*` (ES/PT/EN). As durezas são valores de referência do setor, com aviso no card.
 Títulos com `data-reveal` ganham a animação de bloco.
 
+## Onde estamos + certificações (#ubicacion)
+
+Entre Serviços e Contato. Mapa da América do Sul em SVG (formas dos países do world-atlas 50m, Natural Earth,
+domínio público), Paraguai em laranja, pino em Assunção e rotas animadas saindo da fábrica, incluindo rotas que saem
+do continente ("Envios a qualquer país"). O card "Asunción, Paraguay" cresce ao passar o mouse (ou ao tocar no
+celular) e vira um mapa de ruas estilizado com coordenadas e link para o Google Maps. Ao lado: fábrica em Assunção,
+clientes na América do Sul, logística própria para qualquer país. Embaixo, selos ISO 9001, 14001 e 45001
+(confirmar com a Elaplas quais certificações valem). Textos nas chaves `loc.*` e `iso.*`.
+
 ## Contato (#contacto)
 
 Formulário em 3 passos para os interessados (port em JS puro do MultiStepForm da PrequelUI, sem React):
