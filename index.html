@@ -1650,13 +1650,13 @@ html.has-sheet { overflow: hidden; }
   position: fixed; right: calc(20px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 60;
   display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
   background: #25d366; color: #fff; text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.7), 0 14px 28px -10px rgba(16, 120, 60, 0.55);
+  box-shadow: 0 10px 22px -8px rgba(16, 120, 60, 0.5);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.3s var(--ease);
 }
 .wa-fab:hover { transform: translateY(-2px) scale(1.04); }
 .wa-fab:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 html.has-sheet .wa-fab { opacity: 0; pointer-events: none; }
-@media (max-width: 560px) { .wa-fab { width: 50px; height: 50px; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); } .wa-fab svg { width: 24px; height: 24px; } }
+@media (max-width: 560px) { .wa-fab { width: 42px; height: 42px; right: calc(14px + env(safe-area-inset-right)); bottom: calc(14px + env(safe-area-inset-bottom)); } .wa-fab svg { width: 21px; height: 21px; } }
 @media (prefers-reduced-motion: reduce) { .wa-fab { transition: none; } }
 
 /* ============ Large desktop: a little wider, same type ============ */
