@@ -133,3 +133,9 @@ Basta abrir o `index.html` no navegador. Para testar no celular pela rede, `pyth
 
 A largura do conteúdo vem da variável `--wrap`: 1180px até 1600px de tela e até 1360px acima disso.
 Os tamanhos de texto não mudam.
+
+## Botão flutuante de WhatsApp
+
+Botão verde pequeno fixo no canto inferior direito (`#wa-fab`), em todas as páginas e tamanhos de tela. Abre o
+WhatsApp +44 7902 868914 com uma saudação no idioma da página (`wa.msg`). Some enquanto uma ficha de peça está
+aberta. Para trocar o número, edite `data-wa` e `href` no `<a id="wa-fab">`.
