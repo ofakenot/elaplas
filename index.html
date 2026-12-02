@@ -1613,6 +1613,37 @@ html.has-sheet { overflow: hidden; }
   .ab2__secs li { font-size: 15px; padding: 11px 0; }
 }
 
+
+/* Part sheet · quote form */
+.ps__form { margin-top: 16px; padding: clamp(22px, 2.6vw, 32px); border-radius: 24px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(242, 107, 29, 0.22), 0 20px 40px -24px rgba(232, 92, 14, 0.45); }
+.ps__form-title { margin: 0; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.025em; }
+.ps__form-desc { margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
+.ps__form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin-top: 20px; }
+.ps__fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600; color: var(--ink); }
+.ps__fld--wide { grid-column: 1 / -1; }
+.ps__fld .lf-input { font-weight: 400; }
+.ps__fld textarea.lf-input { min-height: 88px; }
+.ps__need { border: 0; margin: 0; padding: 0; }
+.ps__need legend { padding: 0; margin-bottom: 6px; }
+.ps__need { display: flex; flex-direction: column; }
+.ps__need label { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; font-weight: 500; cursor: pointer; }
+.ps__need label:has(input:checked) { background: rgba(242, 107, 29, 0.1); }
+.ps__need input { accent-color: var(--orange); width: 18px; height: 18px; margin: 0; }
+.ps__need { gap: 2px; }
+.ps__form-err { margin: 14px 0 0; font-size: 14px; font-weight: 600; color: #d70015; }
+.ps__form-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 18px; }
+.ps__form-note { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); max-width: 420px; }
+.ps__send { flex: none; white-space: nowrap; }
+.ps__send svg { margin-right: 8px; }
+@media (max-width: 760px) {
+  .ps__form-grid { grid-template-columns: minmax(0, 1fr); }
+  .ps__form-foot { flex-direction: column-reverse; align-items: stretch; }
+  .ps__send { width: 100%; justify-content: center; }
+}
+/* the strip above the form now holds two columns only */
+.ps__ask { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .ps__ask { grid-template-columns: minmax(0, 1fr); } }
+
 /* ============ Large desktop: a little wider, same type ============ */
 @media (min-width: 1600px) {
   :root { --wrap: min(1360px, 80vw); }
@@ -1732,7 +1763,7 @@ html.has-sheet { overflow: hidden; }
             <span class="svc-card__num" aria-hidden="true">01</span>
             <h4 class="svc-card__title" data-i18n="svc.p1.title" data-reveal data-reveal-color="#f26b1d">Rodillos industriales</h4>
             <p class="svc-card__body" data-i18n="svc.p1.body">De transporte, arrastre, presión o guía. El recubrimiento aporta agarre, amortigua el contacto y resiste el roce repetido.</p>
-            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p1"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Explorar la pieza en 3D</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p1"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Solicitar presupuesto</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -1743,7 +1774,7 @@ html.has-sheet { overflow: hidden; }
             <span class="svc-card__num" aria-hidden="true">02</span>
             <h4 class="svc-card__title" data-i18n="svc.p2.title" data-reveal data-reveal-color="#f26b1d">Ruedas de carga</h4>
             <p class="svc-card__body" data-i18n="svc.p2.body">Para carros, zorras hidráulicas y equipos de movimiento interno. Evaluamos carga, piso, giros y arranques.</p>
-            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p2"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Explorar la pieza en 3D</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p2"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Solicitar presupuesto</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </article>
         <article class="svc-card svc-card--part" style="--i:0">
@@ -1754,7 +1785,7 @@ html.has-sheet { overflow: hidden; }
             <span class="svc-card__num" aria-hidden="true">03</span>
             <h4 class="svc-card__title" data-i18n="svc.p3.title" data-reveal data-reveal-color="#f26b1d">Poleas y tambores</h4>
             <p class="svc-card__body" data-i18n="svc.p3.body">Componentes de transportadores y transmisiones, con mejor contacto con la correa y protección de la superficie.</p>
-            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p3"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Explorar la pieza en 3D</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p3"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Solicitar presupuesto</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -1765,7 +1796,7 @@ html.has-sheet { overflow: hidden; }
             <span class="svc-card__num" aria-hidden="true">04</span>
             <h4 class="svc-card__title" data-i18n="svc.p4.title" data-reveal data-reveal-color="#f26b1d">Tolvas y canaletas</h4>
             <p class="svc-card__body" data-i18n="svc.p4.body">Piezas por donde circula material. El revestimiento protege las zonas de impacto y abrasión.</p>
-            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p4"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Explorar la pieza en 3D</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p4"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Solicitar presupuesto</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </article>
         <article class="svc-card svc-card--part" style="--i:0">
@@ -1776,7 +1807,7 @@ html.has-sheet { overflow: hidden; }
             <span class="svc-card__num" aria-hidden="true">05</span>
             <h4 class="svc-card__title" data-i18n="svc.p5.title" data-reveal data-reveal-color="#f26b1d">Raspadores, topes y amortiguadores</h4>
             <p class="svc-card__body" data-i18n="svc.p5.body">Elementos de limpieza, guiado o golpe, con la dureza, la forma y la flexibilidad que pide su función.</p>
-            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p5"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Explorar la pieza en 3D</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p5"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Solicitar presupuesto</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </article>
         <article class="svc-card svc-card--part is-flip" style="--i:0">
@@ -1787,7 +1818,7 @@ html.has-sheet { overflow: hidden; }
             <span class="svc-card__num" aria-hidden="true">06</span>
             <h4 class="svc-card__title" data-i18n="svc.p6.title" data-reveal data-reveal-color="#f26b1d">Placas de desgaste y piezas especiales</h4>
             <p class="svc-card__body" data-i18n="svc.p6.body">Placas, guías, bujes y tacos que apoyan, separan o protegen. Los evaluamos a partir de un plano, una muestra o la pieza existente.</p>
-            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p6"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Explorar la pieza en 3D</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <button type="button" class="svc-more-btn" aria-haspopup="dialog" aria-controls="part-sheet" data-sheet="p6"><span class="svc-more-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="svc-more-btn__text" data-i18n="svc.more">Solicitar presupuesto</span><svg class="svc-more-btn__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </article>
         </div>
@@ -2032,7 +2063,7 @@ html.has-sheet { overflow: hidden; }
 
         <!-- data-whatsapp: number with country code, digits only (e.g. 595981000000)
              data-email: address that receives the requests -->
-        <form class="lead-form" id="lead-form" novalidate data-whatsapp="" data-email="">
+        <form class="lead-form" id="lead-form" novalidate data-whatsapp="447902868914" data-email="">
           <noscript><p data-i18n="form.desc">Tres pasos rápidos para entender tu pieza.</p></noscript>
         </form>
       </div>
@@ -2093,8 +2124,31 @@ html.has-sheet { overflow: hidden; }
             <h4 class="ps__h" data-i18n="sheet.l.eval">Qué evaluamos</h4>
             <p class="ps__eval" data-i18n="sheet.p1.eval">Carga, velocidad, temperatura y picos por fricción, contacto con agua, aceites o químicos, y estado del núcleo.</p>
           </div>
-          <div class="ps__ask-cta"><a class="btn btn--primary" href="#contacto" data-sheet-cta="rodillo" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
         </section>
+        <form class="ps__form" data-quote-part="rodillo" novalidate>
+            <div class="ps__form-head">
+              <h4 class="ps__form-title" data-i18n="sheet.f.title">Pedí tu presupuesto</h4>
+              <p class="ps__form-desc" data-i18n="sheet.f.desc">Completá tus datos y te respondemos por WhatsApp.</p>
+            </div>
+            <div class="ps__form-grid">
+              <label class="ps__fld"><span data-i18n="form.f.name">Nombre</span><input class="lf-input" name="name" autocomplete="name" required data-i18n-ph="form.f.name.ph" placeholder="Tu nombre"></label>
+              <label class="ps__fld"><span data-i18n="form.f.phone">Teléfono o WhatsApp</span><input class="lf-input" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="form.f.phone.ph" placeholder="+595 …"></label>
+              <label class="ps__fld"><span data-i18n="form.f.company">Empresa</span><input class="lf-input" name="company" autocomplete="organization" data-i18n-ph="form.f.company.ph" placeholder="Nombre de la empresa"></label>
+              <label class="ps__fld"><span data-i18n="sheet.f.city">Ciudad y país</span><input class="lf-input" name="city" autocomplete="address-level2" data-i18n-ph="sheet.f.city.ph" placeholder="Asunción, Paraguay"></label>
+              <fieldset class="ps__fld ps__need"><legend data-i18n="sheet.f.need">Qué necesitás</legend>
+                <label><input type="radio" name="need-p1" value="coat" checked><span data-i18n="sheet.f.need.coat">Recubrir una pieza</span></label>
+                <label><input type="radio" name="need-p1" value="make"><span data-i18n="sheet.f.need.make">Fabricar una nueva</span></label>
+              </fieldset>
+              <label class="ps__fld"><span data-i18n="sheet.f.qty">Cantidad</span><input class="lf-input" name="qty" data-i18n-ph="sheet.f.qty.ph" placeholder="Ej.: 4 piezas"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.size">Medidas</span><input class="lf-input" name="size" data-i18n-ph="form.f.size.ph" placeholder="Largo, diámetro, ancho…"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.details">Función y problema</span><textarea class="lf-input" name="details" rows="3" data-i18n-ph="form.f.details.ph" placeholder="Qué función cumple, qué carga recibe y qué desgaste o falla querés resolver."></textarea></label>
+            </div>
+            <p class="ps__form-err" role="alert" hidden data-i18n="sheet.f.err">Completá tu nombre y un teléfono.</p>
+            <div class="ps__form-foot">
+              <p class="ps__form-note" data-i18n="sheet.f.note">Se abre WhatsApp con el mensaje listo. Podés sumar fotos de la pieza ahí.</p>
+              <button type="submit" class="btn btn--primary ps__send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="sheet.f.send">Enviar por WhatsApp</span></button>
+            </div>
+          </form>
       </article>
       <article class="ps" data-sheet="p2" aria-labelledby="ps-title-p2" hidden>
         <header class="ps__head">
@@ -2144,8 +2198,31 @@ html.has-sheet { overflow: hidden; }
             <h4 class="ps__h" data-i18n="sheet.l.eval">Qué evaluamos</h4>
             <p class="ps__eval" data-i18n="sheet.p2.eval">Carga por rueda, tipo de piso, velocidad, frecuencia de giros y arranques, y calor generado en marcha.</p>
           </div>
-          <div class="ps__ask-cta"><a class="btn btn--primary" href="#contacto" data-sheet-cta="rueda" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
         </section>
+        <form class="ps__form" data-quote-part="rueda" novalidate>
+            <div class="ps__form-head">
+              <h4 class="ps__form-title" data-i18n="sheet.f.title">Pedí tu presupuesto</h4>
+              <p class="ps__form-desc" data-i18n="sheet.f.desc">Completá tus datos y te respondemos por WhatsApp.</p>
+            </div>
+            <div class="ps__form-grid">
+              <label class="ps__fld"><span data-i18n="form.f.name">Nombre</span><input class="lf-input" name="name" autocomplete="name" required data-i18n-ph="form.f.name.ph" placeholder="Tu nombre"></label>
+              <label class="ps__fld"><span data-i18n="form.f.phone">Teléfono o WhatsApp</span><input class="lf-input" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="form.f.phone.ph" placeholder="+595 …"></label>
+              <label class="ps__fld"><span data-i18n="form.f.company">Empresa</span><input class="lf-input" name="company" autocomplete="organization" data-i18n-ph="form.f.company.ph" placeholder="Nombre de la empresa"></label>
+              <label class="ps__fld"><span data-i18n="sheet.f.city">Ciudad y país</span><input class="lf-input" name="city" autocomplete="address-level2" data-i18n-ph="sheet.f.city.ph" placeholder="Asunción, Paraguay"></label>
+              <fieldset class="ps__fld ps__need"><legend data-i18n="sheet.f.need">Qué necesitás</legend>
+                <label><input type="radio" name="need-p2" value="coat" checked><span data-i18n="sheet.f.need.coat">Recubrir una pieza</span></label>
+                <label><input type="radio" name="need-p2" value="make"><span data-i18n="sheet.f.need.make">Fabricar una nueva</span></label>
+              </fieldset>
+              <label class="ps__fld"><span data-i18n="sheet.f.qty">Cantidad</span><input class="lf-input" name="qty" data-i18n-ph="sheet.f.qty.ph" placeholder="Ej.: 4 piezas"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.size">Medidas</span><input class="lf-input" name="size" data-i18n-ph="form.f.size.ph" placeholder="Largo, diámetro, ancho…"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.details">Función y problema</span><textarea class="lf-input" name="details" rows="3" data-i18n-ph="form.f.details.ph" placeholder="Qué función cumple, qué carga recibe y qué desgaste o falla querés resolver."></textarea></label>
+            </div>
+            <p class="ps__form-err" role="alert" hidden data-i18n="sheet.f.err">Completá tu nombre y un teléfono.</p>
+            <div class="ps__form-foot">
+              <p class="ps__form-note" data-i18n="sheet.f.note">Se abre WhatsApp con el mensaje listo. Podés sumar fotos de la pieza ahí.</p>
+              <button type="submit" class="btn btn--primary ps__send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="sheet.f.send">Enviar por WhatsApp</span></button>
+            </div>
+          </form>
       </article>
       <article class="ps" data-sheet="p3" aria-labelledby="ps-title-p3" hidden>
         <header class="ps__head">
@@ -2195,8 +2272,31 @@ html.has-sheet { overflow: hidden; }
             <h4 class="ps__h" data-i18n="sheet.l.eval">Qué evaluamos</h4>
             <p class="ps__eval" data-i18n="sheet.p3.eval">Diámetro y ancho de cara, tensión y velocidad de la cinta, humedad y material que mueve la línea.</p>
           </div>
-          <div class="ps__ask-cta"><a class="btn btn--primary" href="#contacto" data-sheet-cta="polea" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
         </section>
+        <form class="ps__form" data-quote-part="polea" novalidate>
+            <div class="ps__form-head">
+              <h4 class="ps__form-title" data-i18n="sheet.f.title">Pedí tu presupuesto</h4>
+              <p class="ps__form-desc" data-i18n="sheet.f.desc">Completá tus datos y te respondemos por WhatsApp.</p>
+            </div>
+            <div class="ps__form-grid">
+              <label class="ps__fld"><span data-i18n="form.f.name">Nombre</span><input class="lf-input" name="name" autocomplete="name" required data-i18n-ph="form.f.name.ph" placeholder="Tu nombre"></label>
+              <label class="ps__fld"><span data-i18n="form.f.phone">Teléfono o WhatsApp</span><input class="lf-input" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="form.f.phone.ph" placeholder="+595 …"></label>
+              <label class="ps__fld"><span data-i18n="form.f.company">Empresa</span><input class="lf-input" name="company" autocomplete="organization" data-i18n-ph="form.f.company.ph" placeholder="Nombre de la empresa"></label>
+              <label class="ps__fld"><span data-i18n="sheet.f.city">Ciudad y país</span><input class="lf-input" name="city" autocomplete="address-level2" data-i18n-ph="sheet.f.city.ph" placeholder="Asunción, Paraguay"></label>
+              <fieldset class="ps__fld ps__need"><legend data-i18n="sheet.f.need">Qué necesitás</legend>
+                <label><input type="radio" name="need-p3" value="coat" checked><span data-i18n="sheet.f.need.coat">Recubrir una pieza</span></label>
+                <label><input type="radio" name="need-p3" value="make"><span data-i18n="sheet.f.need.make">Fabricar una nueva</span></label>
+              </fieldset>
+              <label class="ps__fld"><span data-i18n="sheet.f.qty">Cantidad</span><input class="lf-input" name="qty" data-i18n-ph="sheet.f.qty.ph" placeholder="Ej.: 4 piezas"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.size">Medidas</span><input class="lf-input" name="size" data-i18n-ph="form.f.size.ph" placeholder="Largo, diámetro, ancho…"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.details">Función y problema</span><textarea class="lf-input" name="details" rows="3" data-i18n-ph="form.f.details.ph" placeholder="Qué función cumple, qué carga recibe y qué desgaste o falla querés resolver."></textarea></label>
+            </div>
+            <p class="ps__form-err" role="alert" hidden data-i18n="sheet.f.err">Completá tu nombre y un teléfono.</p>
+            <div class="ps__form-foot">
+              <p class="ps__form-note" data-i18n="sheet.f.note">Se abre WhatsApp con el mensaje listo. Podés sumar fotos de la pieza ahí.</p>
+              <button type="submit" class="btn btn--primary ps__send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="sheet.f.send">Enviar por WhatsApp</span></button>
+            </div>
+          </form>
       </article>
       <article class="ps" data-sheet="p4" aria-labelledby="ps-title-p4" hidden>
         <header class="ps__head">
@@ -2246,8 +2346,31 @@ html.has-sheet { overflow: hidden; }
             <h4 class="ps__h" data-i18n="sheet.l.eval">Qué evaluamos</h4>
             <p class="ps__eval" data-i18n="sheet.p4.eval">Tamaño y peso del material, altura de caída, ángulo de las paredes, abrasión y humedad.</p>
           </div>
-          <div class="ps__ask-cta"><a class="btn btn--primary" href="#contacto" data-sheet-cta="tolva" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
         </section>
+        <form class="ps__form" data-quote-part="tolva" novalidate>
+            <div class="ps__form-head">
+              <h4 class="ps__form-title" data-i18n="sheet.f.title">Pedí tu presupuesto</h4>
+              <p class="ps__form-desc" data-i18n="sheet.f.desc">Completá tus datos y te respondemos por WhatsApp.</p>
+            </div>
+            <div class="ps__form-grid">
+              <label class="ps__fld"><span data-i18n="form.f.name">Nombre</span><input class="lf-input" name="name" autocomplete="name" required data-i18n-ph="form.f.name.ph" placeholder="Tu nombre"></label>
+              <label class="ps__fld"><span data-i18n="form.f.phone">Teléfono o WhatsApp</span><input class="lf-input" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="form.f.phone.ph" placeholder="+595 …"></label>
+              <label class="ps__fld"><span data-i18n="form.f.company">Empresa</span><input class="lf-input" name="company" autocomplete="organization" data-i18n-ph="form.f.company.ph" placeholder="Nombre de la empresa"></label>
+              <label class="ps__fld"><span data-i18n="sheet.f.city">Ciudad y país</span><input class="lf-input" name="city" autocomplete="address-level2" data-i18n-ph="sheet.f.city.ph" placeholder="Asunción, Paraguay"></label>
+              <fieldset class="ps__fld ps__need"><legend data-i18n="sheet.f.need">Qué necesitás</legend>
+                <label><input type="radio" name="need-p4" value="coat" checked><span data-i18n="sheet.f.need.coat">Recubrir una pieza</span></label>
+                <label><input type="radio" name="need-p4" value="make"><span data-i18n="sheet.f.need.make">Fabricar una nueva</span></label>
+              </fieldset>
+              <label class="ps__fld"><span data-i18n="sheet.f.qty">Cantidad</span><input class="lf-input" name="qty" data-i18n-ph="sheet.f.qty.ph" placeholder="Ej.: 4 piezas"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.size">Medidas</span><input class="lf-input" name="size" data-i18n-ph="form.f.size.ph" placeholder="Largo, diámetro, ancho…"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.details">Función y problema</span><textarea class="lf-input" name="details" rows="3" data-i18n-ph="form.f.details.ph" placeholder="Qué función cumple, qué carga recibe y qué desgaste o falla querés resolver."></textarea></label>
+            </div>
+            <p class="ps__form-err" role="alert" hidden data-i18n="sheet.f.err">Completá tu nombre y un teléfono.</p>
+            <div class="ps__form-foot">
+              <p class="ps__form-note" data-i18n="sheet.f.note">Se abre WhatsApp con el mensaje listo. Podés sumar fotos de la pieza ahí.</p>
+              <button type="submit" class="btn btn--primary ps__send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="sheet.f.send">Enviar por WhatsApp</span></button>
+            </div>
+          </form>
       </article>
       <article class="ps" data-sheet="p5" aria-labelledby="ps-title-p5" hidden>
         <header class="ps__head">
@@ -2297,8 +2420,31 @@ html.has-sheet { overflow: hidden; }
             <h4 class="ps__h" data-i18n="sheet.l.eval">Qué evaluamos</h4>
             <p class="ps__eval" data-i18n="sheet.p5.eval">Energía del golpe o presión de limpieza, frecuencia, recorrido disponible y medidas de montaje.</p>
           </div>
-          <div class="ps__ask-cta"><a class="btn btn--primary" href="#contacto" data-sheet-cta="tope" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
         </section>
+        <form class="ps__form" data-quote-part="tope" novalidate>
+            <div class="ps__form-head">
+              <h4 class="ps__form-title" data-i18n="sheet.f.title">Pedí tu presupuesto</h4>
+              <p class="ps__form-desc" data-i18n="sheet.f.desc">Completá tus datos y te respondemos por WhatsApp.</p>
+            </div>
+            <div class="ps__form-grid">
+              <label class="ps__fld"><span data-i18n="form.f.name">Nombre</span><input class="lf-input" name="name" autocomplete="name" required data-i18n-ph="form.f.name.ph" placeholder="Tu nombre"></label>
+              <label class="ps__fld"><span data-i18n="form.f.phone">Teléfono o WhatsApp</span><input class="lf-input" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="form.f.phone.ph" placeholder="+595 …"></label>
+              <label class="ps__fld"><span data-i18n="form.f.company">Empresa</span><input class="lf-input" name="company" autocomplete="organization" data-i18n-ph="form.f.company.ph" placeholder="Nombre de la empresa"></label>
+              <label class="ps__fld"><span data-i18n="sheet.f.city">Ciudad y país</span><input class="lf-input" name="city" autocomplete="address-level2" data-i18n-ph="sheet.f.city.ph" placeholder="Asunción, Paraguay"></label>
+              <fieldset class="ps__fld ps__need"><legend data-i18n="sheet.f.need">Qué necesitás</legend>
+                <label><input type="radio" name="need-p5" value="coat" checked><span data-i18n="sheet.f.need.coat">Recubrir una pieza</span></label>
+                <label><input type="radio" name="need-p5" value="make"><span data-i18n="sheet.f.need.make">Fabricar una nueva</span></label>
+              </fieldset>
+              <label class="ps__fld"><span data-i18n="sheet.f.qty">Cantidad</span><input class="lf-input" name="qty" data-i18n-ph="sheet.f.qty.ph" placeholder="Ej.: 4 piezas"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.size">Medidas</span><input class="lf-input" name="size" data-i18n-ph="form.f.size.ph" placeholder="Largo, diámetro, ancho…"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.details">Función y problema</span><textarea class="lf-input" name="details" rows="3" data-i18n-ph="form.f.details.ph" placeholder="Qué función cumple, qué carga recibe y qué desgaste o falla querés resolver."></textarea></label>
+            </div>
+            <p class="ps__form-err" role="alert" hidden data-i18n="sheet.f.err">Completá tu nombre y un teléfono.</p>
+            <div class="ps__form-foot">
+              <p class="ps__form-note" data-i18n="sheet.f.note">Se abre WhatsApp con el mensaje listo. Podés sumar fotos de la pieza ahí.</p>
+              <button type="submit" class="btn btn--primary ps__send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="sheet.f.send">Enviar por WhatsApp</span></button>
+            </div>
+          </form>
       </article>
       <article class="ps" data-sheet="p6" aria-labelledby="ps-title-p6" hidden>
         <header class="ps__head">
@@ -2348,8 +2494,31 @@ html.has-sheet { overflow: hidden; }
             <h4 class="ps__h" data-i18n="sheet.l.eval">Qué evaluamos</h4>
             <p class="ps__eval" data-i18n="sheet.p6.eval">Tipo de desgaste, carga, temperatura, forma de fijación y tolerancias de la pieza.</p>
           </div>
-          <div class="ps__ask-cta"><a class="btn btn--primary" href="#contacto" data-sheet-cta="tolva" data-i18n="sheet.cta">Pedir evaluación de esta pieza</a></div>
         </section>
+        <form class="ps__form" data-quote-part="tolva" novalidate>
+            <div class="ps__form-head">
+              <h4 class="ps__form-title" data-i18n="sheet.f.title">Pedí tu presupuesto</h4>
+              <p class="ps__form-desc" data-i18n="sheet.f.desc">Completá tus datos y te respondemos por WhatsApp.</p>
+            </div>
+            <div class="ps__form-grid">
+              <label class="ps__fld"><span data-i18n="form.f.name">Nombre</span><input class="lf-input" name="name" autocomplete="name" required data-i18n-ph="form.f.name.ph" placeholder="Tu nombre"></label>
+              <label class="ps__fld"><span data-i18n="form.f.phone">Teléfono o WhatsApp</span><input class="lf-input" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="form.f.phone.ph" placeholder="+595 …"></label>
+              <label class="ps__fld"><span data-i18n="form.f.company">Empresa</span><input class="lf-input" name="company" autocomplete="organization" data-i18n-ph="form.f.company.ph" placeholder="Nombre de la empresa"></label>
+              <label class="ps__fld"><span data-i18n="sheet.f.city">Ciudad y país</span><input class="lf-input" name="city" autocomplete="address-level2" data-i18n-ph="sheet.f.city.ph" placeholder="Asunción, Paraguay"></label>
+              <fieldset class="ps__fld ps__need"><legend data-i18n="sheet.f.need">Qué necesitás</legend>
+                <label><input type="radio" name="need-p6" value="coat" checked><span data-i18n="sheet.f.need.coat">Recubrir una pieza</span></label>
+                <label><input type="radio" name="need-p6" value="make"><span data-i18n="sheet.f.need.make">Fabricar una nueva</span></label>
+              </fieldset>
+              <label class="ps__fld"><span data-i18n="sheet.f.qty">Cantidad</span><input class="lf-input" name="qty" data-i18n-ph="sheet.f.qty.ph" placeholder="Ej.: 4 piezas"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.size">Medidas</span><input class="lf-input" name="size" data-i18n-ph="form.f.size.ph" placeholder="Largo, diámetro, ancho…"></label>
+              <label class="ps__fld ps__fld--wide"><span data-i18n="form.f.details">Función y problema</span><textarea class="lf-input" name="details" rows="3" data-i18n-ph="form.f.details.ph" placeholder="Qué función cumple, qué carga recibe y qué desgaste o falla querés resolver."></textarea></label>
+            </div>
+            <p class="ps__form-err" role="alert" hidden data-i18n="sheet.f.err">Completá tu nombre y un teléfono.</p>
+            <div class="ps__form-foot">
+              <p class="ps__form-note" data-i18n="sheet.f.note">Se abre WhatsApp con el mensaje listo. Podés sumar fotos de la pieza ahí.</p>
+              <button type="submit" class="btn btn--primary ps__send"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="sheet.f.send">Enviar por WhatsApp</span></button>
+            </div>
+          </form>
       </article>
     </div>
   </dialog>
@@ -2779,7 +2948,21 @@ html.has-sheet { overflow: hidden; }
       'svc.p5.body': 'Elementos de limpieza, guiado o golpe, con la dureza, la forma y la flexibilidad que pide su función.',
       'svc.p6.title': 'Placas de desgaste y piezas especiales',
       'svc.p6.body': 'Placas, guías, bujes y tacos que apoyan, separan o protegen. Los evaluamos a partir de un plano, una muestra o la pieza existente.',
-      'svc.more': 'Explorar la pieza en 3D',
+      'svc.more': 'Solicitar presupuesto',
+      'sheet.f.title': 'Pedí tu presupuesto',
+      'sheet.f.desc': 'Completá tus datos y te respondemos por WhatsApp.',
+      'sheet.f.city': 'Ciudad y país',
+      'sheet.f.city.ph': 'Asunción, Paraguay',
+      'sheet.f.qty': 'Cantidad',
+      'sheet.f.qty.ph': 'Ej.: 4 piezas',
+      'sheet.f.need': 'Qué necesitás',
+      'sheet.f.need.coat': 'Recubrir una pieza',
+      'sheet.f.need.make': 'Fabricar una nueva',
+      'sheet.f.send': 'Enviar por WhatsApp',
+      'sheet.f.err': 'Completá tu nombre y un teléfono.',
+      'sheet.f.note': 'Se abre WhatsApp con el mensaje listo. Podés sumar fotos de la pieza ahí.',
+      'sheet.f.intro': 'Hola Elaplas, quiero un presupuesto.',
+      'sheet.f.part': 'Pieza',
       'svc.p1.more1': 'Trabajamos rodillos de cintas transportadoras, líneas de producción, imprentas y equipos agrícolas. El recubrimiento puede cubrir todo el cuerpo o solo la zona que trabaja.',
       'svc.p1.more2': 'Inspeccionamos y medimos el rodillo, preparamos la superficie para lograr adherencia, aplicamos el poliuretano, lo dejamos curar y lo terminamos a medida con control dimensional.',
       'svc.p2.more1': 'Fabricamos ruedas nuevas o recubrimos el núcleo de las existentes, incluidas las ruedas y rodillos de montacargas. La banda de poliuretano es la superficie que toca el piso.',
@@ -3179,7 +3362,21 @@ html.has-sheet { overflow: hidden; }
       'svc.p5.body': 'Elementos de limpeza, guia ou impacto, com a dureza, a forma e a flexibilidade que sua função pede.',
       'svc.p6.title': 'Placas de desgaste e peças especiais',
       'svc.p6.body': 'Placas, guias, buchas e calços que apoiam, separam ou protegem. Avaliamos a partir de um desenho, uma amostra ou a peça existente.',
-      'svc.more': 'Explorar a peça em 3D',
+      'svc.more': 'Solicitar orçamento',
+      'sheet.f.title': 'Peça seu orçamento',
+      'sheet.f.desc': 'Preencha seus dados e respondemos pelo WhatsApp.',
+      'sheet.f.city': 'Cidade e país',
+      'sheet.f.city.ph': 'Assunção, Paraguai',
+      'sheet.f.qty': 'Quantidade',
+      'sheet.f.qty.ph': 'Ex.: 4 peças',
+      'sheet.f.need': 'O que você precisa',
+      'sheet.f.need.coat': 'Revestir uma peça',
+      'sheet.f.need.make': 'Fabricar uma nova',
+      'sheet.f.send': 'Enviar pelo WhatsApp',
+      'sheet.f.err': 'Preencha seu nome e um telefone.',
+      'sheet.f.note': 'O WhatsApp abre com a mensagem pronta. Você pode anexar fotos da peça lá.',
+      'sheet.f.intro': 'Olá Elaplas, quero um orçamento.',
+      'sheet.f.part': 'Peça',
       'svc.p1.more1': 'Trabalhamos rolos de esteiras transportadoras, linhas de produção, gráficas e equipamentos agrícolas. O revestimento pode cobrir o corpo inteiro ou só a área que trabalha.',
       'svc.p1.more2': 'Inspecionamos e medimos o rolo, preparamos a superfície para a aderência, aplicamos o poliuretano, deixamos curar e finalizamos na medida com controle dimensional.',
       'svc.p2.more1': 'Fabricamos rodas novas ou revestimos o núcleo das existentes, incluindo rodas e rolos de empilhadeira. A banda de poliuretano é a superfície que toca o piso.',
@@ -3579,7 +3776,21 @@ html.has-sheet { overflow: hidden; }
       'svc.p5.body': 'Cleaning, guiding and impact parts, with the hardness, shape and flex their job requires.',
       'svc.p6.title': 'Wear plates and special parts',
       'svc.p6.body': 'Plates, guides, bushings and blocks that support, separate or protect. We assess them from a drawing, a sample or the existing part.',
-      'svc.more': 'Explore the part in 3D',
+      'svc.more': 'Request a quote',
+      'sheet.f.title': 'Get your quote',
+      'sheet.f.desc': 'Fill in your details and we reply on WhatsApp.',
+      'sheet.f.city': 'City and country',
+      'sheet.f.city.ph': 'Asunción, Paraguay',
+      'sheet.f.qty': 'Quantity',
+      'sheet.f.qty.ph': 'E.g. 4 parts',
+      'sheet.f.need': 'What you need',
+      'sheet.f.need.coat': 'Coat a part',
+      'sheet.f.need.make': 'Make a new one',
+      'sheet.f.send': 'Send on WhatsApp',
+      'sheet.f.err': 'Please add your name and a phone number.',
+      'sheet.f.note': 'WhatsApp opens with the message ready. You can add photos of the part there.',
+      'sheet.f.intro': 'Hello Elaplas, I would like a quote.',
+      'sheet.f.part': 'Part',
       'svc.p1.more1': 'We handle rollers from belt conveyors, production lines, printing presses and farm equipment. The coating can cover the whole body or just the working area.',
       'svc.p1.more2': 'We inspect and measure the roller, prepare the surface for bonding, cast the polyurethane, let it cure and finish it to size with a dimensional check.',
       'svc.p2.more1': 'We make new wheels or coat the core of existing ones, forklift wheels and rollers included. The polyurethane tread is the surface that meets the floor.',
@@ -3615,6 +3826,10 @@ html.has-sheet { overflow: hidden; }
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].textContent = t(nodes[i].getAttribute('data-i18n'));
+    }
+    var ph = document.querySelectorAll('[data-i18n-ph]');
+    for (var p = 0; p < ph.length; p++) {
+      ph[p].setAttribute('placeholder', t(ph[p].getAttribute('data-i18n-ph')));
     }
     var aria = document.querySelectorAll('[data-i18n-aria]');
     for (var j = 0; j < aria.length; j++) {
@@ -5265,6 +5480,44 @@ html.has-sheet { overflow: hidden; }
   });
   Array.prototype.forEach.call(document.querySelectorAll('.svc-more-btn[data-sheet]'), function (btn) {
     btn.addEventListener('click', function () { open(btn.getAttribute('data-sheet'), btn); });
+  });
+})();
+
+/* =========================================================
+   SERVICIOS · quote form inside each part sheet → WhatsApp
+   ========================================================= */
+(function () {
+  var WA = '447902868914';
+  var t = function (k) { return window.ElaplasI18n ? window.ElaplasI18n.t(k) : k; };
+  document.addEventListener('submit', function (e) {
+    var form = e.target.closest && e.target.closest('.ps__form');
+    if (!form) return;
+    e.preventDefault();
+    var v = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
+    var err = form.querySelector('.ps__form-err');
+    var name = form.elements.name, phone = form.elements.phone;
+    var bad = [];
+    if (!v('name')) bad.push(name);
+    if (v('phone').replace(/\D/g, '').length < 6) bad.push(phone);
+    [name, phone].forEach(function (el) { el.setAttribute('aria-invalid', bad.indexOf(el) !== -1 ? 'true' : 'false'); });
+    if (bad.length) { err.hidden = false; bad[0].focus(); return; }
+    err.hidden = true;
+    var art = form.closest('.ps');
+    var title = art ? art.querySelector('.ps__title').textContent.trim() : '';
+    var need = form.querySelector('input[type="radio"]:checked');
+    var lines = [t('sheet.f.intro'), ''];
+    var add = function (label, val) { if (val) lines.push(label + ': ' + val); };
+    add(t('sheet.f.part'), title);
+    add(t('sheet.f.need'), need ? t('sheet.f.need.' + need.value) : '');
+    add(t('sheet.f.qty'), v('qty'));
+    add(t('form.f.size'), v('size'));
+    add(t('form.f.details'), v('details'));
+    lines.push('');
+    add(t('form.f.name'), v('name'));
+    add(t('form.f.company'), v('company'));
+    add(t('form.f.phone'), v('phone'));
+    add(t('sheet.f.city'), v('city'));
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 })();
 

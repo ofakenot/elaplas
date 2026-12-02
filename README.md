@@ -42,12 +42,14 @@ troque pelos reais.** Um item por ano; `"partial": true` marca o ano em andament
 ## Serviços (#servicios)
 
 Lista única com as 6 peças. Cada linha alterna foto sem fundo (`media/servicios/*.webp`, recortadas da imagem
-do catálogo) e texto curto. O botão laranja "Explorar la pieza en 3D" (ícone de cubo, seta) abre um card de vidro (`<dialog id="part-sheet">`) com:
+do catálogo) e texto curto. O botão laranja "Solicitar presupuesto" (ícone de conversa, seta) abre um card de vidro (`<dialog id="part-sheet">`) com:
 título e frase de abertura; lado a lado, o modelo 3D e um painel com a dureza de referência em destaque
 (número grande + barra de macia a dura; faixa definida em `build_sheets2.py`, texto curto em `sheet.pN.hardd`),
 base, revestimento e zona de trabalho; embaixo, os componentes em grade de 2 colunas (ligados aos números no 3D),
-"Como fazemos" (texto da peça + 5 etapas em linha) e uma faixa laranja com o que enviar para orçar, o que
-avaliamos e o botão "Pedir avaliação", que fecha o card, leva ao formulário e já escolhe a peça.
+"Como fazemos" (texto da peça + 5 etapas em linha), uma faixa laranja com o que enviar para orçar e o que
+avaliamos e, no fim, o formulário "Pedí tu presupuesto" (nome e telefone obrigatórios; empresa, cidade, o que
+precisa, quantidade, medidas, função). Ao enviar, abre o WhatsApp +44 7902 868914 com a mensagem pronta, já com
+o nome da peça e no idioma da página. O número fica na variável `WA` do script "quote form inside each part sheet".
 O desenho técnico em SVG só aparece se o navegador não tiver WebGL.
 Fecha com Esc, clique fora ou no X; no celular abre como folha de baixo para cima.
 Modelo 3D: cada card mostra a peça em 3D (three.js r128 em `media/vendor/three.min.js`, licença MIT em
