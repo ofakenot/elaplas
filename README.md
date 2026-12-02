@@ -41,7 +41,11 @@ troque pelos reais.** Um item por ano; `"partial": true` marca o ano em andament
 
 ## Serviços (#servicios)
 
-Lista única com as 6 peças. Cada linha alterna foto sem fundo (`media/servicios/*.webp`, recortadas da imagem
+Lista única com 8 peças: as 6 de serviço e dois produtos, 07 "Barras de poliuretano" (tarugos maciços
+vermelhos, matéria-prima para usinar) e 08 "Bujes de barra estabilizadora" (par de buchas para caminhonetes como a
+Toyota Hilux). As fichas dos produtos trazem material, formato/medidas, temperatura ou veículos, aplicações e
+modelos 3D próprios (material vermelho `puRed`). Medidas, dureza exata e veículos compatíveis ainda são
+referências: confirmar com a fábrica e trocar nas chaves `sheet.p7.*` e `sheet.p8.*`. Cada linha alterna foto sem fundo (`media/servicios/*.webp`, recortadas da imagem
 do catálogo) e texto curto. O botão laranja "Solicitar presupuesto" (ícone de conversa, seta) abre um card de vidro (`<dialog id="part-sheet">`) com:
 título e frase de abertura; lado a lado, o modelo 3D e um painel com a dureza de referência em destaque
 (número grande + barra de macia a dura; faixa definida em `build_sheets2.py`, texto curto em `sheet.pN.hardd`),
